@@ -15,7 +15,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@eb45d6163c3cafed95d34b541400500f500ad585
+    uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
       project: raberu
       image: ghcr.io/jfalcou/compilers:v11

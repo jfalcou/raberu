@@ -1,4 +1,9 @@
-# Version 2.0 - Past Prologue
+# Version 1.1.1 - Emissary
+
+## Bug Fixes
+* Fix the installation of `raberu.hpp` by `cmake --install`.
+
+# Version 1.1 - Emissary
 
 ## Bug Fixes
 * Moved from `pragma once` to `#ifndef` to allow for multiple raberu files to coexist in multiple projects.

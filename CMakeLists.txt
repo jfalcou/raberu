@@ -9,7 +9,7 @@ cmake_minimum_required(VERSION 3.12)
 ## Setup project
 ##==================================================================================================
 project(raberu LANGUAGES CXX)
-set(PROJECT_VERSION 1.0)
+set(PROJECT_VERSION 1.1.1)
 
 ##==================================================================================================
 ## No in-source build
@@ -21,7 +21,7 @@ endif()
 ## =================================================================================================
 ## Install target
 ## =================================================================================================
-install(DIRECTORY ${PROJECT_SOURCE_DIR}/include/raberu TYPE INCLUDE)
+install(FILES ${PROJECT_SOURCE_DIR}/include/raberu.hpp TYPE INCLUDE)
 
 ## =================================================================================================
 ## Exporting target for external use

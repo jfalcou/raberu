@@ -177,7 +177,7 @@ namespace rbr
   template<typename ID, template<class> class Checker> struct checked_keyword : as_keyword<checked_keyword<ID, Checker>>
   {
     using as_keyword<checked_keyword<ID, Checker>>::operator=;
-    template<typename T> static constexpr bool check() { return Checker<T>::value; }
+    template<typename T> static constexpr bool check() { return Checker<std::remove_cvref_t<T>>::value; }
 
     template<typename V> std::ostream& display(std::ostream& os, V const& v) const
     {

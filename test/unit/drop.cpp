@@ -111,3 +111,10 @@ TTS_CASE("Check drop behavior")
   TTS_EXPECT_NOT(v4.contains(is_transparent_));
   TTS_EQUAL(v4.size(), 0);
 };
+
+TTS_CASE("Check the type computed by result::drop_t")
+{
+  rbr::settings s(custom_ = foo{}, value_ = 3.f, is_transparent_);
+
+  TTS_TYPE_IS((rbr::result::drop_t<decltype(value_), decltype(s)>), decltype(rbr::drop(value_, s)));
+};

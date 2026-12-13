@@ -1,6 +1,11 @@
 Change Log {#changelog}
 ==========
 
+# Upcoming version
+
+## Breaking Changes
+* Make the one-argument constructors of `rbr::call` and `rbr::flag_keyword` explicit ([#76](https://github.com/jfalcou/raberu/pull/76))
+
 # Version 2.0 - Past Prologue
 
 ## Breaking Changes

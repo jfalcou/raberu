@@ -28,7 +28,7 @@ namespace rbr
   //====================================================================================================================
   template<typename Func> struct call
   {
-    constexpr call(Func f) : callable(f) {}
+    explicit constexpr call(Func f) : callable(f) {}
     constexpr auto perform() const { return callable(); }
     Func callable;
   };
@@ -262,7 +262,7 @@ namespace rbr
   template<typename ID> struct flag_keyword
   {
     constexpr flag_keyword() = default;
-    constexpr flag_keyword(ID const&) {}
+    explicit constexpr flag_keyword(ID const&) {}
 
     /// ID type associated to the keyword
     using id_type = ID;

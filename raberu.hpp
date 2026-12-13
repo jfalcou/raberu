@@ -7,12 +7,6 @@
 //======================================================================================================================
 #ifndef RABERU_HPP_INCLUDED
 #define RABERU_HPP_INCLUDED
-namespace rbr
-{
-  namespace result
-  {
-  }
-}
 #include <type_traits>
 #define RBR_FWD(...) static_cast<decltype(__VA_ARGS__)&&>(__VA_ARGS__)
 namespace rbr::stdfix
@@ -203,7 +197,7 @@ namespace rbr
   };
   namespace literals
   {
-    template<str ID> constexpr auto operator""_id() noexcept
+    template<str ID> consteval auto operator""_id() noexcept
     {
       return id_<ID>{};
     }
@@ -216,7 +210,7 @@ namespace rbr
 {
   template<typename Func> struct call
   {
-    constexpr call(Func f) : callable(f) {}
+    explicit constexpr call(Func f) : callable(f) {}
     constexpr auto perform() const { return callable(); }
     Func callable;
   };
@@ -230,7 +224,7 @@ namespace rbr
   template<typename Keyword> struct as_keyword
   {
     using tag_type = Keyword;
-    inline constexpr auto operator<=>(as_keyword const&) const noexcept = default;
+    constexpr auto operator<=>(as_keyword const&) const noexcept = default;
     template<typename T> static constexpr bool accept()
     {
       if constexpr (stdfix::same_as<std::remove_cvref_t<T>, as_keyword>) return true;
@@ -316,8 +310,8 @@ namespace rbr
   };
   template<typename ID> struct flag_keyword
   {
-    constexpr flag_keyword() {}
-    constexpr flag_keyword(ID const&) {}
+    constexpr flag_keyword() = default;
+    explicit constexpr flag_keyword(ID const&) {}
     using id_type = ID;
     template<typename T> static constexpr bool accept() { return std::is_same_v<std::true_type, T>; }
     std::ostream& show(std::ostream& os, bool) const
@@ -331,11 +325,11 @@ namespace rbr
     using keyword_type = flag_keyword;
     using stored_value_type = bool;
     template<typename Type> constexpr auto operator=(Type&&) const noexcept { return *this; }
-    template<typename Type> constexpr auto operator|(Type&& v) const noexcept
+    template<typename Type> friend constexpr auto operator|(flag_keyword const&, Type&& v) noexcept
     {
       return _::type_or_<flag_keyword, std::remove_cvref_t<Type>>{RBR_FWD(v)};
     }
-    template<typename Func> constexpr auto operator|(call<Func>&& v) const noexcept
+    template<typename Func> friend constexpr auto operator|(flag_keyword const&, call<Func>&& v) noexcept
     {
       return _::type_or_<flag_keyword, call<Func>>{RBR_FWD(v)};
     }
@@ -366,11 +360,11 @@ namespace rbr
   }
   namespace literals
   {
-    template<str ID> constexpr auto operator""_kw() noexcept
+    template<str ID> consteval auto operator""_kw() noexcept
     {
       return any_keyword<id_<ID>>{};
     }
-    template<str ID> constexpr auto operator""_fl() noexcept
+    template<str ID> consteval auto operator""_fl() noexcept
     {
       return flag_keyword<id_<ID>>{};
     }
@@ -387,7 +381,7 @@ namespace rbr
   };
   template<concepts::option... Ts> struct aggregator : Ts...
   {
-    constexpr aggregator(Ts const&... t) noexcept : Ts(t)... {}
+    explicit constexpr aggregator(Ts const&... t) noexcept : Ts(t)... {}
     using Ts::operator()...;
     template<concepts::keyword K> constexpr auto operator()(K const&) const noexcept { return unknown_key{}; }
   };
@@ -445,11 +439,11 @@ namespace rbr
     template<typename K, concepts::keyword... Kept> struct filter
     {
       using type = _::keys<Kept...>;
-      template<typename T> constexpr auto operator+(keys<T> const&) const
+      template<typename T> friend constexpr auto operator+(filter const& self, keys<T> const&)
       {
         using kw_t = typename T::keyword_type;
         if constexpr (!stdfix::same_as<K, typename kw_t::tag_type>) return filter<K, Kept..., kw_t>{};
-        else return *this;
+        else return self;
       }
     };
     template<typename K, typename S> struct select_keys;

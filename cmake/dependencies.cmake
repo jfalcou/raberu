@@ -38,12 +38,14 @@ include(${CMAKE_CURRENT_LIST_DIR}/CPM.cmake)
 ## This file runs before the project can declare an option, copa_add_option arriving with copacabana, so a package
 ## wanted only under an option is declared here and fetched after the options, in CMakeLists.txt.
 ##======================================================================================================================
-CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG 5749549c866cf86123ce6a395e9674fd0c19d7d8)
+CPMAddPackage(
+  NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG 39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+)
 
 CPMDeclarePackage(
   TTS
   NAME TTS
   GITHUB_REPOSITORY jfalcou/tts
-  GIT_TAG 6e264914ca26722c463b76117eb4fce91b9d1925
+  GIT_TAG 00e1350653aaf18ee1610e58aaadce54a3d5acf0 # v4.1.0
   SYSTEM YES
   OPTIONS "TTS_BUILD_TEST OFF" "TTS_BUILD_DOCUMENTATION OFF" "TTS_QUIET ON")

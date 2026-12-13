@@ -151,7 +151,7 @@ namespace rbr::_
     constexpr auto raw = std::string_view(__PRETTY_FUNCTION__);
 #elif defined(_MSC_VER)
     constexpr auto pfx = std::string_view("auto __cdecl rbr::_::typer<").size();
-    constexpr auto sfx = std::string_view(">(void)").size();
+    constexpr auto sfx = std::string_view(">(void) noexcept").size();
     constexpr auto raw = std::string_view(__FUNCSIG__);
 #endif
     auto value = raw;
@@ -166,7 +166,7 @@ namespace rbr::_
   template<typename T> inline constexpr auto type_array = typer<T>();
   template<typename T, auto ID = type_array<T>> struct type_t
   {
-    static constexpr auto name() { return std::string_view(ID.data(), ID.size()); }
+    static constexpr auto name() { return std::string_view(ID.data(), ID.size() - 1); }
   };
   template<typename T> inline constexpr auto type = type_t<T>{};
 }
@@ -193,7 +193,7 @@ namespace rbr
       {
       }
       constexpr std::size_t size() const { return size_; }
-      constexpr std::string_view value() const { return std::string_view(&data_[0], size_); }
+      constexpr std::string_view value() const { return std::string_view(&data_[0], size_ - 1); }
       friend std::ostream& operator<<(std::ostream& os, str const& s) { return os << '\'' << s.value() << '\''; }
     };
   }
@@ -271,7 +271,7 @@ namespace rbr
   template<typename ID, template<class> class Checker> struct checked_keyword : as_keyword<checked_keyword<ID, Checker>>
   {
     using as_keyword<checked_keyword<ID, Checker>>::operator=;
-    template<typename T> static constexpr bool check() { return Checker<T>::value; }
+    template<typename T> static constexpr bool check() { return Checker<std::remove_cvref_t<T>>::value; }
     template<typename V> std::ostream& display(std::ostream& os, V const& v) const
     {
       if constexpr (_::self_identifiable<ID>) os << ID{};
@@ -468,11 +468,11 @@ namespace rbr
   }
   namespace result
   {
-    template<concepts::keyword K, concepts::option... O> struct drop
+    template<concepts::keyword K, concepts::settings S> struct drop
     {
-      using type = decltype(rbr::drop(std::declval<K>(), std::declval<O>()...));
+      using type = decltype(rbr::drop(std::declval<K>(), std::declval<S>()));
     };
-    template<concepts::keyword K, concepts::option... O> using drop_t = typename drop<K, O...>::type;
+    template<concepts::keyword K, concepts::settings S> using drop_t = typename drop<K, S>::type;
   }
 }
 namespace rbr

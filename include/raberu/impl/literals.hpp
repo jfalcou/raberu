@@ -54,7 +54,7 @@ namespace rbr::_
     constexpr auto raw = std::string_view(__PRETTY_FUNCTION__);
 #elif defined(_MSC_VER)
     constexpr auto pfx = std::string_view("auto __cdecl rbr::_::typer<").size();
-    constexpr auto sfx = std::string_view(">(void)").size();
+    constexpr auto sfx = std::string_view(">(void) noexcept").size();
     constexpr auto raw = std::string_view(__FUNCSIG__);
 #endif
     auto value = raw;
@@ -73,7 +73,7 @@ namespace rbr::_
 
   template<typename T, auto ID = type_array<T>> struct type_t
   {
-    static constexpr auto name() { return std::string_view(ID.data(), ID.size()); }
+    static constexpr auto name() { return std::string_view(ID.data(), ID.size() - 1); }
   };
 
   template<typename T> inline constexpr auto type = type_t<T>{};
@@ -115,7 +115,7 @@ namespace rbr
       }
 
       constexpr std::size_t size() const { return size_; }
-      constexpr std::string_view value() const { return std::string_view(&data_[0], size_); }
+      constexpr std::string_view value() const { return std::string_view(&data_[0], size_ - 1); }
 
       friend std::ostream& operator<<(std::ostream& os, str const& s) { return os << '\'' << s.value() << '\''; }
     };

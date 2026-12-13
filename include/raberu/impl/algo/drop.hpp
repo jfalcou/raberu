@@ -59,11 +59,11 @@ namespace rbr
 
   namespace result
   {
-    template<concepts::keyword K, concepts::option... O> struct drop
+    template<concepts::keyword K, concepts::settings S> struct drop
     {
-      using type = decltype(rbr::drop(std::declval<K>(), std::declval<O>()...));
+      using type = decltype(rbr::drop(std::declval<K>(), std::declval<S>()));
     };
 
-    template<concepts::keyword K, concepts::option... O> using drop_t = typename drop<K, O...>::type;
+    template<concepts::keyword K, concepts::settings S> using drop_t = typename drop<K, S>::type;
   }
 }

@@ -25,3 +25,12 @@ TTS_CASE("Check constrained keyword::operator= behavior")
   TTS_EQUAL(s[angle], 3.);
   TTS_EQUAL(s[pattern], 'z');
 };
+
+TTS_CASE("Check constrained keyword::operator= on named values")
+{
+  double variable = 3.;
+  double const constant = 4.;
+
+  TTS_EQUAL(rbr::settings(angle = variable)[angle], 3.);
+  TTS_EQUAL(rbr::settings(angle = constant)[angle], 4.);
+};

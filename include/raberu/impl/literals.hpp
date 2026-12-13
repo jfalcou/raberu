@@ -139,7 +139,7 @@ namespace rbr
     //! @brief Forms an ID constant literal
     //! @return An instance of rbr::id_ for the specified string
     //==================================================================================================================
-    template<str ID> constexpr auto operator""_id() noexcept
+    template<str ID> consteval auto operator""_id() noexcept
     {
       return id_<ID>{};
     }

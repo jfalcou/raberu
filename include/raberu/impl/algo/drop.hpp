@@ -15,11 +15,11 @@ namespace rbr
     {
       using type = _::keys<Kept...>;
 
-      template<typename T> constexpr auto operator+(keys<T> const&) const
+      template<typename T> friend constexpr auto operator+(filter const& self, keys<T> const&)
       {
         using kw_t = typename T::keyword_type;
         if constexpr (!stdfix::same_as<K, typename kw_t::tag_type>) return filter<K, Kept..., kw_t>{};
-        else return *this;
+        else return self;
       }
     };
 

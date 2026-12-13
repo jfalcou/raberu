@@ -21,9 +21,9 @@ void scenario_1()
 {
   using namespace rbr::literals;
 
-  std::cout << "replicate( \"letter\"_kw = 'c'   , \"replication\"_kw = 10 ):" << "\n";
+  std::cout << R"(replicate( "letter"_kw = 'c'   , "replication"_kw = 10 ):)" << "\n";
   std::cout << replicate("letter"_kw = 'c', "replication"_kw = 10) << "\n";
-  std::cout << "replicate( \"replication\"_kw = 7, \"letter\"_kw = '*'     ):" << "\n";
+  std::cout << R"(replicate( "replication"_kw = 7, "letter"_kw = '*'     ):)" << "\n";
   std::cout << replicate("replication"_kw = 7, "letter"_kw = '*') << "\n";
 }
 

@@ -28,7 +28,7 @@ namespace rbr
   //====================================================================================================================
   template<typename Func> struct call
   {
-    constexpr call(Func f) : callable(f) {}
+    explicit constexpr call(Func f) : callable(f) {}
     constexpr auto perform() const { return callable(); }
     Func callable;
   };
@@ -63,7 +63,7 @@ namespace rbr
     using tag_type = Keyword;
 
     /// Keyword comparison
-    inline constexpr auto operator<=>(as_keyword const&) const noexcept = default;
+    constexpr auto operator<=>(as_keyword const&) const noexcept = default;
 
     //==================================================================================================================
     //! @brief Compile-time validation of value
@@ -261,8 +261,8 @@ namespace rbr
   //====================================================================================================================
   template<typename ID> struct flag_keyword
   {
-    constexpr flag_keyword() {}
-    constexpr flag_keyword(ID const&) {}
+    constexpr flag_keyword() = default;
+    explicit constexpr flag_keyword(ID const&) {}
 
     /// ID type associated to the keyword
     using id_type = ID;
@@ -284,12 +284,12 @@ namespace rbr
 
     template<typename Type> constexpr auto operator=(Type&&) const noexcept { return *this; }
 
-    template<typename Type> constexpr auto operator|(Type&& v) const noexcept
+    template<typename Type> friend constexpr auto operator|(flag_keyword const&, Type&& v) noexcept
     {
       return _::type_or_<flag_keyword, std::remove_cvref_t<Type>>{RBR_FWD(v)};
     }
 
-    template<typename Func> constexpr auto operator|(call<Func>&& v) const noexcept
+    template<typename Func> friend constexpr auto operator|(flag_keyword const&, call<Func>&& v) noexcept
     {
       return _::type_or_<flag_keyword, call<Func>>{RBR_FWD(v)};
     }
@@ -371,7 +371,7 @@ namespace rbr
     //! @brief Forms an instance of rbr::any_keyword from a literal string
     //! @return An instance of rbr::any_keyword using the specified string as ID
     //==================================================================================================================
-    template<str ID> constexpr auto operator""_kw() noexcept
+    template<str ID> consteval auto operator""_kw() noexcept
     {
       return any_keyword<id_<ID>>{};
     }
@@ -382,7 +382,7 @@ namespace rbr
     //! @brief Forms an instance of rbr::flag_keyword from a literal string
     //! @return An instance of rbr::flag_keyword using the specified string as ID
     //==================================================================================================================
-    template<str ID> constexpr auto operator""_fl() noexcept
+    template<str ID> consteval auto operator""_fl() noexcept
     {
       return flag_keyword<id_<ID>>{};
     }

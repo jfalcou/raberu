@@ -1,7 +1,40 @@
 Change Log {#changelog}
 ==========
 
-# Version 2.0 - Past Prologue
+# Upcoming version
+
+## Breaking Changes
+* Move the header to `<raberu/raberu.hpp>`, require CMake 3.22, and fetch copacabana at the configuration ([#23](https://github.com/jfalcou/raberu/pull/23))
+* Take the checker of `rbr::checked_keyword` and `rbr::keyword` as a template with one type parameter and a member
+  `value`, and remove `rbr::concepts::type_checker` ([#12](https://github.com/jfalcou/raberu/pull/12))
+* Limit the names given to `_kw`, `_fl`, and `_id` to 31 characters, one less than the macro `RBR_MAX_LITERAL_SIZE`, and
+  replace `rbr::literals::str_<N>` by `rbr::literals::str` ([#21](https://github.com/jfalcou/raberu/pull/21))
+* Return a `bool` from `rbr::settings::contains`, and store the value of a flag as a `bool`, in place of a
+  `std::bool_constant` ([#29](https://github.com/jfalcou/raberu/pull/29))
+* Move from the MIT license to the Boost Software License 1.0 ([8243916](https://github.com/jfalcou/raberu/commit/8243916a7e9e3f06c2734c8a1e794f9cf6221043))
+
+## Features
+* Add `rbr::is_equivalent` and `rbr::is_equivalent_v`, for comparing the keywords of two settings ([#14](https://github.com/jfalcou/raberu/pull/14))
+* Display a custom keyword by its member `identifier`, and evaluate `rbr::keywords` and `rbr::values` in constant
+  expressions ([#21](https://github.com/jfalcou/raberu/pull/21))
+* Add `rbr::result::merge_t` and `rbr::result::drop_t`, the types of the results of `rbr::merge` and `rbr::drop` ([#23](https://github.com/jfalcou/raberu/pull/23))
+* Install a CMake package, for `find_package(raberu)` ([#26](https://github.com/jfalcou/raberu/pull/26))
+* Publish the library as a single header `raberu.hpp`, on the branch `standalone` ([#33](https://github.com/jfalcou/raberu/pull/33))
+* Add the CMake option `RABERU_EXTERNAL_DEPENDENCIES`, for taking copacabana and TTS from the environment ([#64](https://github.com/jfalcou/raberu/pull/64))
+
+## Fixes
+* Fix `rbr::result::fetch_t` on types derived from `rbr::settings` ([c5290e9](https://github.com/jfalcou/raberu/commit/c5290e98c5e18288fed33ea14ce1590be49e2d92))
+* Fix the build with the standard library of the Android NDK ([#16](https://github.com/jfalcou/raberu/pull/16))
+* Fix string literals as values of a keyword, and named variables as values of a typed keyword ([#18](https://github.com/jfalcou/raberu/pull/18))
+* Fix `rbr::result::fetch_t` on values without a default constructor ([#19](https://github.com/jfalcou/raberu/pull/19))
+* Fix the type names displayed under MSVC ([#68](https://github.com/jfalcou/raberu/pull/68))
+
+# Version 1.1.1 - Emissary
+
+## Bug Fixes
+* Fix the installation of `raberu.hpp` by `cmake --install`.
+
+# Version 1.1 - Emissary
 
 ## Bug Fixes
 * Moved from `pragma once` to `#ifndef` to allow for multiple raberu files to coexist in multiple projects.

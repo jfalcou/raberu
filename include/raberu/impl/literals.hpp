@@ -54,7 +54,7 @@ namespace rbr::_
     constexpr auto raw = std::string_view(__PRETTY_FUNCTION__);
 #elif defined(_MSC_VER)
     constexpr auto pfx = std::string_view("auto __cdecl rbr::_::typer<").size();
-    constexpr auto sfx = std::string_view(">(void)").size();
+    constexpr auto sfx = std::string_view(">(void) noexcept").size();
     constexpr auto raw = std::string_view(__FUNCSIG__);
 #endif
     auto value = raw;

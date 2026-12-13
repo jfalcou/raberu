@@ -27,6 +27,7 @@ Change Log {#changelog}
 * Fix the build with the standard library of the Android NDK ([#16](https://github.com/jfalcou/raberu/pull/16))
 * Fix string literals as values of a keyword, and named variables as values of a typed keyword ([#18](https://github.com/jfalcou/raberu/pull/18))
 * Fix `rbr::result::fetch_t` on values without a default constructor ([#19](https://github.com/jfalcou/raberu/pull/19))
+* Fix the type names displayed under MSVC ([#68](https://github.com/jfalcou/raberu/pull/68))
 
 # Version 1.1.1 - Emissary
 

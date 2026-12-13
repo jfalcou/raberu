@@ -3,14 +3,19 @@
 ##  Copyright : RABERU Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's matrix.yml: the linux jobs, one per row and configuration.
-runs-on: ubuntu-latest
+## Read by copacabana's architectures.yml: the linux rows, one job per image.
+runs-on: avx512
+image: minimal-v1
+container-options: --ulimit nofile=65536:65536
+slots: 8
 memcheck: true
+valgrind-job: false
+build-targets: raberu-test
 rows:
-  - { name: "gcc"           , preset: "gcc"           , image: "minimal-v1" }
-  - { name: "clang"         , preset: "clang"         , image: "minimal-v1" }
-  - { name: "clang libc++"  , preset: "clang-libc++"  , image: "minimal-v1" }
-  - { name: "gcc16"         , preset: "gcc"           , image: "minimal-v1", setup: "./.github/scripts/g++-16.sh"  }
-  - { name: "icpx"          , preset: "icpx"          , image: "sycl-v1"   , setup: "/opt/intel/oneapi/setvars.sh", memcheck: false }
-  - { name: "wasm"          , preset: "wasm"          , image: "wasm-v1"   , wrapper: "emcmake" }
-  - { name: "Android"       , preset: "android-arm64" , image: "cross-v1"  , test: false, memcheck: false }
+  - { name: "gcc"         , preset: "gcc"           }
+  - { name: "clang"       , preset: "clang"         }
+  - { name: "clang libc++", preset: "clang-libc++"  }
+  - { name: "gcc16"       , preset: "gcc"           , setup: "./.github/scripts/g++-16.sh" }
+  - { name: "icpx"        , preset: "icpx"          , job: "intel"  , image: "sycl-v1" , setup: "/opt/intel/oneapi/setvars.sh", memcheck: false }
+  - { name: "wasm"        , preset: "wasm"          , job: "wasm"   , image: "wasm-v1" , wrapper: "emcmake", memcheck: false }
+  - { name: "Android"     , preset: "android-arm64" , job: "android", image: "cross-v1", test: false }

@@ -30,7 +30,7 @@ namespace rbr
   // Option calls aggregator
   template<concepts::option... Ts> struct aggregator : Ts...
   {
-    constexpr aggregator(Ts const&... t) noexcept : Ts(t)... {}
+    explicit constexpr aggregator(Ts const&... t) noexcept : Ts(t)... {}
     using Ts::operator()...;
 
     template<concepts::keyword K> constexpr auto operator()(K const&) const noexcept { return unknown_key{}; }

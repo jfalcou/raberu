@@ -5,6 +5,7 @@
 **/
 #define TTS_MAIN
 #include <tts/tts.hpp>
+#include <sstream>
 
 //! [Custom Show]
 #include <raberu/raberu.hpp>
@@ -19,8 +20,6 @@ struct price_keyword : rbr::as_keyword<price_keyword>
 
 inline constexpr price_keyword price = {};
 //! [Custom Show]
-
-#include <sstream>
 
 TTS_CASE("Check show() customization point")
 {

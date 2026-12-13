@@ -1,7 +1,7 @@
 Change Log {#changelog}
 ==========
 
-# Upcoming version
+# Version 2.0 - Past Prologue
 
 ## Breaking Changes
 * Move the header to `<raberu/raberu.hpp>`, require CMake 3.22, and fetch copacabana at the configuration ([#23](https://github.com/jfalcou/raberu/pull/23))

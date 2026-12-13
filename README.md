@@ -5,7 +5,7 @@
 [![Release](https://img.shields.io/github/v/release/jfalcou/raberu?style=plastic&label=release)](https://github.com/jfalcou/raberu/releases/latest)
 [![License](https://img.shields.io/badge/license-BSL-green?style=plastic)](./LICENSE.md)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25151965-blue?style=plastic)](https://doi.org/10.5281/zenodo.25151965)
-[![Discord](https://img.shields.io/discord/692734675726237696?style=plastic)](https://discord.gg/rfsYYexss)
+[![Discord](https://img.shields.io/discord/692734675726237696?style=plastic)](https://discord.gg/8A4Q4HkhcW)
 [![Integration](https://github.com/jfalcou/raberu/actions/workflows/integration.yml/badge.svg)](https://github.com/jfalcou/raberu/actions/workflows/integration.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://jfalcou.github.io/raberu/coverage/badge.json&style=plastic&cacheSeconds=1800)](https://jfalcou.github.io/raberu/coverage/)
 [![CI](https://github.com/jfalcou/raberu/actions/workflows/ci.yml/badge.svg?event=schedule)](https://github.com/jfalcou/raberu/actions/workflows/ci.yml?query=event%3Aschedule)

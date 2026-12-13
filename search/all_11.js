@@ -8,5 +8,5 @@ var searchData=
   ['rbr_3a_3aliterals_5',['literals',['../namespacerbr_1_1literals.html',1,'rbr']]],
   ['rbr_3a_3aresult_6',['result',['../namespacerbr_1_1result.html',1,'rbr']]],
   ['regular_20keywords_7',['Regular keywords',['../tutorial.html#tutorial-keywords',1,'']]],
-  ['release_8',['First autonomous public release.',['../changelog.html#autotoc_md26',1,'']]]
+  ['release_8',['First autonomous public release.',['../changelog.html#autotoc_md32',1,'']]]
 ];

@@ -69,7 +69,7 @@ MathJax.Hub.Config({
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
   <td id="projectalign">
-   <div id="projectname">raberu<span id="projectnumber">&#160;v1.1.0</span>
+   <div id="projectname">raberu<span id="projectnumber">&#160;v2.0.0</span>
    </div>
    <div id="projectbrief">Fancy Named Parameter Library</div>
   </td>
@@ -139,13 +139,50 @@ $(function(){initNavTree('changelog.html','',''); });
 <h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Version 2.0 - Past Prologue</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+Breaking Changes</h2>
+<ul>
+<li>Move the header to <span class="tt">&lt;raberu/raberu.hpp&gt;</span>, require CMake 3.22, and fetch copacabana at the configuration (<a href="https://github.com/jfalcou/raberu/pull/23">#23</a>)</li>
+<li>Take the checker of <span class="tt"><a class="el" href="structrbr_1_1checked__keyword.html" title="Checked keyword.">rbr::checked_keyword</a></span> and <span class="tt"><a class="el" href="group__kwds_ga111cd0aae8b0ddc48b0682cb57be4601.html#ga111cd0aae8b0ddc48b0682cb57be4601" title="Create a regular keyword for reuse.">rbr::keyword</a></span> as a template with one type parameter and a member <span class="tt">value</span>, and remove <span class="tt">rbr::concepts::type_checker</span> (<a href="https://github.com/jfalcou/raberu/pull/12">#12</a>)</li>
+<li>Limit the names given to <span class="tt">_kw</span>, <span class="tt">_fl</span>, and <span class="tt">_id</span> to 31 characters, one less than the macro <span class="tt">RBR_MAX_LITERAL_SIZE</span>, and replace <span class="tt">rbr::literals::str_&lt;N&gt;</span> by <span class="tt"><a class="el" href="structrbr_1_1literals_1_1str.html" title="Compile-time static string.">rbr::literals::str</a></span> (<a href="https://github.com/jfalcou/raberu/pull/21">#21</a>)</li>
+<li>Return a <span class="tt">bool</span> from <span class="tt"><a class="el" href="structrbr_1_1settings_a7a99be5f170a42c9af2ce44ab368fe8a.html#a7a99be5f170a42c9af2ce44ab368fe8a" title="Checks if a given rbr::keyword is stored inside rbr::settings.">rbr::settings::contains</a></span>, and store the value of a flag as a <span class="tt">bool</span>, in place of a <span class="tt">std::bool_constant</span> (<a href="https://github.com/jfalcou/raberu/pull/29">#29</a>)</li>
+<li>Move from the MIT license to the Boost Software License 1.0 (<a href="https://github.com/jfalcou/raberu/commit/8243916a7e9e3f06c2734c8a1e794f9cf6221043">8243916</a>)</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+Features</h2>
+<ul>
+<li>Add <span class="tt"><a class="el" href="structrbr_1_1is__equivalent.html" title="Checks the equivalence of two rbr::settings.">rbr::is_equivalent</a></span> and <span class="tt">rbr::is_equivalent_v</span>, for comparing the keywords of two settings (<a href="https://github.com/jfalcou/raberu/pull/14">#14</a>)</li>
+<li>Display a custom keyword by its member <span class="tt">identifier</span>, and evaluate <span class="tt"><a class="el" href="group__stng_ga896526026e355f76431a11b9b06a0d48.html#ga896526026e355f76431a11b9b06a0d48" title="Retrieved the list of all keywords in a settings.">rbr::keywords</a></span> and <span class="tt"><a class="el" href="group__stng_ga3f22cab5c8d14abf79568a123cdc4dfd.html#ga3f22cab5c8d14abf79568a123cdc4dfd" title="Retrieved the list of all value stored in a settings.">rbr::values</a></span> in constant expressions (<a href="https://github.com/jfalcou/raberu/pull/21">#21</a>)</li>
+<li>Add <span class="tt">rbr::result::merge_t</span> and <span class="tt">rbr::result::drop_t</span>, the types of the results of <span class="tt"><a class="el" href="group__stng_ga39cbfeb49cdec50141e18847dde121da.html#ga39cbfeb49cdec50141e18847dde121da" title="Merge two instances of rbr::settings.">rbr::merge</a></span> and <span class="tt"><a class="el" href="group__stng_gad36681b05136221ae61651ccbc4b3ddb.html#gad36681b05136221ae61651ccbc4b3ddb" title="Remove an option from a rbr::settings.">rbr::drop</a></span> (<a href="https://github.com/jfalcou/raberu/pull/23">#23</a>)</li>
+<li>Install a CMake package, for <span class="tt">find_package(raberu)</span> (<a href="https://github.com/jfalcou/raberu/pull/26">#26</a>)</li>
+<li>Publish the library as a single header <span class="tt">raberu.hpp</span>, on the branch <span class="tt">standalone</span> (<a href="https://github.com/jfalcou/raberu/pull/33">#33</a>)</li>
+<li>Add the CMake option <span class="tt">RABERU_EXTERNAL_DEPENDENCIES</span>, for taking copacabana and TTS from the environment (<a href="https://github.com/jfalcou/raberu/pull/64">#64</a>)</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+Fixes</h2>
+<ul>
+<li>Fix <span class="tt">rbr::result::fetch_t</span> on types derived from <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a></span> (<a href="https://github.com/jfalcou/raberu/commit/c5290e98c5e18288fed33ea14ce1590be49e2d92">c5290e9</a>)</li>
+<li>Fix the build with the standard library of the Android NDK (<a href="https://github.com/jfalcou/raberu/pull/16">#16</a>)</li>
+<li>Fix string literals as values of a keyword, and named variables as values of a typed keyword (<a href="https://github.com/jfalcou/raberu/pull/18">#18</a>)</li>
+<li>Fix <span class="tt">rbr::result::fetch_t</span> on values without a default constructor (<a href="https://github.com/jfalcou/raberu/pull/19">#19</a>)</li>
+<li>Fix the type names displayed under MSVC (<a href="https://github.com/jfalcou/raberu/pull/68">#68</a>)</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+Version 1.1.1 - Emissary</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+Bug Fixes</h2>
+<ul>
+<li>Fix the installation of <span class="tt">raberu.hpp</span> by <span class="tt">cmake --install</span>.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+Version 1.1 - Emissary</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 Bug Fixes</h2>
 <ul>
 <li>Moved from <span class="tt">pragma once</span> to <span class="tt">#ifndef</span> to allow for multiple raberu files to coexist in multiple projects.</li>
 <li>Fixed a regression in Visual Studio that affected ability to run tests.</li>
 <li>Fix #6 - Compile-time ID are now properly displayed and compared without any issues due to terminal <span class="tt">\0</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 New Features</h2>
 <ul>
 <li>Fix #4 - Simplify and generalize custom keyword generation A new CRTP class <span class="tt"><a class="el" href="structrbr_1_1as__keyword.html" title="Base class for keyword definition.">rbr::as_keyword</a></span> streamlines the definition of compact keyword by users while supporting the whole range of built-in keywords. Associated documentation has been updated.</li>
@@ -159,9 +196,9 @@ New Features</h2>
 <li>Fix #5 - Mass extractors for keyword and values <span class="tt"><a class="el" href="group__stng_ga896526026e355f76431a11b9b06a0d48.html#ga896526026e355f76431a11b9b06a0d48" title="Retrieved the list of all keywords in a settings.">rbr::keywords</a></span> and<span class="tt"><a class="el" href="group__stng_ga3f22cab5c8d14abf79568a123cdc4dfd.html#ga3f22cab5c8d14abf79568a123cdc4dfd" title="Retrieved the list of all value stored in a settings.">rbr::values</a></span> can be used to retrieve a tuple-like object containing all the keywords or values from a bundle of options.</li>
 <li><span class="tt">rbr::get_type</span> is removed and is replaced by <span class="tt"><a class="el" href="group__stng_gab9ee73c2f143fc87e4f572624d671f29.html#gab9ee73c2f143fc87e4f572624d671f29" title="Retrieved a value via a keyword.">rbr::fetch</a></span> and <span class="tt">rbr::result::fetch_t</span>. This functions provides an infix syntax for options access.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 Version 1.0 - Emissary</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 First autonomous public release.</h2>
 <p><b>RABERU</b> (ラベル組) is now independent of the OFW repository. </p>
 </div></div><!-- contents -->

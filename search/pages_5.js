@@ -1,7 +1,7 @@
 var searchData=
 [
   ['change_20log_0',['Change Log',['../changelog.html',1,'']]],
-  ['changes_1',['Breaking Changes',['../changelog.html#autotoc_md23',1,'']]],
+  ['changes_1',['Changes',['../changelog.html#autotoc_md23',1,'Breaking Changes'],['../changelog.html#autotoc_md25',1,'Breaking Changes']]],
   ['checked_20keywords_2',['Checked keywords',['../tutorial.html#tutorial-checked',1,'']]],
   ['cmake_20fetchcontent_3',['CMake FetchContent',['../setup.html#setup-fetchcontent',1,'']]],
   ['cpm_4',['Setup with CPM',['../setup.html#setup-cpm',1,'']]],

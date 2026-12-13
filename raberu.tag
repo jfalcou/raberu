@@ -62,10 +62,10 @@
       <arglist>(ID id) noexcept</arglist>
     </member>
     <member kind="function">
-      <type>constexpr auto</type>
+      <type>consteval auto</type>
       <name>operator&quot;&quot;_kw</name>
-      <anchorfile>group__udls_ga86a979e01a966f4538cedfd2082bc797.html</anchorfile>
-      <anchor>ga86a979e01a966f4538cedfd2082bc797</anchor>
+      <anchorfile>group__udls_ga4cc29367d3c3a48a906efad1a8e042e7.html</anchorfile>
+      <anchor>ga4cc29367d3c3a48a906efad1a8e042e7</anchor>
       <arglist>() noexcept</arglist>
     </member>
   </compound>
@@ -210,10 +210,10 @@
       <arglist>(Tag id) noexcept</arglist>
     </member>
     <member kind="function">
-      <type>constexpr auto</type>
+      <type>consteval auto</type>
       <name>operator&quot;&quot;_fl</name>
-      <anchorfile>group__udls_ga0cdec845c68884472bb41b79f7912db5.html</anchorfile>
-      <anchor>ga0cdec845c68884472bb41b79f7912db5</anchor>
+      <anchorfile>group__udls_ga4646ff3e4cccbea6fe8da33d00e313bd.html</anchorfile>
+      <anchor>ga4646ff3e4cccbea6fe8da33d00e313bd</anchor>
       <arglist>() noexcept</arglist>
     </member>
   </compound>
@@ -489,10 +489,10 @@
     <filename>namespacerbr_1_1literals.html</filename>
     <class kind="struct">rbr::literals::str</class>
     <member kind="function">
-      <type>constexpr auto</type>
+      <type>consteval auto</type>
       <name>operator&quot;&quot;_id</name>
-      <anchorfile>group__udls_ga8b614b5edfe2ff77c9165656ba9a7dfe.html</anchorfile>
-      <anchor>ga8b614b5edfe2ff77c9165656ba9a7dfe</anchor>
+      <anchorfile>group__udls_gaa2cbaec25865e8260145b9ac7e0f8b77.html</anchorfile>
+      <anchor>gaa2cbaec25865e8260145b9ac7e0f8b77</anchor>
       <arglist>() noexcept</arglist>
     </member>
   </compound>
@@ -603,24 +603,24 @@
     <title>User-defined Literal operators</title>
     <filename>group__udls.html</filename>
     <member kind="function">
-      <type>constexpr auto</type>
+      <type>consteval auto</type>
       <name>rbr::flag_keyword::operator&quot;&quot;_fl</name>
-      <anchorfile>group__udls_ga0cdec845c68884472bb41b79f7912db5.html</anchorfile>
-      <anchor>ga0cdec845c68884472bb41b79f7912db5</anchor>
+      <anchorfile>group__udls_ga4646ff3e4cccbea6fe8da33d00e313bd.html</anchorfile>
+      <anchor>ga4646ff3e4cccbea6fe8da33d00e313bd</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
-      <type>constexpr auto</type>
+      <type>consteval auto</type>
       <name>rbr::literals::operator&quot;&quot;_id</name>
-      <anchorfile>group__udls_ga8b614b5edfe2ff77c9165656ba9a7dfe.html</anchorfile>
-      <anchor>ga8b614b5edfe2ff77c9165656ba9a7dfe</anchor>
+      <anchorfile>group__udls_gaa2cbaec25865e8260145b9ac7e0f8b77.html</anchorfile>
+      <anchor>gaa2cbaec25865e8260145b9ac7e0f8b77</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
-      <type>constexpr auto</type>
+      <type>consteval auto</type>
       <name>rbr::any_keyword::operator&quot;&quot;_kw</name>
-      <anchorfile>group__udls_ga86a979e01a966f4538cedfd2082bc797.html</anchorfile>
-      <anchor>ga86a979e01a966f4538cedfd2082bc797</anchor>
+      <anchorfile>group__udls_ga4cc29367d3c3a48a906efad1a8e042e7.html</anchorfile>
+      <anchor>ga4cc29367d3c3a48a906efad1a8e042e7</anchor>
       <arglist>() noexcept</arglist>
     </member>
   </compound>

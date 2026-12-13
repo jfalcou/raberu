@@ -2,7 +2,7 @@ var searchData=
 [
   ['call_0',['call',['../structrbr_1_1call.html',1,'rbr']]],
   ['change_20log_1',['Change Log',['../changelog.html',1,'']]],
-  ['changes_2',['Breaking Changes',['../changelog.html#autotoc_md23',1,'']]],
+  ['changes_2',['Changes',['../changelog.html#autotoc_md23',1,'Breaking Changes'],['../changelog.html#autotoc_md25',1,'Breaking Changes']]],
   ['checked_20keywords_3',['Checked keywords',['../tutorial.html#tutorial-checked',1,'']]],
   ['checked_5fkeyword_4',['checked_keyword',['../structrbr_1_1checked__keyword.html',1,'rbr']]],
   ['cmake_20fetchcontent_5',['CMake FetchContent',['../setup.html#setup-fetchcontent',1,'']]],

@@ -1,7 +1,7 @@
 {
-    "branch_covered": 17,
-    "branch_percent": 85.0,
-    "branch_total": 20,
+    "branch_covered": 13,
+    "branch_percent": 81.2,
+    "branch_total": 16,
     "files": [
         {
             "branch_covered": 1,
@@ -16,9 +16,9 @@
             "line_total": 4
         },
         {
-            "branch_covered": 1,
-            "branch_percent": 100.0,
-            "branch_total": 1,
+            "branch_covered": 0,
+            "branch_percent": null,
+            "branch_total": 0,
             "filename": "include/raberu/impl/algo/fetch.hpp",
             "function_covered": 15,
             "function_percent": 100.0,
@@ -56,12 +56,12 @@
             "branch_percent": 100.0,
             "branch_total": 5,
             "filename": "include/raberu/impl/keywords.hpp",
-            "function_covered": 152,
+            "function_covered": 108,
             "function_percent": 100.0,
-            "function_total": 152,
-            "line_covered": 36,
+            "function_total": 108,
+            "line_covered": 31,
             "line_percent": 100.0,
-            "line_total": 36
+            "line_total": 31
         },
         {
             "branch_covered": 0,
@@ -76,9 +76,9 @@
             "line_total": 10
         },
         {
-            "branch_covered": 10,
-            "branch_percent": 76.9,
-            "branch_total": 13,
+            "branch_covered": 7,
+            "branch_percent": 70.0,
+            "branch_total": 10,
             "filename": "include/raberu/impl/settings.hpp",
             "function_covered": 331,
             "function_percent": 100.0,
@@ -88,12 +88,12 @@
             "line_total": 22
         }
     ],
-    "function_covered": 541,
+    "function_covered": 497,
     "function_percent": 100.0,
-    "function_total": 541,
+    "function_total": 497,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 93,
+    "line_covered": 88,
     "line_percent": 100.0,
-    "line_total": 93,
+    "line_total": 88,
     "root": "../../.."
 }

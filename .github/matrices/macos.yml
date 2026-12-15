@@ -5,6 +5,7 @@
 ##======================================================================================================================
 ## Read by copacabana's architectures.yml: the macos rows, one job on one runner.
 runs-on: macos-15
+build-targets: raberu-test
 rows:
   - { name: "apple-clang"       , preset: "clang"         }
   - { name: "apple-clang libc++", preset: "clang-libc++"  }

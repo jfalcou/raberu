@@ -12,11 +12,11 @@
 namespace rbr
 {
   //====================================================================================================================
-  //! @ingroup stng
+  //! @ingroup raberu_stng
   //! @brief Checks the equivalence of two rbr::settings
   //!
-  //! Two rbr::settings are equivalent if they contain the same exact set of keywords irregardless
-  //! of their values or value types.
+  //! Two rbr::settings are equivalent if they have the same keywords, in any order, whatever their
+  //! values.
   //!
   //! @tparam S1 rbr::settings to compare
   //! @tparam S2 rbr::settings to compare
@@ -30,7 +30,7 @@ namespace rbr
   //! }
   //! @endcode
   //!
-  //! Contains the result of a call to rbr::is_equivalent.
+  //! `is_equivalent_v<S1, S2>` is the value of `rbr::is_equivalent<S1, S2>`.
   //!
   //! ## Example:
   //! @include doc/is_equivalent.cpp

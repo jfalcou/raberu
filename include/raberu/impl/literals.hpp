@@ -15,15 +15,16 @@
 #include <utility>
 
 //======================================================================================================================
-//! @defgroup utility   Helper types and function
-//! @brief    Tools for interacting with Raberu components
+//! @defgroup raberu_utility   Helper types and functions
+//! @ingroup  raberu_main
+//! @brief    Identifiers, compile-time strings, type lists, and literals
 //======================================================================================================================
 
 //======================================================================================================================
-//! @ingroup  utility
+//! @ingroup  raberu_utility
 //! @{
-//!   @defgroup udls   User-defined Literal operators
-//!   @brief    UDL operators
+//!   @defgroup raberu_udls   User-defined literal operators
+//!   @brief    Literal operators for creating keywords and their identifiers
 //! @}
 //======================================================================================================================
 namespace rbr::_
@@ -87,13 +88,18 @@ namespace rbr
 {
   //====================================================================================================================
   //! @namespace rbr::literals
-  //! @brief Raberu literals namespace
+  //! @brief **RABERU** literals namespace
   //====================================================================================================================
   namespace literals
   {
     //==================================================================================================================
-    //! @ingroup utility
-    //! @brief Compile-time static string
+    //! @ingroup raberu_utility
+    //! @brief String usable as a template argument
+    //!
+    //! The string has at most `RBR_MAX_LITERAL_SIZE - 1` characters, 31 by default.
+    //!
+    //! ## Example:
+    //! @include doc/str.cpp
     //==================================================================================================================
     struct str
     {
@@ -114,7 +120,10 @@ namespace rbr
       {
       }
 
+      /// Returns the number of characters, the final null character included
       constexpr std::size_t size() const { return size_; }
+
+      /// Returns the characters, the final null character excluded
       constexpr std::string_view value() const { return std::string_view(&data_[0], size_ - 1); }
 
       friend std::ostream& operator<<(std::ostream& os, str const& s) { return os << '\'' << s.value() << '\''; }
@@ -122,22 +131,40 @@ namespace rbr
   }
 
   //====================================================================================================================
-  //! @ingroup utility
-  //! @brief Compile-time text based ID
-  //! @tparam ID Compile-time string for the ID
+  //! @ingroup raberu_utility
+  //! @brief Keyword identifier made of a string
+  //!
+  //! @tparam ID String of the identifier
+  //!
+  //! ## Example:
+  //! @include doc/literal_id.cpp
+  //!
+  //! @see @ref raberu_literals_id
   //====================================================================================================================
   template<literals::str ID> struct id_
   {
-    /// Inserts an rbr::id_ in an output stream
+    /// Writes the string of the identifier between quotes to an output stream
     friend std::ostream& operator<<(std::ostream& os, id_ const&) { return os << ID; }
   };
 
   namespace literals
   {
     //==================================================================================================================
-    //! @ingroup udls
-    //! @brief Forms an ID constant literal
-    //! @return An instance of rbr::id_ for the specified string
+    //! @defgroup raberu_literals_id rbr::literals::operator""_id
+    //! @ingroup raberu_udls
+    //! @brief Forms an instance of rbr::id_ from a string literal
+    //==================================================================================================================
+    //! @ingroup raberu_literals_id
+    //!
+    //! The result is passed to rbr::keyword or rbr::flag.
+    //!
+    //! The string has at most `RBR_MAX_LITERAL_SIZE - 1` characters, 31 by default. To raise the limit, define
+    //! `RBR_MAX_LITERAL_SIZE` before the first include of the library.
+    //!
+    //! @return An rbr::id_ made of the string
+    //!
+    //! ## Example:
+    //! @include doc/literal_id.cpp
     //==================================================================================================================
     template<str ID> consteval auto operator""_id() noexcept
     {

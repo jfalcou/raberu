@@ -6,28 +6,29 @@
 
     <tab type="usergroup" visible="yes"     title="How-Tos" url="@ref setup">
       <tab type="user" url="@ref setup"     title="Setup"/>
-      <tab type="user" url="@ref tutorial"  title="RABERU 101"/>
-      <tab type="user" url="@ref custom"    title="Customizing Keywords"/>
+      <tab type="user" url="@ref tutorial"  title="Named Parameters"/>
+      <tab type="user" url="@ref custom"    title="Custom Keywords"/>
     </tab>
 
     <tab type="usergroup" visible="yes" title="Reference Documentation" url="@ref rbr">
-      <tab type="usergroup" visible="yes" title="Main API" url="@ref kwds">
-        <tab type="user" url="@ref kwds"     title="Keywords"/>
-        <tab type="user" url="@ref stng"     title="Settings"/>
+      <tab type="usergroup" visible="yes" title="Main API" url="@ref raberu_kwds">
+        <tab type="user" url="@ref raberu_kwds"     title="Keywords"/>
+        <tab type="user" url="@ref raberu_stng"     title="Settings"/>
+        <tab type="user" url="@ref raberu_utility"  title="Utilities"/>
       </tab>
       <tab type="concepts" visible="yes" title="Concepts"/>
-      <tab type="user" url="@ref rbr"     title="Raberu Namespace"/>
+      <tab type="user" url="@ref rbr"     title="RABERU Namespace"/>
     </tab>
 
     <tab type="usergroup" visible="yes" title="About The Library" url="@ref changelog">
        <tab type="user" url="@ref changelog" title="Changelog"/>
-       <tab type="user" url="@ref licence" title="Licence"/>
+       <tab type="user" url="@ref licence" title="License"/>
     </tab>
   </navindex>
 
   <!-- Layout definition for a class page -->
   <class>
-    <briefdescription visible="yes"/>
+    <briefdescription visible="no"/>
     <includes visible="$SHOW_HEADERFILE"/>
     <detaileddescription title=""/>
     <memberdecl>
@@ -84,7 +85,7 @@
 
   <!-- Layout definition for a namespace page -->
   <namespace>
-    <briefdescription visible="yes"/>
+    <briefdescription visible="no"/>
     <detaileddescription title=""/>
     <memberdecl>
       <nestednamespaces visible="yes" title=""/>
@@ -116,7 +117,7 @@
 
   <!-- Layout definition for a concept page -->
   <concept>
-    <briefdescription visible="yes"/>
+    <briefdescription visible="no"/>
     <includes visible="$SHOW_HEADERFILE"/>
     <detaileddescription title=""/>
     <definition visible="yes" title=""/>
@@ -162,7 +163,8 @@
   </file>
   <!-- Layout definition for a group page -->
   <group>
-    <briefdescription visible="yes"/>
+    <briefdescription visible="no"/>
+    <detaileddescription title=""/>
     <groupgraph visible="$GROUP_GRAPHS"/>
     <memberdecl>
       <nestedgroups visible="yes" title=""/>

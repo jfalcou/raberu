@@ -5,6 +5,7 @@
 **/
 #include <raberu/raberu.hpp>
 #include <iostream>
+#include <string>
 
 int main()
 {
@@ -12,13 +13,14 @@ int main()
   constexpr auto aligned = "aligned"_fl;
   constexpr auto transparent = "transparent"_fl;
 
-  rbr::settings v("surname"_kw = std::string{"john"}, "value"_kw = 3.f, aligned, transparent);
+  rbr::settings v("surname"_kw = std::string{"john"}, "value"_kw = 3.f, aligned,
+                  transparent);
 
   std::cout << v << "\n";
 
-  auto unaligned = drop(aligned, v);
-  auto unamed = drop("surname"_kw, v);
+  auto unaligned = rbr::drop(aligned, v);
+  auto unnamed = rbr::drop("surname"_kw, v);
 
   std::cout << unaligned << "\n";
-  std::cout << unamed << "\n";
+  std::cout << unnamed << "\n";
 }

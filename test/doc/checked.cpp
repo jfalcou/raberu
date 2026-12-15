@@ -5,6 +5,7 @@
 **/
 #include <raberu/raberu.hpp>
 #include <iostream>
+#include <type_traits>
 
 using namespace rbr::literals;
 

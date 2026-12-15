@@ -15,7 +15,7 @@ template<rbr::concepts::option... Params> void check_options(Params const&... ps
 {
   auto s = rbr::settings(ps...);
   std::cout << "Modal window: " << std::boolalpha << s[is_modal] << " - "
-            << "autosave: " << std::boolalpha << s[autosave] << "\n";
+            << "autosave: " << s[autosave] << "\n";
 }
 
 int main()

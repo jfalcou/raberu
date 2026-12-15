@@ -9,13 +9,17 @@
 
 //! [Custom Show]
 #include <raberu/raberu.hpp>
+#include <ostream>
 
-// Defines a keyword type that only accept floating point value
+// Writes the value as a price
 struct price_keyword : rbr::as_keyword<price_keyword>
 {
   using rbr::as_keyword<price_keyword>::operator=;
 
-  std::ostream& display(std::ostream& os, auto const& v) { return os << "Price: " << v << '$'; }
+  std::ostream& display(std::ostream& os, auto const& v) const
+  {
+    return os << "Price: " << v << '$';
+  }
 };
 
 inline constexpr price_keyword price = {};

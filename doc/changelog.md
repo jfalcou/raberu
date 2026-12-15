@@ -57,7 +57,7 @@ Change Log {#changelog}
 * Fix #2 - Implement direct keyword value access
   Keyword can now fetch themselves from a bundles of options. E.g
 
-  ``` c++
+  ```cpp
   inline constexpr auto coord_    = "coord"_kw;
   inline constexpr auto is_modal_ = "is_modal"_fl;
 
@@ -65,7 +65,7 @@ Change Log {#changelog}
   ```
 
 * Fix #5 - Mass extractors for keyword and values
-  `rbr::keywords` and`rbr::values` can be used to retrieve a tuple-like object containing all the
+  `rbr::keywords` and `rbr::values` can be used to retrieve a tuple-like object containing all the
   keywords or values from a bundle of options.
 
 * `rbr::get_type` is removed and is replaced by `rbr::fetch` and `rbr::result::fetch_t`.

@@ -13,14 +13,17 @@
 
 //======================================================================================================================
 //! @namespace rbr::concepts
-//! @brief Raberu Concepts namespace
+//! @brief **RABERU** concepts namespace
 //======================================================================================================================
 namespace rbr::concepts
 {
   //====================================================================================================================
-  //! @brief Keyword concept
+  //! @brief Type that can be bound to a value as an option
   //!
-  //! A Keyword type is able to be bound to a value as an [Option](@ref rbr::concepts::option)
+  //! A class that derives from rbr::as_keyword satisfies this concept, and so does rbr::flag_keyword.
+  //!
+  //! ## Example:
+  //! @include doc/concept_keyword.cpp
   //====================================================================================================================
   template<typename K>
   concept keyword = requires(K k) {
@@ -29,10 +32,12 @@ namespace rbr::concepts
   };
 
   //====================================================================================================================
-  //! @brief Option concept
+  //! @brief Type that binds a keyword to a value
   //!
-  //! An Option type can be aggregated in a [Settings](@ref rbr::concepts::settings) and be
-  //! fetched later
+  //! rbr::option satisfies this concept, and so does rbr::flag_keyword.
+  //!
+  //! ## Example:
+  //! @include doc/tutorial01.cpp
   //====================================================================================================================
   template<typename O>
   concept option = requires(O const& o) {
@@ -42,18 +47,24 @@ namespace rbr::concepts
   };
 
   //====================================================================================================================
-  //! @brief Settings concept
+  //! @brief Type that groups options
   //!
-  //! A Settings is a group of [Options](@ref rbr::concepts::option)
+  //! rbr::settings satisfies this concept.
+  //!
+  //! ## Example:
+  //! @include doc/contains.cpp
   //====================================================================================================================
   template<typename S>
   concept settings = requires(S const& s) { typename S::rbr_settings; };
 
   //====================================================================================================================
-  //! @brief Exact match concept helper
+  //! @brief Type of an option of a given keyword
   //!
-  //! rbr::concepts::exactly is to be used to constraint functions template parameter to be an
-  //! instantiation of a precise [Keyword](@ref rbr::concepts::keyword)
+  //! The type `Option` satisfies `exactly<Keyword>` if it is the type of an option of the keyword
+  //! `Keyword`.
+  //!
+  //! ## Example:
+  //! @include doc/exactly.cpp
   //====================================================================================================================
   template<typename Option, auto Keyword>
   concept exactly = stdfix::same_as<typename Option::keyword_type, std::remove_cvref_t<decltype(Keyword)>>;

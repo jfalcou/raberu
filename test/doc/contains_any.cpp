@@ -10,7 +10,8 @@ using namespace rbr::literals;
 
 template<rbr::concepts::settings S> void check_contains_any(S const&)
 {
-  if constexpr (S::contains_any("value"_kw, "active"_fl)) std::cout << "Correct settings\n";
+  if constexpr (S::contains_any("value"_kw, "active"_fl))
+    std::cout << "Correct settings\n";
   else std::cout << "Incorrect settings\n";
 }
 

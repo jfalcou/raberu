@@ -11,14 +11,18 @@ using namespace rbr::literals;
 
 inline constexpr auto unrolling = rbr::keyword("unrolling"_id);
 
-template<int N> inline constexpr auto unroll = (unrolling = std::integral_constant<int, N>{});
+template<int N>
+inline constexpr auto unroll = (unrolling = std::integral_constant<int, N>{});
+inline constexpr auto no_unrolling = unroll<1>;
 
-void f(rbr::concepts::option auto const& s)
+void f(rbr::concepts::option auto const& opt)
 {
-  std::cout << rbr::settings(s) << "\n";
+  auto const values = rbr::settings(opt);
+  std::cout << "Unrolled by " << values[unrolling] << "\n";
 }
 
 int main()
 {
+  f(no_unrolling);
   f(unroll<8>);
 }

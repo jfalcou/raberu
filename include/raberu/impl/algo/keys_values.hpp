@@ -32,25 +32,28 @@ namespace rbr
   }
 
   //====================================================================================================================
-  //! @ingroup stng
-  //! @brief Retrieved the list of all keywords in a settings
+  //! @defgroup raberu_keywords rbr::keywords
+  //! @ingroup raberu_stng
+  //! @brief Retrieves the list of the keywords of a rbr::settings
+  //====================================================================================================================
+  //! @ingroup raberu_keywords
   //!
-  //! @tparam List  A n-ary template type to hold the result values
+  //! @tparam List  Variadic template for the result type
   //! @param s      Settings to inspect
-  //! @return An instance of rbr::type containing all the keyword from a rbr::settings.
+  //! @return An instance of `List` containing the keywords of `s`, in their order.
   //!
   //! ## Helper Types
   //! @code
   //! namespace rbr::result
   //! {
-  //!   template<template<typename...> class List, typename Settings> struct keywords;
+  //!   template<typename Settings, template<typename...> class List = types> struct keywords;
   //!
-  //!   template<template<typename...> class List, typename Settings>
-  //!   using keywords_t = typename keywords<List,Settings>::type;
+  //!   template<typename Settings, template<typename...> class List = types>
+  //!   using keywords_t = typename keywords<Settings,List>::type;
   //! }
   //! @endcode
   //!
-  //! Return the type of a call to rbr::keywords.
+  //! `keywords_t<Settings, List>` is the result type of rbr::keywords.
   //!
   //! ## Example:
   //! @include doc/keywords.cpp
@@ -62,25 +65,28 @@ namespace rbr
   }
 
   //====================================================================================================================
-  //! @ingroup stng
-  //! @brief Retrieved the list of all value stored in a settings
+  //! @defgroup raberu_values rbr::values
+  //! @ingroup raberu_stng
+  //! @brief Retrieves the list of the values of a rbr::settings
+  //====================================================================================================================
+  //! @ingroup raberu_values
   //!
-  //! @tparam List  A n-ary template type to hold the result
+  //! @tparam List  Variadic template for the result type
   //! @param s      Settings to inspect
-  //! @return an instance of rbr::type containing all the values from a rbr::settings.
+  //! @return An instance of `List` containing the values of `s`, in their order. The value of a flag is the `bool` `true`.
   //!
   //! ## Helper Types
   //! @code
   //! namespace rbr::result
   //! {
-  //!   template<template<typename...> class List, typename Settings> struct values;
+  //!   template<typename Settings, template<typename...> class List = types> struct values;
   //!
-  //!   template<template<typename...> class List, typename Settings>
-  //!   using values_t = typename values<List,Settings>::type;
+  //!   template<typename Settings, template<typename...> class List = types>
+  //!   using values_t = typename values<Settings,List>::type;
   //! }
   //! @endcode
   //!
-  //! Return the type of a call to rbr::values.
+  //! `values_t<Settings, List>` is the result type of rbr::values.
   //!
   //! ## Example:
   //! @include doc/values.cpp

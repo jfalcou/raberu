@@ -1,102 +1,89 @@
 #error DO NOT INCLUDE - DOCUMENTATION PURPOSE ONLY
 
 //==================================================================================================
-/**
-  \page custom Tutorial: Customizing Keyword
-
-  @tableofcontents
-
-  \section custom_01 Using Pre-bound keyword
-
-  Sometimes you wish you could have a terser syntax for keyword parameters.
-  Let's say you want to pass a compile-time unrolling factor to some algorithm.
-
-  @code
-  // This is working but a bit verbose
-  using namespace rbr::literals;
-  inline constexpr auto unroll = rbr::keyword("unrolling"_id);
-
-  auto x = my_algorithm( unroll = std::integral_constant<int,4>{});
-  @endcode
-
-  One idea is to defines a **pre-bound keyword parameter**, i.e constructs an inline
-  variable initialized with the result of the assignment of a value to a keyword.
-
-  @code
-  using namespace rbr::literals;
-  inline constexpr auto unrolling = rbr::keyword("unrolling"_id);
-
-  template<int N> inline constexpr auto unroll = (unrolling = std::integral_constant<int,N>{});
-  @endcode
-
-  `unroll<N>` is now ready to be passed around. To retrieve it, you'll need to use
-  the `unrolling` keyword.
-
-  @include doc/tutorial04.cpp
-
-  \section custom_02 Custom RABERU Keywords
-
-  The keywords provided by **RABERU** can also be extended to propose a better user experience.
-  This includes using user-defined type instead of **RABERU** long symbol to improve diagnostic
-  , complex checks or provide custom display when using stream insertion of settings.
-
-  \subsection custom-extension  Extending RABERU Keywords
-  Let's start again with our unrolling option. This time we want to be able to be sure nobody
-  will use it with a non integral constant value and to display the value in a more informative way.
-  To do so, we can inherits from `rbr::as_keyword`, a CRTP enabled base class:
-
-  @code
-  struct unrolling : rbr::as_keyword<unrolling>
-  {
-    template<int N>
-    constexpr auto operator=(std::integral_constant<int,N> const&) const noexcept
-    {
-      return rbr::option<unrolling,std::integral_constant<int,N>>{};
-    }
-
-    std::ostream& display(std::ostream& os, auto v) const { return os << "Unroll Factor: " << v; }
-  };
-
-  template<int N> inline constexpr auto unroll = (unrolling{} = std::integral_constant<int,N>{});
-  @endcode
-
-  What if we call `f( unrolling{} = 3.f );` ? Well, we go this error message:
-
-  @code
-  example.cpp:25:18: error: no viable overloaded '='
-    f( unrolling{} = 3.f );
-       ~~~~~~~~~~~ ^ ~~~
-  <source>:8:18: note: candidate template ignored: could not match 'integral_constant<int, N>' against 'float'
-    constexpr auto operator=(std::integral_constant<int,N> const&) const noexcept
-  @endcode
-
-  \subsection custom-display Custom Keywords Display
-  Let's now improve the output of the option. Currently, the output is like:
-
-  @code
-  [unrolling] : 8 (std::integral_constant<int, 8>)
-  @endcode
-
-  A bit verbose especially for end-user.
-  Keyword-like entity can specialize a `display` member function to replace this output by a custom one.
-
-  @code
-  struct unrolling : rbr::as_keyword<unrolling>
-  {
-    template<int N>
-    constexpr auto operator=(std::integral_constant<int,N> const&) const noexcept
-    {
-      return rbr::option<unrolling,std::integral_constant<int,N>>{};
-    }
-
-    std::ostream& display(std::ostream& os, auto v) const { return os << "Unroll Factor: " << v; }
-  };
-  @endcode
-
-  The `display` member takes the output stream and the actual value of the option to be displayed.
-  One can then arrange those as they see fit, leading to a better output:
-
-  @include doc/tutorial05.cpp
-
-**/
+//! @page custom Custom Keywords
+//!
+//! @tableofcontents
+//!
+//! An option stored in a variable shortens the calls that use it. A keyword defined as a class selects
+//! the values it accepts and its line in the output of a rbr::settings.
+//!
+//! @section custom_01 Pre-bound options
+//!
+//! An option is an object, so a variable can store one, and a call can pass this variable in place of
+//! the assignment. Such a pre-bound option gives a name to a value that calls use often. When the values
+//! of a keyword form a family, such as the unrolling factors of a loop, a variable template may store one
+//! option per value, and its template argument selects the value.
+//!
+//! The function `f` reads an unrolling factor that is a `std::integral_constant`. The option
+//! `no_unrolling` binds the factor 1, and `unroll<8>` replaces `unrolling = std::integral_constant<int, 8>{}`
+//! in a call, while `f` still reads the value by the keyword `unrolling`:
+//!
+//! @include doc/tutorial04.cpp
+//!
+//! @section custom_02 Keyword classes
+//!
+//! A class that derives from rbr::as_keyword, with itself as the template argument, is a
+//! [keyword](@ref rbr::concepts::keyword). Compiler messages name this class, in place of a type such as
+//! `rbr::any_keyword<rbr::id_<rbr::literals::str{"color", 6}>>`.
+//!
+//! The `operator=` of rbr::as_keyword binds a value to the keyword. The implicit copy assignment
+//! operator of the class hides it, and a using declaration brings it back.
+//!
+//! The keyword `color` is an instance of such a class. The settings show its option under the class
+//! name, between brackets:
+//!
+//! @include doc/tutorial_class.cpp
+//!
+//! @subsection custom-check Accepted types
+//!
+//! A keyword class can define `check`, a public static member function template. `check<T>()` returns
+//! `true` when the keyword accepts a value of type `T`. When the value is a variable, `T` is a reference,
+//! which `std::remove_cvref_t` removes.
+//!
+//! The `operator=` of rbr::as_keyword calls `check`, and refuses a value whose type `check` rejects.
+//!
+//! The keyword `color` now accepts only `std::uint32_t` values:
+//!
+//! @include doc/tutorial_class_check.cpp
+//!
+//! @warning A private `check` is ignored, and the keyword then accepts every type.
+//!
+//! @subsection custom-extension Assignment
+//!
+//! A keyword class can define its own `operator=`, which returns an rbr::option. Its parameter then
+//! selects the accepted values, and its body computes the stored value.
+//!
+//! The `operator=` of `color_keyword` takes a CSS color, `#RRGGBB`, as a `std::string_view`, and
+//! stores its value as a `std::uint32_t`:
+//!
+//! @include doc/tutorial_class_assign.cpp
+//!
+//! Any other value is a compilation error, the integer `0xFF0000` included:
+//!
+//! @include errors/custom_assign_error.cpp
+//!
+//! @warning A default value, `k | v`, does not go through this `operator=`: only `check` restricts it.
+//!
+//! @subsection custom-display Display
+//!
+//! A keyword class changes its line in the output of a rbr::settings by one of two members:
+//!
+//! - `identifier`, a static member such as a `std::string_view`, which replaces the class name and
+//!   its brackets.
+//! - `display`, which takes the stream and the value, writes the line, and returns the stream.
+//!   rbr::settings adds the final newline.
+//!
+//! With its member `display`, the keyword `color` writes its value back as a CSS color,
+//! `color: #FF0000`:
+//!
+//! @include doc/tutorial_class_display.cpp
+//!
+//! <div class="section_buttons">
+//!
+//! | Previous | Next |
+//! |:---------|-----:|
+//! | [Named Parameters](@ref tutorial) |  |
+//!
+//! </div>
 //==================================================================================================

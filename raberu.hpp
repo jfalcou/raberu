@@ -253,7 +253,9 @@ namespace rbr
     {
       return _::type_or_<Keyword, std::remove_cvref_t<Type>>{RBR_FWD(v)};
     }
-    template<typename Func> constexpr auto operator|(call<Func>&& v) const noexcept
+    template<typename Func>
+    constexpr auto operator|(call<Func>&& v) const noexcept
+    requires(accept<std::invoke_result_t<Func>>())
     {
       return _::type_or_<Keyword, call<Func>>{RBR_FWD(v)};
     }

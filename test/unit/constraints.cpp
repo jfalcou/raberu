@@ -34,3 +34,12 @@ TTS_CASE("Check constrained keyword::operator= on named values")
   TTS_EQUAL(rbr::settings(angle = variable)[angle], 3.);
   TTS_EQUAL(rbr::settings(angle = constant)[angle], 4.);
 };
+
+TTS_CASE("Check constrained keyword::operator| on the result of rbr::call")
+{
+  auto as_double = []() { return 2.5; };
+  auto as_int = []() { return 2; };
+
+  TTS_EQUAL(rbr::settings(pattern = 'z')[angle | rbr::call(as_double)], 2.5);
+  TTS_EXPECT_NOT_COMPILES(as_int, { angle | rbr::call(as_int); });
+};

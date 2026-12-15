@@ -5,6 +5,7 @@ Change Log {#changelog}
 
 ## Breaking Changes
 * Make the one-argument constructors of `rbr::call` and `rbr::flag_keyword` explicit ([#76](https://github.com/jfalcou/raberu/pull/76))
+* Check the result type of the function given to `rbr::call` against the type a keyword accepts
 
 ## Fixes
 * Disable the unit tests by default when **RABERU** is built from another project

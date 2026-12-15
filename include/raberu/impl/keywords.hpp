@@ -28,7 +28,7 @@ namespace rbr
   //! @brief Wrapper of a function that computes the default value of a keyword
   //!
   //! `k | rbr::call(f)` gives the keyword `k` the default value `f()`. The function `f` is called only
-  //! if the settings have no value for `k`.
+  //! if the settings have no value for `k`. A keyword accepts `f` only if it accepts the type of `f()`.
   //!
   //! @tparam Func Type of the function
   //!
@@ -180,13 +180,18 @@ namespace rbr
     //==================================================================================================================
     //! @brief Gives the keyword the result of a function as its default value
     //!
+    //! This function takes part in overload resolution only if the keyword accepts the type of `f()`,
+    //! where `f` is the function wrapped by `v`.
+    //!
     //! @param v Function to call
     //! @return An object to pass to rbr::fetch or to the `operator[]` of rbr::settings.
     //!
     //! ## Example:
     //! @include doc/call.cpp
     //==================================================================================================================
-    template<typename Func> constexpr auto operator|(call<Func>&& v) const noexcept
+    template<typename Func>
+    constexpr auto operator|(call<Func>&& v) const noexcept
+    requires(accept<std::invoke_result_t<Func>>())
     {
       return _::type_or_<Keyword, call<Func>>{RBR_FWD(v)};
     }

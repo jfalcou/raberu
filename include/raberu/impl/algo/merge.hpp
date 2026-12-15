@@ -10,17 +10,30 @@
 namespace rbr
 {
   //================================================================================================
-  //! @ingroup stng
-  //! @related rbr::settings
-  //! @brief Merge two instances of rbr::settings
-  //!
-  //! Merge all options of `opts` and `defs`. If an options is present in both arguments, the one
-  //! from `opts` is used.
+  //! @defgroup raberu_merge rbr::merge
+  //! @ingroup raberu_stng
+  //! @brief Merges two instances of rbr::settings
+  //================================================================================================
+  //! @ingroup raberu_merge
   //!
   //! @param opts rbr::settings to merge
-  //! @param defs rbr::settings acting as default value
-  //! @return An instance of rbr::settings containing all options from `opts` and any options
-  //!         from `defs` not present in `opts`.
+  //! @param defs rbr::settings whose options are the defaults
+  //! @return An instance of rbr::settings containing the options of `opts`, then the options of `defs` whose
+  //!         keyword has no value in `opts`, each in their order.
+  //!
+  //! ## Helper Types
+  //! @code
+  //! namespace rbr::result
+  //! {
+  //!   template<concepts::settings S1, concepts::settings S2> struct merge;
+  //!
+  //!   template<concepts::settings S1, concepts::settings S2>
+  //!   using merge_t = typename merge<S1,S2>::type;
+  //! }
+  //! @endcode
+  //!
+  //! `merge_t<S1, S2>` is the result type of rbr::merge.
+  //!
   //! ## Example:
   //! @include doc/merge.cpp
   //================================================================================================

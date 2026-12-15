@@ -1,0 +1,17 @@
+/**
+  RABERU - Fancy Parameters Library
+  Copyright : RABERU Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+**/
+#include <raberu/raberu.hpp>
+#include <iostream>
+
+using namespace rbr::literals;
+
+// The width accepts an int alone
+inline constexpr auto width = rbr::keyword<int>("width"_id);
+
+int main()
+{
+  std::cout << rbr::settings(width = 800);
+}

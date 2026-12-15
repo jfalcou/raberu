@@ -32,16 +32,28 @@ namespace rbr
   }
 
   //====================================================================================================================
-  //! @ingroup stng
-  //! @related rbr::settings
-  //! @brief Remove an option from a rbr::settings
-  //!
-  //! Build a rbr::settings containing all options from s except for any option bound to the `k`
-  //! rbr::keyword.
+  //! @defgroup raberu_drop rbr::drop
+  //! @ingroup raberu_stng
+  //! @brief Removes an option from a rbr::settings
+  //====================================================================================================================
+  //! @ingroup raberu_drop
   //!
   //! @param k Keyword to remove
   //! @param s Original rbr::settings
-  //! @return An instance of rbr::settings containing all options of `s` except those bound to `k`.
+  //! @return An instance of rbr::settings containing the options of `s` in their order, except the one bound to `k`, if any.
+  //!
+  //! ## Helper Types
+  //! @code
+  //! namespace rbr::result
+  //! {
+  //!   template<concepts::keyword K, concepts::settings S> struct drop;
+  //!
+  //!   template<concepts::keyword K, concepts::settings S>
+  //!   using drop_t = typename drop<K,S>::type;
+  //! }
+  //! @endcode
+  //!
+  //! `drop_t<K, S>` is the result type of rbr::drop. `K` is the keyword type.
   //!
   //! ## Example:
   //! @include doc/drop.cpp

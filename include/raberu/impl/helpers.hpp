@@ -91,8 +91,13 @@ namespace rbr::_
 namespace rbr
 {
   //====================================================================================================================
-  //! @ingroup utility
-  //! @brief Lightweight variadic type list
+  //! @ingroup raberu_utility
+  //! @brief List of types
+  //!
+  //! @tparam T Types of the list
+  //!
+  //! ## Example:
+  //! @include doc/types.cpp
   //====================================================================================================================
   template<typename... T> struct types
   {

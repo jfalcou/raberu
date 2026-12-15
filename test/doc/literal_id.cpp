@@ -1,0 +1,19 @@
+/**
+  RABERU - Fancy Parameters Library
+  Copyright : RABERU Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+**/
+#include <raberu/raberu.hpp>
+#include <iostream>
+#include <type_traits>
+
+using namespace rbr::literals;
+
+// The identifier names a keyword restricted to floating-point types
+inline constexpr auto opacity = rbr::keyword<std::is_floating_point>("opacity"_id);
+
+int main()
+{
+  auto window = rbr::settings(opacity = 0.5);
+  std::cout << window[opacity] << "\n";
+}

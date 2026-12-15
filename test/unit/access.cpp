@@ -67,8 +67,9 @@ TTS_CASE("Check settings(...) operator[t | func()] behavior")
 
   auto values = rbr::settings(name_ = "Jane Doe"s, "default_init"_fl, "value"_kw = 65);
   auto or_else = [&]() { return values.size() * values["value"_kw]; };
+  auto or_else_name = []() { return "John Doe"s; };
 
-  TTS_EQUAL(values[name_ | rbr::call(or_else)], "Jane Doe"s);
+  TTS_EQUAL(values[name_ | rbr::call(or_else_name)], "Jane Doe"s);
   TTS_EQUAL(values["default_init"_fl | rbr::call(or_else)], true);
   TTS_EQUAL(values["value"_kw | rbr::call(or_else)], 65);
 
@@ -80,9 +81,10 @@ TTS_CASE("Check settings(...) operator[t | func()] constexpr behavior")
 {
   constexpr auto values = rbr::settings(is_modal_, value_ = 1337.42f);
   auto or_else = []() { return 42.69; };
+  auto or_else_float = []() { return 42.69f; };
 
   TTS_CONSTEXPR_EQUAL(values[is_modal_ | rbr::call(or_else)], true);
-  TTS_CONSTEXPR_EQUAL(values[value_ | rbr::call(or_else)], 1337.42f);
+  TTS_CONSTEXPR_EQUAL(values[value_ | rbr::call(or_else_float)], 1337.42f);
 
   TTS_CONSTEXPR_EQUAL(values["perform_copy"_fl | rbr::call(or_else)], 42.69);
   TTS_CONSTEXPR_EQUAL(values["other_kw"_kw | rbr::call(or_else)], 42.69);

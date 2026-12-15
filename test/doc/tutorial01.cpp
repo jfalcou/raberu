@@ -7,7 +7,7 @@
 #include <string>
 #include <iostream>
 
-template<rbr::concepts::option P0, rbr::concepts::option P1> auto replicate(P0 p0, P1 p1)
+auto replicate(rbr::concepts::option auto p0, rbr::concepts::option auto p1)
 {
   using namespace rbr::literals;
 

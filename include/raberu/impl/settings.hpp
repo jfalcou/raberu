@@ -12,16 +12,22 @@
 #include <type_traits>
 
 //==================================================================================================
-//! @ingroup  main
+//! @ingroup  raberu_main
 //! @{
-//!   @defgroup stng Settings definitions and handling
-//!   @brief    Functions and types to handle RABERU settings
+//!   @defgroup raberu_stng Settings
+//!   @brief    Types and functions that build and read settings
 //! @}
 //==================================================================================================
 
 namespace rbr
 {
-  /// Type indicating that a [Keyword](@ref rbr::concepts::keyword) is not available
+  //================================================================================================
+  //! @ingroup raberu_stng
+  //! @brief Result of the lookup of a keyword without a value
+  //!
+  //! ## Example:
+  //! @include doc/unknown_key.cpp
+  //================================================================================================
   struct unknown_key
   {
     using type = unknown_key;
@@ -37,31 +43,35 @@ namespace rbr
   };
 
   //================================================================================================
-  //! @ingroup stng
-  //! @brief Defines a group of options for processing
+  //! @ingroup raberu_stng
+  //! @brief Group of options
   //!
-  //! rbr::settings acts as an aggregation of [Options](@ref rbr::concepts::option) (ie pair of
-  //! [Keyword](@ref rbr::concepts::keyword)/value) that provides an user-interface for accessing
-  //! or managing said [Options](@ref rbr::concepts::option) and to gather informations.
+  //! Each [keyword](@ref rbr::concepts::keyword) has at most one [option](@ref rbr::concepts::option)
+  //! in the settings.
   //!
-  //! @tparam Opts  List of [options](@ref rbr::concepts::option) aggregated
+  //! @tparam Opts  Types of the options
+  //!
+  //! ## Example:
+  //! @include doc/tutorial03.cpp
+  //!
+  //! @see rbr::drop
+  //! @see rbr::merge
   //================================================================================================
   template<concepts::option... Opts> struct settings
   {
     using rbr_settings = void;
     using base = aggregator<Opts...>;
 
-    /// Constructor from a variadic pack of rbr::concepts::option
+    /// Constructs the settings from a copy of each option
     constexpr settings(Opts const&... opts) : content_(opts...) {}
 
-    /// Number of options in current rbr::settings
+    /// Returns the number of options in the settings
     static constexpr std::ptrdiff_t size() noexcept { return sizeof...(Opts); }
 
     //==============================================================================================
-    //! @brief Checks if a given rbr::keyword is stored inside rbr::settings
+    //! @brief Checks whether the settings have an option of a keyword
     //! @param kw Keyword to check
-    //! @return An instance of `std::true_type` if current setting contains an option based on `kw`.
-    //!         Otherwise, return an instance of `std::false_type`.
+    //! @return `true` if the settings have an option of `kw`, `false` otherwise.
     //! ## Example:
     //! @include doc/contains.cpp
     //==============================================================================================
@@ -72,10 +82,9 @@ namespace rbr
     }
 
     //==============================================================================================
-    //! @brief Checks if rbr::settings contains at least one of maybe keyword
+    //! @brief Checks whether the settings have an option of at least one of the given keywords
     //! @param ks Keywords to check
-    //! @return An instance of `std::true_type` if current setting contains at least one option
-    //!         based on any of the `ks`. Otherwise, return an instance of `std::false_type`.
+    //! @return `true` if the settings have an option of at least one of the `ks`, `false` otherwise.
     //! ## Example:
     //! @include doc/contains_any.cpp
     //==============================================================================================
@@ -85,10 +94,10 @@ namespace rbr
     }
 
     //==============================================================================================
-    //! @brief Checks if rbr::settings contains options based only on selected keywords
+    //! @brief Checks whether the settings have options of the given keywords only
     //! @param ks Keywords to check
-    //! @return An instance of `std::true_type` if current setting contains only options
-    //!         based on any of the `ks`. Otherwise, return an instance of `std::false_type`.
+    //! @return `true` if the settings have no option of a keyword other than the `ks`, `false` otherwise.
+    //!         The settings can lack an option for some of the `ks`.
     //! ## Example:
     //! @include doc/contains_only.cpp
     //==============================================================================================
@@ -101,10 +110,9 @@ namespace rbr
     }
 
     //==============================================================================================
-    //! @brief Checks if rbr::settings contains no options based on any of the selected keywords
+    //! @brief Checks whether the settings have no option of any of the given keywords
     //! @param ks Keywords to check
-    //! @return An instance of `std::true_type` if current setting contains no options
-    //!         based on any of the `ks`. Otherwise, return an instance of `std::false_type`.
+    //! @return `true` if the settings have no option of any of the `ks`, `false` otherwise.
     //! ## Example:
     //! @include doc/contains_none.cpp
     //==============================================================================================
@@ -114,26 +122,31 @@ namespace rbr
     }
 
     //==============================================================================================
-    //! @brief Retrieved a value via a keyword
+    //! @brief Retrieves a value via a keyword
     //!
-    //! Retrieve the value bound to a given keyword `k` inside current rbr::settings instance.
-    //! If such a keyword is not present, either an instance of rbr::unknown_key is returned or
-    //! a default value or function call will be returned.
+    //! The result is the value bound to `k`. If the settings have no such value, the result is:
     //!
-    //! @param k Keywords to check
-    //! @return If any, the value bound to `k`.
+    //!   - the value `v` for a keyword with a default value, `k | v`,
+    //!   - the result of `f()` for a keyword with a default function, `k | rbr::call(f)`,
+    //!   - `false` for a flag without a default,
+    //!   - an instance of rbr::unknown_key for any other keyword.
+    //!
+    //! The result is returned by value.
+    //!
+    //! @param k Keyword to look for
+    //! @return The value bound to `k`, or the result given above.
     //! ## Example:
     //! @include doc/subscript.cpp
     //==============================================================================================
     template<concepts::keyword Key> constexpr auto operator[](Key const& k) const noexcept { return content_(k); }
 
-    //! @overload
+    /// Returns `true` if the settings contain the flag, `false` otherwise
     template<typename Keyword> constexpr auto operator[](flag_keyword<Keyword> const&) const noexcept
     {
       return contains(flag_keyword<Keyword>{});
     }
 
-    //! @overload
+    /// Retrieves the value of a keyword with its default, `k | v` or `k | rbr::call(f)`
     template<concepts::keyword Key, typename Value> constexpr auto operator[](_::type_or_<Key, Value> const& tgt) const
     {
       if constexpr (contains(Key{})) return (*this)[Key{}];
@@ -141,8 +154,7 @@ namespace rbr
       else return tgt.value;
     }
 
-    //! @related rbr::settings
-    //! @brief Output stream insertion
+    /// Writes each option of the settings to an output stream, one per line
     friend std::ostream& operator<<(std::ostream& os, settings const& s)
     {
       auto show = [&]<typename T, typename V>(T t, V const& v) -> std::ostream& { return t.show(os, v) << "\n"; };
@@ -155,6 +167,6 @@ namespace rbr
     base content_;
   };
 
-  /// rbr::settings deduction guide
+  /// Deduces the type of the settings from its options
   template<concepts::option... Opts> settings(Opts const&... opts) -> settings<Opts...>;
 }

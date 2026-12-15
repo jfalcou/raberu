@@ -21,9 +21,6 @@ FILE_PATTERNS          = *.hpp *.md
 ## The implementation namespace is not part of the interface
 EXCLUDE_SYMBOLS        = detail*
 
-## One page per member, this library being small enough for each to be worth its own
-SEPARATE_MEMBER_PAGES  = YES
-
 TOC_INCLUDE_HEADINGS   = 5
 GENERATE_LATEX         = NO
 
@@ -31,6 +28,9 @@ GENERATE_LATEX         = NO
 ## What the fleet shares, last so that it wins over anything above
 ##======================================================================================================================
 @INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
+
+SHOW_GROUPED_MEMB_INC  = NO
+SHOW_HEADERFILE        = NO
 
 ## The image the social card metadata in head.html points at, published beside the pages.
 HTML_EXTRA_FILES      += card.png

@@ -10,29 +10,38 @@
 namespace rbr
 {
   //====================================================================================================================
-  //! @ingroup stng
-  //! @brief Retrieved a value via a keyword
+  //! @defgroup raberu_fetch rbr::fetch
+  //! @ingroup raberu_stng
+  //! @brief Retrieves a value via a keyword
+  //====================================================================================================================
+  //! @ingroup raberu_fetch
   //!
-  //! Retrieve the value bound to a given keyword `k` inside a variadic list of rbr::options.
-  //! If such a keyword is not present, either an instance of rbr::unknown_key is returned or
-  //! a default value or function call will be returned.
+  //! The result is the value bound to `k` among `os`. If `os` has no such value, the result is:
   //!
-  //! @param k Keywords to check
+  //!   - the value `v` for a keyword with a default value, `k | v`,
+  //!   - the result of `f()` for a keyword with a default function, `k | rbr::call(f)`,
+  //!   - `false` for a flag without a default,
+  //!   - an instance of rbr::unknown_key for any other keyword.
+  //!
+  //! The result is returned by value.
+  //!
+  //! @param k Keyword to look for
   //! @param os Options to inspect
-  //! @return If any, the value bound to `k`.
+  //! @return The value bound to `k`, or the result given above.
   //!
   //! ## Helper Types
   //! @code
   //! namespace rbr::result
   //! {
-  //!   template<auto Keyword, typename... Sources> struct fetch
+  //!   template<auto Keyword, typename... Sources> struct fetch;
   //!
   //!   template<auto Keyword, typename... Sources>
   //!   using fetch_t = typename fetch<Keyword,Sources...>::type;
   //! }
   //! @endcode
   //!
-  //! Return the type of a call to rbr::fetch.
+  //! `fetch_t<Keyword, Sources...>` is the result type of rbr::fetch. `Keyword` is the keyword itself, and
+  //! `Sources` is a rbr::settings or a list of options.
   //!
   //! ## Example:
   //! @include doc/fetch.cpp
@@ -43,7 +52,9 @@ namespace rbr
     return opts[k];
   }
 
-  //! @overload
+  //! @ingroup raberu_fetch
+  //!
+  //! Returns the value of `k` in `os`, where `k` has a default, `k | v` or `k | rbr::call(f)`.
   template<concepts::keyword K, typename V, concepts::option... Os>
   constexpr decltype(auto) fetch(_::type_or_<K, V> const& k, Os const&... os)
   {
@@ -51,7 +62,9 @@ namespace rbr
     return opts[k];
   }
 
-  //! @overload
+  //! @ingroup raberu_fetch
+  //!
+  //! Returns the value of `k` in the options of `opts`, where `k` has a default or none.
   template<typename K, concepts::settings Settings> constexpr decltype(auto) fetch(K const& k, Settings const& opts)
   {
     return opts[k];

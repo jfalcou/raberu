@@ -1,6 +1,6 @@
 <img src="https://raw.githubusercontent.com/jfalcou/raberu/refs/heads/main/doc/logo.svg" alt="RABERU logo: a red split ring inside a red square frame" data-canonical-src="https://jfalcou.github.io/raberu/doc/logo.svg" align="left" width="7%" height="7%" />
 
-# RABERU - The Fancy Named Parameters Library
+# RABERU - The Fancy Named Parameter Library
 
 [![Release](https://img.shields.io/github/v/release/jfalcou/raberu?style=plastic&label=release)](https://github.com/jfalcou/raberu/releases/latest)
 [![License](https://img.shields.io/badge/license-BSL-green?style=plastic)](./LICENSE.md)
@@ -12,41 +12,44 @@
 
 <br clear="left"/>
 
-**RABERU** provides a way to define and use named parameters, *i.e* a list of values assigned to
-arbitrary keyword-like identifiers, to functions.
+**RABERU** is a C++20 library for functions with named parameters, which a call passes in any order. It
+provides:
 
-It does so by providing:
+  * keywords, created by the literals `_kw` and `_fl`, the functions `rbr::keyword` and `rbr::flag`, or a
+    class derived from `rbr::as_keyword`.
+  * `rbr::settings`, which gathers the options of a call and reads them by keyword.
+  * keywords, options, and settings usable in constant expressions.
 
-  * a protocol to define such keywords.
-  * a type to process such aggregate of parameters.
-  * a `constexpr`-compatible implementation for all of those.
+The [documentation](https://jfalcou.github.io/raberu/) has the installation, two tutorials, and the
+reference.
 
-# A Short Example
+# Example
 
-[See it live on Compiler Explorer](https://godbolt.org/z/oWjP44n57)
+[See it live on Compiler Explorer](https://godbolt.org/z/7voM4YnW9)
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+```c++
 #include <raberu/raberu.hpp>
-#include <iostream>
 #include <string>
+#include <iostream>
 
-template<rbr::concepts::option P0, rbr::concepts::option P1>
-auto replicate( P0 p0, P1 p1 )
+auto replicate(rbr::concepts::option auto p0, rbr::concepts::option auto p1)
 {
-  auto const params = rbr::settings(p0,p1);
-  return std::string( params["replication"_kw], params["letter"_kw] );
+  using namespace rbr::literals;
+
+  auto const params = rbr::settings(p0, p1);
+  return std::string(params["replication"_kw], params["letter"_kw]);
 }
 
 int main()
 {
   using namespace rbr::literals;
 
-  std::cout << replicate("replication"_kw = 9, "letter"_kw = 'z'   ) << "\n";
-  std::cout << replicate("letter"_kw = '!'   , "replication"_kw = 3) << "\n";
+  std::cout << replicate("replication"_kw = 9, "letter"_kw = 'z') << "\n";
+  std::cout << replicate("letter"_kw = '!', "replication"_kw = 3) << "\n";
 }
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
 
-# Licence
+# License
 
 This library is licensed under the [Boost Software License](https://opensource.org/licenses/BSL-1.0):
 

@@ -17,7 +17,7 @@ include(${PROJECT_SOURCE_DIR}/cmake/dependencies.cmake)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${PROJECT_SOURCE_DIR}/cmake ${COPACABANA_SOURCE_DIR}/copacabana/cmake)
 include(${COPACABANA_SOURCE_DIR}/copacabana/cmake/copacabana.cmake)
 
-copa_add_option(RABERU_BUILD_TEST "Build tests for Raberu" ON LABEL "Unit tests")
+copa_add_option(RABERU_BUILD_TEST "Build tests for Raberu" ${PROJECT_IS_TOP_LEVEL} LABEL "Unit tests")
 copa_add_option(RABERU_BUILD_DOCUMENTATION "Build Doxygen for Raberu" OFF LABEL "Doxygen")
 copa_add_option(RABERU_ENABLE_SANITIZERS "Build tests with AddressSanitizer + UndefinedBehaviorSanitizer" OFF
                 LABEL "Sanitizers")

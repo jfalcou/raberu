@@ -9,7 +9,7 @@
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
 <title>raberu: rbr::settings&lt; Opts &gt; Struct Template Reference</title>
@@ -135,76 +135,401 @@ $(function(){initNavTree('structrbr_1_1settings.html','','structrbr_1_1settings-
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
-<a href="#related">Related Symbols</a> &#124;
+<a href="#friends">Friends</a> &#124;
 <a href="structrbr_1_1settings-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">rbr::settings&lt; Opts &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__stng.html">Settings definitions and handling</a></div></div></div>
+  <div class="headertitle"><div class="title">rbr::settings&lt; Opts &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__stng.html">Settings</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Defines a group of options for processing.  
- <a href="#details">More...</a></p>
-
-<p><code>#include &lt;raberu/impl/settings.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;concepts::option... Opts&gt;<br />
-struct rbr::settings&lt; Opts &gt;</div><p>Defines a group of options for processing. </p>
-<p><a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a> acts as an aggregation of <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="rbr::concepts::option">Options</a> (ie pair of <a class="el" href="conceptrbr_1_1concepts_1_1keyword.html" title="rbr::concepts::keyword">Keyword</a>/value) that provides an user-interface for accessing or managing said <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="rbr::concepts::option">Options</a> and to gather informations.</p>
+struct rbr::settings&lt; Opts &gt;</div><p>Group of options. </p>
+<p>Each <a class="el" href="conceptrbr_1_1concepts_1_1keyword.html" title="rbr::concepts::keyword">keyword</a> has at most one <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="rbr::concepts::option">option</a> in the settings.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Opts</td><td>List of <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="rbr::concepts::option">options</a> aggregated </td></tr>
+    <tr><td class="paramname">Opts</td><td>Types of the options</td></tr>
   </table>
   </dd>
 </dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">int</span> i = 77;</div>
+<div class="line">  <span class="keyword">auto</span> <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a> = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;size&quot;</span>_kw] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;transparent&quot;</span>_fl] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;value&quot;</span>_kw | 13.37] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;value&quot;</span>_kw | <a class="code hl_struct" href="structrbr_1_1call.html">rbr::call</a>([&amp;i]() { <span class="keywordflow">return</span> ++i; })] &lt;&lt; <span class="stringliteral">&quot;\n\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;i = &quot;</span> &lt;&lt; i &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__raberu__values_html_ga3f22cab5c8d14abf79568a123cdc4dfd"><div class="ttname"><a href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">rbr::values</a></div><div class="ttdeci">constexpr auto values(rbr::settings&lt; Opts... &gt; const &amp;s)</div><div class="ttdef"><b>Definition</b> keys_values.hpp:94</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
+<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="astructrbr_1_1call_html"><div class="ttname"><a href="structrbr_1_1call.html">rbr::call</a></div><div class="ttdoc">Wrapper of a function that computes the default value of a keyword.</div><div class="ttdef"><b>Definition</b> keywords.hpp:39</div></div>
+</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__raberu__drop.html#ga024a81fad3a56ef6494870f44dbdc9a4">rbr::drop</a> </dd>
+<dd>
+<a class="el" href="group__raberu__merge.html#ga7ee715919d9a620eb9106a2ab12940c3">rbr::merge</a> </dd></dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a5bc5ef4b0ceaab6e6db072f1cbb15473" id="r_a5bc5ef4b0ceaab6e6db072f1cbb15473"><td class="memTemplParams" colspan="2"><a id="a5bc5ef4b0ceaab6e6db072f1cbb15473" name="a5bc5ef4b0ceaab6e6db072f1cbb15473"></a>
 template&lt;typename Keyword&gt; </td></tr>
 <tr class="memitem:a5bc5ef4b0ceaab6e6db072f1cbb15473 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><b>operator[]</b> (<a class="el" href="structrbr_1_1flag__keyword.html">flag_keyword</a>&lt; Keyword &gt; const &amp;) const noexcept</td></tr>
-<tr class="memdesc:a5bc5ef4b0ceaab6e6db072f1cbb15473"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
+<tr class="memdesc:a5bc5ef4b0ceaab6e6db072f1cbb15473"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <span class="tt">true</span> if the settings contain the flag, <span class="tt">false</span> otherwise. <br /></td></tr>
 <tr class="memitem:ae0298902e927c3477caae7057002f477" id="r_ae0298902e927c3477caae7057002f477"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword Key&gt; </td></tr>
-<tr class="memitem:ae0298902e927c3477caae7057002f477 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1settings_ae0298902e927c3477caae7057002f477.html#ae0298902e927c3477caae7057002f477">operator[]</a> (Key const &amp;k) const noexcept</td></tr>
-<tr class="memdesc:ae0298902e927c3477caae7057002f477"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieved a value via a keyword.  <br /></td></tr>
+<tr class="memitem:ae0298902e927c3477caae7057002f477 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ae0298902e927c3477caae7057002f477">operator[]</a> (Key const &amp;k) const noexcept</td></tr>
+<tr class="memdesc:ae0298902e927c3477caae7057002f477"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves a value via a keyword.  <br /></td></tr>
 <tr class="memitem:a06272618f4baa0960b8946203194293f" id="r_a06272618f4baa0960b8946203194293f"><td class="memTemplParams" colspan="2"><a id="a06272618f4baa0960b8946203194293f" name="a06272618f4baa0960b8946203194293f"></a>
 template&lt;concepts::keyword Key, typename Value&gt; </td></tr>
 <tr class="memitem:a06272618f4baa0960b8946203194293f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><b>operator[]</b> (raberu_implementation_defined const &amp;tgt) const</td></tr>
-<tr class="memdesc:a06272618f4baa0960b8946203194293f"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
+<tr class="memdesc:a06272618f4baa0960b8946203194293f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the value of a keyword with its default, <span class="tt">k | v</span> or <span class="tt">k | <a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call(f)</a></span>. <br /></td></tr>
 <tr class="memitem:a0f2ff35651fc48a756885b73568d0a57" id="r_a0f2ff35651fc48a756885b73568d0a57"><td class="memItemLeft"><a id="a0f2ff35651fc48a756885b73568d0a57" name="a0f2ff35651fc48a756885b73568d0a57"></a>
 constexpr&#160;</td><td class="memItemRight"><b>settings</b> (Opts const &amp;... opts)</td></tr>
-<tr class="memdesc:a0f2ff35651fc48a756885b73568d0a57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor from a variadic pack of <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="Option concept.">rbr::concepts::option</a>. <br /></td></tr>
+<tr class="memdesc:a0f2ff35651fc48a756885b73568d0a57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the settings from a copy of each option. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a7a99be5f170a42c9af2ce44ab368fe8a" id="r_a7a99be5f170a42c9af2ce44ab368fe8a"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword Key&gt; </td></tr>
-<tr class="memitem:a7a99be5f170a42c9af2ce44ab368fe8a template"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1settings_a7a99be5f170a42c9af2ce44ab368fe8a.html#a7a99be5f170a42c9af2ce44ab368fe8a">contains</a> (Key const &amp;kw) noexcept</td></tr>
-<tr class="memdesc:a7a99be5f170a42c9af2ce44ab368fe8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if a given <a class="el" href="group__kwds_ga111cd0aae8b0ddc48b0682cb57be4601.html#ga111cd0aae8b0ddc48b0682cb57be4601" title="Create a regular keyword for reuse.">rbr::keyword</a> is stored inside <a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a>.  <br /></td></tr>
+<tr class="memitem:a7a99be5f170a42c9af2ce44ab368fe8a template"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a7a99be5f170a42c9af2ce44ab368fe8a">contains</a> (Key const &amp;kw) noexcept</td></tr>
+<tr class="memdesc:a7a99be5f170a42c9af2ce44ab368fe8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have an option of a keyword.  <br /></td></tr>
 <tr class="memitem:af0ba5c226275e238abf83b15f463f77d" id="r_af0ba5c226275e238abf83b15f463f77d"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword... Keys&gt; </td></tr>
-<tr class="memitem:af0ba5c226275e238abf83b15f463f77d template"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1settings_af0ba5c226275e238abf83b15f463f77d.html#af0ba5c226275e238abf83b15f463f77d">contains_any</a> (Keys... ks) noexcept</td></tr>
-<tr class="memdesc:af0ba5c226275e238abf83b15f463f77d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if <a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a> contains at least one of maybe keyword.  <br /></td></tr>
+<tr class="memitem:af0ba5c226275e238abf83b15f463f77d template"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#af0ba5c226275e238abf83b15f463f77d">contains_any</a> (Keys... ks) noexcept</td></tr>
+<tr class="memdesc:af0ba5c226275e238abf83b15f463f77d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have an option of at least one of the given keywords.  <br /></td></tr>
 <tr class="memitem:a1c758db63574313d7308f978a0e92e6c" id="r_a1c758db63574313d7308f978a0e92e6c"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword... Keys&gt; </td></tr>
-<tr class="memitem:a1c758db63574313d7308f978a0e92e6c template"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1settings_a1c758db63574313d7308f978a0e92e6c.html#a1c758db63574313d7308f978a0e92e6c">contains_none</a> (Keys... ks) noexcept</td></tr>
-<tr class="memdesc:a1c758db63574313d7308f978a0e92e6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if <a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a> contains no options based on any of the selected keywords.  <br /></td></tr>
+<tr class="memitem:a1c758db63574313d7308f978a0e92e6c template"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a1c758db63574313d7308f978a0e92e6c">contains_none</a> (Keys... ks) noexcept</td></tr>
+<tr class="memdesc:a1c758db63574313d7308f978a0e92e6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have no option of any of the given keywords.  <br /></td></tr>
 <tr class="memitem:afa76f4135cb4516fa6641c0d3a5758d9" id="r_afa76f4135cb4516fa6641c0d3a5758d9"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword... Keys&gt; </td></tr>
-<tr class="memitem:afa76f4135cb4516fa6641c0d3a5758d9 template"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1settings_afa76f4135cb4516fa6641c0d3a5758d9.html#afa76f4135cb4516fa6641c0d3a5758d9">contains_only</a> (Keys const &amp;... ks) noexcept</td></tr>
-<tr class="memdesc:afa76f4135cb4516fa6641c0d3a5758d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if <a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a> contains options based only on selected keywords.  <br /></td></tr>
+<tr class="memitem:afa76f4135cb4516fa6641c0d3a5758d9 template"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#afa76f4135cb4516fa6641c0d3a5758d9">contains_only</a> (Keys const &amp;... ks) noexcept</td></tr>
+<tr class="memdesc:afa76f4135cb4516fa6641c0d3a5758d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have options of the given keywords only.  <br /></td></tr>
 <tr class="memitem:ab63f0b741fbc37f174f679cf70239bf6" id="r_ab63f0b741fbc37f174f679cf70239bf6"><td class="memItemLeft"><a id="ab63f0b741fbc37f174f679cf70239bf6" name="ab63f0b741fbc37f174f679cf70239bf6"></a>
 static constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>size</b> () noexcept</td></tr>
-<tr class="memdesc:ab63f0b741fbc37f174f679cf70239bf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of options in current <a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a>. <br /></td></tr>
+<tr class="memdesc:ab63f0b741fbc37f174f679cf70239bf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of options in the settings. <br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-related" class="groupheader"><a id="related" name="related"></a>
-Related Symbols</h2></td></tr>
-<tr><td class="ititle" colspan="2"><p>(Note that these are not member symbols.) </p>
-</td></tr>
-<tr class="memitem:gad36681b05136221ae61651ccbc4b3ddb" id="r_gad36681b05136221ae61651ccbc4b3ddb"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword K, concepts::option... O&gt; </td></tr>
-<tr class="memitem:gad36681b05136221ae61651ccbc4b3ddb template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__stng_gad36681b05136221ae61651ccbc4b3ddb.html#gad36681b05136221ae61651ccbc4b3ddb">drop</a> (K const &amp;k, <a class="el" href="#a0f2ff35651fc48a756885b73568d0a57">settings</a>&lt; O... &gt; const &amp;s)</td></tr>
-<tr class="memdesc:gad36681b05136221ae61651ccbc4b3ddb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove an option from a <a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a>.  <br /></td></tr>
-<tr class="memitem:ga39cbfeb49cdec50141e18847dde121da" id="r_ga39cbfeb49cdec50141e18847dde121da"><td class="memTemplParams" colspan="2">template&lt;concepts::option... K1s, concepts::option... K2s&gt; </td></tr>
-<tr class="memitem:ga39cbfeb49cdec50141e18847dde121da template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__stng_ga39cbfeb49cdec50141e18847dde121da.html#ga39cbfeb49cdec50141e18847dde121da">merge</a> (<a class="el" href="#a0f2ff35651fc48a756885b73568d0a57">settings</a>&lt; K1s... &gt; const &amp;opts, <a class="el" href="#a0f2ff35651fc48a756885b73568d0a57">settings</a>&lt; K2s... &gt; const &amp;defs) noexcept</td></tr>
-<tr class="memdesc:ga39cbfeb49cdec50141e18847dde121da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Merge two instances of <a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a>.  <br /></td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
 <tr class="memitem:aa9f57c3d2450b6a37528b819ad0c84fd" id="r_aa9f57c3d2450b6a37528b819ad0c84fd"><td class="memItemLeft"><a id="aa9f57c3d2450b6a37528b819ad0c84fd" name="aa9f57c3d2450b6a37528b819ad0c84fd"></a>
 std::ostream &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (std::ostream &amp;os, <a class="el" href="#a0f2ff35651fc48a756885b73568d0a57">settings</a> const &amp;s)</td></tr>
-<tr class="memdesc:aa9f57c3d2450b6a37528b819ad0c84fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Output stream insertion. <br /></td></tr>
+<tr class="memdesc:aa9f57c3d2450b6a37528b819ad0c84fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes each option of the settings to an output stream, one per line. <br /></td></tr>
 </table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a7a99be5f170a42c9af2ce44ab368fe8a" name="a7a99be5f170a42c9af2ce44ab368fe8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a99be5f170a42c9af2ce44ab368fe8a">&#9670;&#160;</a></span>contains()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::option... Opts&gt; </div>
+<div class="memtemplate">
+template&lt;concepts::keyword Key&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr auto <a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Opts &gt;::contains </td>
+          <td>(</td>
+          <td class="paramtype">Key const &amp;</td>          <td class="paramname"><span class="paramname"><em>kw</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the settings have an option of a keyword. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">kw</td><td>Keyword to check </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have an option of <span class="tt">kw</span>, <span class="tt">false</span> otherwise. </dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span>&lt;rbr::concepts::settings S&gt; <span class="keywordtype">void</span> check_contains(S <span class="keyword">const</span>&amp; s)</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (S::contains(<span class="stringliteral">&quot;value&quot;</span>_kw))</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;Correct settings: &quot;</span> &lt;&lt; s[<span class="stringliteral">&quot;value&quot;</span>_kw] &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;Incorrect settings\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  check_contains(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;value&quot;</span>_kw = 9));</div>
+<div class="line">  check_contains(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;malus&quot;</span>_kw = 3.5));</div>
+<div class="line">  check_contains(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;malus&quot;</span>_kw = 6.5, <span class="stringliteral">&quot;value&quot;</span>_kw = 17));</div>
+<div class="line">}</div>
+<div class="ttc" id="astructrbr_1_1settings_html"><div class="ttname"><a href="structrbr_1_1settings.html">rbr::settings</a></div><div class="ttdoc">Group of options.</div><div class="ttdef"><b>Definition</b> settings.hpp:61</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="af0ba5c226275e238abf83b15f463f77d" name="af0ba5c226275e238abf83b15f463f77d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0ba5c226275e238abf83b15f463f77d">&#9670;&#160;</a></span>contains_any()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::option... Opts&gt; </div>
+<div class="memtemplate">
+template&lt;concepts::keyword... Keys&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr auto <a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Opts &gt;::contains_any </td>
+          <td>(</td>
+          <td class="paramtype">Keys...</td>          <td class="paramname"><span class="paramname"><em>ks</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the settings have an option of at least one of the given keywords. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ks</td><td>Keywords to check </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have an option of at least one of the <span class="tt">ks</span>, <span class="tt">false</span> otherwise. </dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span>&lt;rbr::concepts::settings S&gt; <span class="keywordtype">void</span> check_contains_any(S <span class="keyword">const</span>&amp;)</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (S::contains_any(<span class="stringliteral">&quot;value&quot;</span>_kw, <span class="stringliteral">&quot;active&quot;</span>_fl))</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;Correct settings\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;Incorrect settings\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  check_contains_any(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;value&quot;</span>_kw = 9));</div>
+<div class="line">  check_contains_any(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;malus&quot;</span>_kw = 3.5));</div>
+<div class="line">  check_contains_any(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;malus&quot;</span>_kw = 6.5, <span class="stringliteral">&quot;value&quot;</span>_kw = 17));</div>
+<div class="line">  check_contains_any(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;active&quot;</span>_fl, <span class="stringliteral">&quot;value&quot;</span>_kw = 17));</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a1c758db63574313d7308f978a0e92e6c" name="a1c758db63574313d7308f978a0e92e6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c758db63574313d7308f978a0e92e6c">&#9670;&#160;</a></span>contains_none()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::option... Opts&gt; </div>
+<div class="memtemplate">
+template&lt;concepts::keyword... Keys&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr auto <a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Opts &gt;::contains_none </td>
+          <td>(</td>
+          <td class="paramtype">Keys...</td>          <td class="paramname"><span class="paramname"><em>ks</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the settings have no option of any of the given keywords. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ks</td><td>Keywords to check </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have no option of any of the <span class="tt">ks</span>, <span class="tt">false</span> otherwise. </dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span>&lt;rbr::concepts::settings S&gt; <span class="keywordtype">void</span> check_contains_none(S <span class="keyword">const</span>&amp;)</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (S::contains_none(<span class="stringliteral">&quot;malus&quot;</span>_kw, <span class="stringliteral">&quot;other&quot;</span>_kw))</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;Correct settings\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;Incorrect settings\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  check_contains_none(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;value&quot;</span>_kw = 9));</div>
+<div class="line">  check_contains_none(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;active&quot;</span>_fl));</div>
+<div class="line">  check_contains_none(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;malus&quot;</span>_kw = 6.5, <span class="stringliteral">&quot;value&quot;</span>_kw = 17));</div>
+<div class="line">  check_contains_none(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;active&quot;</span>_fl, <span class="stringliteral">&quot;value&quot;</span>_kw = 17));</div>
+<div class="line">  check_contains_none(</div>
+<div class="line">    <a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;active&quot;</span>_fl, <span class="stringliteral">&quot;value&quot;</span>_kw = 17, <span class="stringliteral">&quot;other&quot;</span>_kw = <span class="keyword">false</span>));</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="afa76f4135cb4516fa6641c0d3a5758d9" name="afa76f4135cb4516fa6641c0d3a5758d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa76f4135cb4516fa6641c0d3a5758d9">&#9670;&#160;</a></span>contains_only()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::option... Opts&gt; </div>
+<div class="memtemplate">
+template&lt;concepts::keyword... Keys&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr auto <a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Opts &gt;::contains_only </td>
+          <td>(</td>
+          <td class="paramtype">Keys const &amp;...</td>          <td class="paramname"><span class="paramname"><em>ks</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks whether the settings have options of the given keywords only. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ks</td><td>Keywords to check </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have no option of a keyword other than the <span class="tt">ks</span>, <span class="tt">false</span> otherwise. The settings can lack an option for some of the <span class="tt">ks</span>. </dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span>&lt;rbr::concepts::settings S&gt; <span class="keywordtype">void</span> check_contains_only(S <span class="keyword">const</span>&amp;)</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (S::contains_only(<span class="stringliteral">&quot;value&quot;</span>_kw, <span class="stringliteral">&quot;active&quot;</span>_fl))</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;Correct settings\n&quot;</span>;</div>
+<div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <span class="stringliteral">&quot;Incorrect settings\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  check_contains_only(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;value&quot;</span>_kw = 9));</div>
+<div class="line">  check_contains_only(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;active&quot;</span>_fl));</div>
+<div class="line">  check_contains_only(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;malus&quot;</span>_kw = 6.5, <span class="stringliteral">&quot;value&quot;</span>_kw = 17));</div>
+<div class="line">  check_contains_only(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;active&quot;</span>_fl, <span class="stringliteral">&quot;value&quot;</span>_kw = 17));</div>
+<div class="line">  check_contains_only(</div>
+<div class="line">    <a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;active&quot;</span>_fl, <span class="stringliteral">&quot;value&quot;</span>_kw = 17, <span class="stringliteral">&quot;other&quot;</span>_kw = <span class="keyword">false</span>));</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="ae0298902e927c3477caae7057002f477" name="ae0298902e927c3477caae7057002f477"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0298902e927c3477caae7057002f477">&#9670;&#160;</a></span>operator[]()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::option... Opts&gt; </div>
+<div class="memtemplate">
+template&lt;concepts::keyword Key&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto <a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Opts &gt;::operator[] </td>
+          <td>(</td>
+          <td class="paramtype">Key const &amp;</td>          <td class="paramname"><span class="paramname"><em>k</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retrieves a value via a keyword. </p>
+<p>The result is the value bound to <span class="tt">k</span>. If the settings have no such value, the result is:</p>
+<ul>
+<li>the value <span class="tt">v</span> for a keyword with a default value, <span class="tt">k | v</span>,</li>
+<li>the result of <span class="tt">f()</span> for a keyword with a default function, <span class="tt">k | <a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call(f)</a></span>,</li>
+<li><span class="tt">false</span> for a flag without a default,</li>
+<li>an instance of <a class="el" href="structrbr_1_1unknown__key.html" title="Result of the lookup of a keyword without a value.">rbr::unknown_key</a> for any other keyword.</li>
+</ul>
+<p>The result is returned by value.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">k</td><td>Keyword to look for </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The value bound to <span class="tt">k</span>, or the result given above. </dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">int</span> i = 77;</div>
+<div class="line">  <span class="keyword">auto</span> <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a> = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;size&quot;</span>_kw] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;transparent&quot;</span>_fl] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;value&quot;</span>_kw | 13.37] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;modal&quot;</span>_fl | <a class="code hl_struct" href="structrbr_1_1call.html">rbr::call</a>([&amp;i]() { <span class="keywordflow">return</span> i++; })] &lt;&lt; <span class="stringliteral">&quot;\n\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;i = &quot;</span> &lt;&lt; i &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

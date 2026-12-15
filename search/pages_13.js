@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['upcoming_20version_0',['Upcoming version',['../changelog.html#autotoc_md22',1,'']]],
-  ['using_20pre_20bound_20keyword_1',['Using Pre-bound keyword',['../custom.html#custom_01',1,'']]]
+  ['settings_0',['settings',['../tutorial.html#tutorial_03',1,'Operations on settings'],['../tutorial.html#tutorial_01',1,'Options and settings']]],
+  ['setup_1',['Setup',['../setup.html',1,'']]],
+  ['standalone_20file_2',['With the standalone file',['../setup.html#setup-standalone',1,'']]],
+  ['stream_20insertion_3',['Stream insertion',['../tutorial.html#tutorial-stream',1,'']]]
 ];

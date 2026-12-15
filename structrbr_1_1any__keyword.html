@@ -9,7 +9,7 @@
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
 <title>raberu: rbr::any_keyword&lt; ID &gt; Struct Template Reference</title>
@@ -138,63 +138,294 @@ $(function(){initNavTree('structrbr_1_1any__keyword.html','','structrbr_1_1any__
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="#related">Related Symbols</a> &#124;
 <a href="structrbr_1_1any__keyword-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">rbr::any_keyword&lt; ID &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__kwds.html">Keywords definitions and handling</a></div></div></div>
+  <div class="headertitle"><div class="title">rbr::any_keyword&lt; ID &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__kwds.html">Keywords</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Regular keyword.  
- <a href="#details">More...</a></p>
-
-<p><code>#include &lt;raberu/impl/keywords.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename ID&gt;<br />
-struct rbr::any_keyword&lt; ID &gt;</div><p>Regular keyword. </p>
-<p>A Regular keyword is a keyword that accepts any types.</p>
+struct rbr::any_keyword&lt; ID &gt;</div><p>Keyword that accepts the values of any type. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">ID</td><td>Unique identifier for the keyword </td></tr>
+    <tr><td class="paramname">ID</td><td>Type of the keyword identifier</td></tr>
   </table>
   </dd>
 </dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> name = <a class="code hl_function" href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::keyword</a>(<span class="stringliteral">&quot;name&quot;</span>_id);</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(name = std::string{<span class="stringliteral">&quot;Jane Doe&quot;</span>});</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__raberu__keyword_html_ga111cd0aae8b0ddc48b0682cb57be4601"><div class="ttname"><a href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::any_keyword::keyword</a></div><div class="ttdeci">constexpr any_keyword&lt; ID &gt; keyword(ID id) noexcept</div><div class="ttdef"><b>Definition</b> keywords.hpp:415</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
+<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__raberu__literals__kw.html" title="rbr::literals::operator&quot;&quot;_kw">rbr::literals::operator""_kw</a> </dd></dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:a461dbb4071e3311a7e99d1ee498eaed2" id="r_a461dbb4071e3311a7e99d1ee498eaed2"><td class="memItemLeft"><a id="a461dbb4071e3311a7e99d1ee498eaed2" name="a461dbb4071e3311a7e99d1ee498eaed2"></a>
 using&#160;</td><td class="memItemRight"><b>id_type</b> = ID</td></tr>
-<tr class="memdesc:a461dbb4071e3311a7e99d1ee498eaed2"><td class="mdescLeft">&#160;</td><td class="mdescRight">ID type associated to the keyword. <br /></td></tr>
+<tr class="memdesc:a461dbb4071e3311a7e99d1ee498eaed2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the keyword identifier. <br /></td></tr>
 <tr class="memitem:a11a66e7b3ce8c54853f238c99de6ef0b" id="r_a11a66e7b3ce8c54853f238c99de6ef0b"><td class="memItemLeft"><a id="a11a66e7b3ce8c54853f238c99de6ef0b" name="a11a66e7b3ce8c54853f238c99de6ef0b"></a>
 using&#160;</td><td class="memItemRight"><b>tag_type</b></td></tr>
-<tr class="memdesc:a11a66e7b3ce8c54853f238c99de6ef0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derived keyword type. <br /></td></tr>
+<tr class="memdesc:a11a66e7b3ce8c54853f238c99de6ef0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class of the keyword. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a40466d5e41a179d4ba59dc36ba2ee36b" id="r_a40466d5e41a179d4ba59dc36ba2ee36b"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1as__keyword_a40466d5e41a179d4ba59dc36ba2ee36b.html#a40466d5e41a179d4ba59dc36ba2ee36b">operator()</a> (Os &amp;&amp;... o) const</td></tr>
-<tr class="memdesc:a40466d5e41a179d4ba59dc36ba2ee36b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keyword fetching from options set.  <br /></td></tr>
+<tr class="memitem:ad743114285e890b0430b33c7b174cc76" id="r_ad743114285e890b0430b33c7b174cc76"><td class="memTemplParams" colspan="2"><a id="ad743114285e890b0430b33c7b174cc76" name="ad743114285e890b0430b33c7b174cc76"></a>
+template&lt;typename V&gt; </td></tr>
+<tr class="memitem:ad743114285e890b0430b33c7b174cc76 template"><td class="memItemLeft">std::ostream &amp;&#160;</td><td class="memItemRight"><b>display</b> (std::ostream &amp;os, V const &amp;v) const</td></tr>
+<tr class="memdesc:ad743114285e890b0430b33c7b174cc76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the keyword, its value, and its type name to an output stream. <br /></td></tr>
+<tr class="memitem:a40466d5e41a179d4ba59dc36ba2ee36b" id="r_a40466d5e41a179d4ba59dc36ba2ee36b"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1as__keyword.html#a40466d5e41a179d4ba59dc36ba2ee36b">operator()</a> (Os &amp;&amp;... o) const</td></tr>
+<tr class="memdesc:a40466d5e41a179d4ba59dc36ba2ee36b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the value of the keyword from a list of options.  <br /></td></tr>
 <tr class="memitem:ad8afe5ffee5a87a2dea65e75d8f9c501" id="r_ad8afe5ffee5a87a2dea65e75d8f9c501"><td class="memItemLeft"><a id="ad8afe5ffee5a87a2dea65e75d8f9c501" name="ad8afe5ffee5a87a2dea65e75d8f9c501"></a>
 constexpr auto&#160;</td><td class="memItemRight"><b>operator&lt;=&gt;</b> (<a class="el" href="structrbr_1_1as__keyword.html">as_keyword</a> const &amp;) const noexcept=default</td></tr>
-<tr class="memdesc:ad8afe5ffee5a87a2dea65e75d8f9c501"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keyword comparison. <br /></td></tr>
-<tr class="memitem:a2fb398268d0ca74637047903a9ed20e8" id="r_a2fb398268d0ca74637047903a9ed20e8"><td class="memItemLeft"><a id="a2fb398268d0ca74637047903a9ed20e8" name="a2fb398268d0ca74637047903a9ed20e8"></a>
-constexpr auto&#160;</td><td class="memItemRight"><b>operator|</b> (Type &amp;&amp;v) const noexcept</td></tr>
-<tr class="memdesc:a2fb398268d0ca74637047903a9ed20e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specify a default value for the keyword. <br /></td></tr>
-<tr class="memitem:aa5f2825b11a01b5cf8680759d8bf6177" id="r_aa5f2825b11a01b5cf8680759d8bf6177"><td class="memItemLeft">std::ostream &amp;&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1as__keyword_aa5f2825b11a01b5cf8680759d8bf6177.html#aa5f2825b11a01b5cf8680759d8bf6177">show</a> (std::ostream &amp;os, V const &amp;v) const</td></tr>
-<tr class="memdesc:aa5f2825b11a01b5cf8680759d8bf6177"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stream insertion function.  <br /></td></tr>
+<tr class="memdesc:ad8afe5ffee5a87a2dea65e75d8f9c501"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares two keywords of the same class, which are always equal. <br /></td></tr>
+<tr class="memitem:a2fb398268d0ca74637047903a9ed20e8" id="r_a2fb398268d0ca74637047903a9ed20e8"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1as__keyword.html#a2fb398268d0ca74637047903a9ed20e8">operator|</a> (Type &amp;&amp;v) const noexcept</td></tr>
+<tr class="memdesc:a2fb398268d0ca74637047903a9ed20e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the keyword a default value.  <br /></td></tr>
+<tr class="memitem:aa5f2825b11a01b5cf8680759d8bf6177" id="r_aa5f2825b11a01b5cf8680759d8bf6177"><td class="memItemLeft">std::ostream &amp;&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1as__keyword.html#aa5f2825b11a01b5cf8680759d8bf6177">show</a> (std::ostream &amp;os, V const &amp;v) const</td></tr>
+<tr class="memdesc:aa5f2825b11a01b5cf8680759d8bf6177"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the keyword and its value to an output stream.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:ae5420c9dd19d328b53c23f2768b4a7df" id="r_ae5420c9dd19d328b53c23f2768b4a7df"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1as__keyword_ae5420c9dd19d328b53c23f2768b4a7df.html#ae5420c9dd19d328b53c23f2768b4a7df">accept</a> ()</td></tr>
-<tr class="memdesc:ae5420c9dd19d328b53c23f2768b4a7df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compile-time validation of value.  <br /></td></tr>
+<tr class="memitem:ae5420c9dd19d328b53c23f2768b4a7df" id="r_ae5420c9dd19d328b53c23f2768b4a7df"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1as__keyword.html#ae5420c9dd19d328b53c23f2768b4a7df">accept</a> ()</td></tr>
+<tr class="memdesc:ae5420c9dd19d328b53c23f2768b4a7df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if a keyword accepts the values of a type.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-related" class="groupheader"><a id="related" name="related"></a>
 Related Symbols</h2></td></tr>
 <tr><td class="ititle" colspan="2"><p>(Note that these are not member symbols.) </p>
 </td></tr>
 <tr class="memitem:ga111cd0aae8b0ddc48b0682cb57be4601" id="r_ga111cd0aae8b0ddc48b0682cb57be4601"><td class="memTemplParams" colspan="2">template&lt;typename ID&gt; </td></tr>
-<tr class="memitem:ga111cd0aae8b0ddc48b0682cb57be4601 template"><td class="memItemLeft">constexpr <a class="el" href="structrbr_1_1any__keyword.html">any_keyword</a>&lt; ID &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__kwds_ga111cd0aae8b0ddc48b0682cb57be4601.html#ga111cd0aae8b0ddc48b0682cb57be4601">keyword</a> (ID id) noexcept</td></tr>
-<tr class="memdesc:ga111cd0aae8b0ddc48b0682cb57be4601"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a regular keyword for reuse.  <br /></td></tr>
-<tr class="memitem:ga4cc29367d3c3a48a906efad1a8e042e7" id="r_ga4cc29367d3c3a48a906efad1a8e042e7"><td class="memTemplParams" colspan="2">template&lt;str ID&gt; </td></tr>
-<tr class="memitem:ga4cc29367d3c3a48a906efad1a8e042e7 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="group__udls_ga4cc29367d3c3a48a906efad1a8e042e7.html#ga4cc29367d3c3a48a906efad1a8e042e7">operator&quot;&quot;_kw</a> () noexcept</td></tr>
-<tr class="memdesc:ga4cc29367d3c3a48a906efad1a8e042e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forms an instance of <a class="el" href="structrbr_1_1any__keyword.html" title="Regular keyword.">rbr::any_keyword</a> from a literal string.  <br /></td></tr>
+<tr class="memitem:ga111cd0aae8b0ddc48b0682cb57be4601 template"><td class="memItemLeft">constexpr <a class="el" href="structrbr_1_1any__keyword.html">any_keyword</a>&lt; ID &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">keyword</a> (ID id) noexcept</td></tr>
 </table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ae5420c9dd19d328b53c23f2768b4a7df" name="ae5420c9dd19d328b53c23f2768b4a7df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5420c9dd19d328b53c23f2768b4a7df">&#9670;&#160;</a></span>accept()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool <a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword</a>&lt; <a class="el" href="structrbr_1_1any__keyword.html">any_keyword</a>&lt; ID &gt; &gt;::accept </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks if a keyword accepts the values of a type. </p>
+<p>Returns <span class="tt">Keyword::check&lt;T&gt;()</span> when <span class="tt">Keyword</span> defines <span class="tt">check</span> as a public static member template, and <span class="tt">true</span> otherwise.</p>
+<p><span class="tt">operator=</span> calls <span class="tt"><a class="el" href="structrbr_1_1as__keyword.html#ae5420c9dd19d328b53c23f2768b4a7df">accept</a></span> with the type deduced for its forwarding reference, <span class="tt">float&amp;</span> for a variable of type <span class="tt">float</span> and <span class="tt">float</span> for a temporary. A <span class="tt">check</span> that ignores the reference applies <span class="tt">std::remove_cvref_t</span> to its template argument.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>Type of the value </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the keyword accepts a value of type <span class="tt">T</span>, <span class="tt">false</span> otherwise.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+Example:</h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Accepts only floating-point values, variables included</span></div>
+<div class="line"><span class="keyword">struct </span>real_keyword : <a class="code hl_struct" href="structrbr_1_1as__keyword.html">rbr::as_keyword</a>&lt;real_keyword&gt;</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> check()</div>
+<div class="line">  {</div>
+<div class="line">    <span class="keywordflow">return</span> std::is_floating_point_v&lt;std::remove_cvref_t&lt;T&gt;&gt;;</div>
+<div class="line">  }</div>
+<div class="line">  <span class="keyword">using </span>rbr::as_keyword&lt;real_keyword&gt;::operator=;</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> real_keyword real = {};</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a40466d5e41a179d4ba59dc36ba2ee36b" name="a40466d5e41a179d4ba59dc36ba2ee36b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40466d5e41a179d4ba59dc36ba2ee36b">&#9670;&#160;</a></span>operator()()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">decltype(auto) <a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword</a>&lt; <a class="el" href="structrbr_1_1any__keyword.html">any_keyword</a>&lt; ID &gt; &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype">Os &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>o</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retrieves the value of the keyword from a list of options. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">o</td><td>Options to inspect </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The value bound to the keyword in <span class="tt">o</span>, or an instance of <a class="el" href="structrbr_1_1unknown__key.html" title="Result of the lookup of a keyword without a value.">rbr::unknown_key</a> if it has none.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> value = <span class="stringliteral">&quot;value&quot;</span>_kw;</div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> line = <span class="stringliteral">&quot;line&quot;</span>_kw;</div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> file = <span class="stringliteral">&quot;file&quot;</span>_kw;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::cout &lt;&lt; file(value = 45.5, line = 158, file = <span class="charliteral">&#39;x&#39;</span>) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  std::cout &lt;&lt; line(value = 45.5, line = 158, file = <span class="charliteral">&#39;x&#39;</span>) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  std::cout &lt;&lt; value(value = 45.5, line = 158, file = <span class="charliteral">&#39;x&#39;</span>) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a2fb398268d0ca74637047903a9ed20e8" name="a2fb398268d0ca74637047903a9ed20e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fb398268d0ca74637047903a9ed20e8">&#9670;&#160;</a></span>operator|()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto <a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword</a>&lt; <a class="el" href="structrbr_1_1any__keyword.html">any_keyword</a>&lt; ID &gt; &gt;::operator| </td>
+          <td>(</td>
+          <td class="paramtype">Type &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the keyword a default value. </p>
+<p>This function takes part in overload resolution only if the keyword accepts the type of <span class="tt">v</span>. It does not call the <span class="tt">operator=</span> of the keyword.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Default value </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An object to pass to <a class="el" href="group__raberu__fetch.html#gab9ee73c2f143fc87e4f572624d671f29">rbr::fetch</a> or to the <span class="tt">operator[]</span> of <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">int</span> i = 77;</div>
+<div class="line">  <span class="keyword">auto</span> <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a> = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;size&quot;</span>_kw] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;transparent&quot;</span>_fl] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;value&quot;</span>_kw | 13.37] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[<span class="stringliteral">&quot;modal&quot;</span>_fl | <a class="code hl_struct" href="structrbr_1_1call.html">rbr::call</a>([&amp;i]() { <span class="keywordflow">return</span> i++; })] &lt;&lt; <span class="stringliteral">&quot;\n\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;i = &quot;</span> &lt;&lt; i &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__raberu__values_html_ga3f22cab5c8d14abf79568a123cdc4dfd"><div class="ttname"><a href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">rbr::values</a></div><div class="ttdeci">constexpr auto values(rbr::settings&lt; Opts... &gt; const &amp;s)</div><div class="ttdef"><b>Definition</b> keys_values.hpp:94</div></div>
+<div class="ttc" id="astructrbr_1_1call_html"><div class="ttname"><a href="structrbr_1_1call.html">rbr::call</a></div><div class="ttdoc">Wrapper of a function that computes the default value of a keyword.</div><div class="ttdef"><b>Definition</b> keywords.hpp:39</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="aa5f2825b11a01b5cf8680759d8bf6177" name="aa5f2825b11a01b5cf8680759d8bf6177"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5f2825b11a01b5cf8680759d8bf6177">&#9670;&#160;</a></span>show()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream &amp; <a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword</a>&lt; <a class="el" href="structrbr_1_1any__keyword.html">any_keyword</a>&lt; ID &gt; &gt;::show </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">V const &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Writes the keyword and its value to an output stream. </p>
+<p>Calls <span class="tt">display(os, v)</span> when <span class="tt">Keyword</span> defines it, and returns its result, <span class="tt">os</span>. Otherwise, writes the keyword name, <span class="tt">v</span>, and the type name of <span class="tt">v</span>. The keyword name is the static member <span class="tt">identifier</span> of <span class="tt">Keyword</span> if it has one, and the class name between brackets otherwise.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">os</td><td>Output stream </td></tr>
+    <tr><td class="paramname">v</td><td>Value bound to the keyword </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">os</span></dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+Example:</h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;ostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Writes the value as a price</span></div>
+<div class="line"><span class="keyword">struct </span>price_keyword : <a class="code hl_struct" href="structrbr_1_1as__keyword.html">rbr::as_keyword</a>&lt;price_keyword&gt;</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">using </span>rbr::as_keyword&lt;price_keyword&gt;::operator=;</div>
+<div class="line"> </div>
+<div class="line">  std::ostream&amp; display(std::ostream&amp; os, <span class="keyword">auto</span> <span class="keyword">const</span>&amp; v)<span class="keyword"> const</span></div>
+<div class="line"><span class="keyword">  </span>{</div>
+<div class="line">    <span class="keywordflow">return</span> os &lt;&lt; <span class="stringliteral">&quot;Price: &quot;</span> &lt;&lt; v &lt;&lt; <span class="charliteral">&#39;$&#39;</span>;</div>
+<div class="line">  }</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> price_keyword price = {};</div>
+</div><!-- fragment --> 
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

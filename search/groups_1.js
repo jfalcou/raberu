@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['components_0',['Main RABERU components',['../group__main.html',1,'']]]
+  ['and_20functions_0',['Helper types and functions',['../group__raberu__utility.html',1,'']]]
 ];

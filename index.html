@@ -9,7 +9,7 @@
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,10 +17,10 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
-<title>raberu: The Fancy Named Parameters Library</title>
+<title>raberu: RABERU: The Fancy Named Parameter Library</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -132,61 +132,53 @@ $(function(){initNavTree('index.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">The Fancy Named Parameters Library </div></div>
+  <div class="headertitle"><div class="title">RABERU: The Fancy Named Parameter Library </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><b>RABERU</b> provides a way to define and use named parameters, <em>i.e</em> a list of values assigned to arbitrary keyword-like identifiers, to functions.</p>
-<p>It does so by providing:</p>
+<div class="textblock"><p><b>RABERU</b> is a C++20 library for functions with named parameters, which a call passes in any order. It provides:</p>
 <ul>
-<li>a protocol to define such keywords.</li>
-<li>a type to process such an aggregate of parameters.</li>
-<li>a <span class="tt">constexpr</span>-compatible implementation for all of those.</li>
+<li>keywords, created by the literals <span class="tt">_kw</span> and <span class="tt">_fl</span>, the functions <a class="el" href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::keyword</a> and <a class="el" href="group__raberu__flag.html#ga60fda926872a208eda660f2640179f46">rbr::flag</a>, or a class derived from <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a>.</li>
+<li><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>, which gathers the options of a call and reads them by keyword.</li>
+<li>keywords, options, and settings usable in constant expressions.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
-A Short Example</h1>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
+Example</h1>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">template</span>&lt;rbr::concepts::option P0, rbr::concepts::option P1&gt;</div>
-<div class="line"><span class="keyword">auto</span> replicate( P0 p0, P1 p1 )</div>
+<div class="line"><span class="keyword">auto</span> replicate(<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a> <span class="keyword">auto</span> p0, <a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a> <span class="keyword">auto</span> p1)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> params = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(p0,p1);</div>
-<div class="line">  <span class="keywordflow">return</span> std::string( params[<span class="stringliteral">&quot;replication&quot;</span>_kw], params[<span class="stringliteral">&quot;letter&quot;</span>_kw] );</div>
+<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> params = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(p0, p1);</div>
+<div class="line">  <span class="keywordflow">return</span> std::string(params[<span class="stringliteral">&quot;replication&quot;</span>_kw], params[<span class="stringliteral">&quot;letter&quot;</span>_kw]);</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; replicate(<span class="stringliteral">&quot;replication&quot;</span>_kw = 9, <span class="stringliteral">&quot;letter&quot;</span>_kw = <span class="charliteral">&#39;z&#39;</span>   ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; replicate(<span class="stringliteral">&quot;letter&quot;</span>_kw = <span class="charliteral">&#39;!&#39;</span>   , <span class="stringliteral">&quot;replication&quot;</span>_kw = 3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; replicate(<span class="stringliteral">&quot;replication&quot;</span>_kw = 9, <span class="stringliteral">&quot;letter&quot;</span>_kw = <span class="charliteral">&#39;z&#39;</span>) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; replicate(<span class="stringliteral">&quot;letter&quot;</span>_kw = <span class="charliteral">&#39;!&#39;</span>, <span class="stringliteral">&quot;replication&quot;</span>_kw = 3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">Raberu literals namespace.</div><div class="ttdef"><b>Definition</b> keywords.hpp:367</div></div>
-<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">rbr::settings deduction guide</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
-Licence</h1>
-<p>This library is licensed under the <a href="https://opensource.org/licenses/BSL-1.0">Boost Software License</a>:</p>
-<div class="fragment"><div class="line">none</div>
-<div class="line">   Copyright : RABERU Project Contributors</div>
-<div class="line">  </div>
-<div class="line">   Permission is hereby granted, free of charge, to any person or organization obtaining a copy of the</div>
-<div class="line">   software and accompanying documentation covered by <span class="keyword">this</span> license (the <span class="stringliteral">&quot;Software&quot;</span>) to use, reproduce,</div>
-<div class="line">   display, distribute, execute, and transmit the Software, and to prepare derivative works of the</div>
-<div class="line">   Software, and to permit third-parties to whom the Software is furnished to <span class="keywordflow">do</span> so, all subject to the</div>
-<div class="line">   following:</div>
-<div class="line">  </div>
-<div class="line">   The copyright notices in the Software and <span class="keyword">this</span> entire statement, including the above license grant,</div>
-<div class="line">   <span class="keyword">this</span> restriction and the following disclaimer, must be included in all copies of the Software, in</div>
-<div class="line">   whole or in part, and all derivative works of the Software, unless such copies or derivative works</div>
-<div class="line">   are solely in the form of machine-executable <span class="keywordtype">object</span> code generated by a source language processor.</div>
-<div class="line">  </div>
-<div class="line">   THE SOFTWARE IS PROVIDED <span class="stringliteral">&quot;AS IS&quot;</span>, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT</div>
-<div class="line">   NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND</div>
-<div class="line">   NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE</div>
-<div class="line">   BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING</div>
-<div class="line">   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</div>
-</div><!-- fragment --> </div></div><!-- PageDoc -->
+<div class="ttc" id="aconceptrbr_1_1concepts_1_1option_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a></div><div class="ttdoc">Type that binds a keyword to a value.</div><div class="ttdef"><b>Definition</b> concepts.hpp:43</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
+<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
+Documentation</h1>
+<ul>
+<li><a class="el" href="setup.html" title="Setup">Setup</a></li>
+<li><a class="el" href="tutorial.html" title="Named Parameters">Named Parameters</a></li>
+<li><a class="el" href="custom.html" title="Custom Keywords">Custom Keywords</a></li>
+<li><a class="el" href="group__raberu__main.html" title="Main RABERU components">Main API</a></li>
+<li><a class="el" href="changelog.html" title="Change Log">Changelog</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
+License</h1>
+<p><b>RABERU</b> is distributed under the <a class="el" href="licence.html" title="License">Boost Software License 1.0</a>. </p>
+</div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
 </div><!-- doc-content -->

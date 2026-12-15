@@ -9,7 +9,7 @@
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
 <title>raberu: rbr::call&lt; Func &gt; Struct Template Reference</title>
@@ -134,24 +134,45 @@ $(function(){initNavTree('structrbr_1_1call.html','','structrbr_1_1call-members'
 <div class="header">
   <div class="summary">
 <a href="structrbr_1_1call-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">rbr::call&lt; Func &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__kwds.html">Keywords definitions and handling</a></div></div></div>
+  <div class="headertitle"><div class="title">rbr::call&lt; Func &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__kwds.html">Keywords</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Callable object wrapper for functional default value.  
- <a href="#details">More...</a></p>
-
-<p><code>#include &lt;raberu/impl/keywords.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Func&gt;<br />
-struct rbr::call&lt; Func &gt;</div><p>Callable object wrapper for functional default value. </p>
+struct rbr::call&lt; Func &gt;</div><p>Wrapper of a function that computes the default value of a keyword. </p>
+<p><span class="tt">k | <a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call(f)</a></span> gives the keyword <span class="tt">k</span> the default value <span class="tt">f()</span>. The function <span class="tt">f</span> is called only if the settings have no value for <span class="tt">k</span>. A keyword accepts <span class="tt">f</span> only if it accepts the type of <span class="tt">f()</span>.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Func</td><td>Callable object to keep </td></tr>
+    <tr><td class="paramname">Func</td><td>Type of the function</td></tr>
   </table>
   </dd>
 </dl>
-</div></div><!-- contents -->
+<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> compute()</div>
+<div class="line">{</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;computed: &quot;</span>;</div>
+<div class="line">  <span class="keywordflow">return</span> 600;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> window = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(<span class="stringliteral">&quot;width&quot;</span>_kw = 800);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// The function runs for the height alone, which has no value</span></div>
+<div class="line">  std::cout &lt;&lt; window[<span class="stringliteral">&quot;width&quot;</span>_kw | <a class="code hl_struct" href="structrbr_1_1call.html">rbr::call</a>(compute)] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; window[<span class="stringliteral">&quot;height&quot;</span>_kw | <a class="code hl_struct" href="structrbr_1_1call.html">rbr::call</a>(compute)] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
+<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="astructrbr_1_1call_html"><div class="ttname"><a href="structrbr_1_1call.html">rbr::call</a></div><div class="ttdoc">Wrapper of a function that computes the default value of a keyword.</div><div class="ttdef"><b>Definition</b> keywords.hpp:39</div></div>
+</div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

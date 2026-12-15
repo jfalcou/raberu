@@ -9,7 +9,7 @@
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,10 +17,10 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
-<title>raberu: rbr::as_keyword&lt; typed_keyword&lt; ID, Type &gt; &gt;::show</title>
+<title>raberu: User-defined literal operators</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -106,7 +106,7 @@ $(function() {
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structrbr_1_1as__keyword_aa5f2825b11a01b5cf8680759d8bf6177.html','',''); });
+$(function(){initNavTree('group__raberu__udls.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -131,61 +131,24 @@ $(function(){initNavTree('structrbr_1_1as__keyword_aa5f2825b11a01b5cf8680759d8bf
 </div>
 </div>
 
+<div class="header">
+  <div class="summary">
+<a href="#groups">Topics</a>  </div>
+  <div class="headertitle"><div class="title">User-defined literal operators <div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__utility.html">Helper types and functions</a></div></div></div>
+</div><!--header-->
 <div class="contents">
-<a id="aa5f2825b11a01b5cf8680759d8bf6177" name="aa5f2825b11a01b5cf8680759d8bf6177"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa5f2825b11a01b5cf8680759d8bf6177">&#9670;&#160;</a></span>show()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::ostream &amp; <a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword</a>&lt; <a class="el" href="structrbr_1_1typed__keyword.html">typed_keyword</a>&lt; ID, Type &gt; &gt;::show </td>
-          <td>(</td>
-          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">V const &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel inherited">inherited</span></span>  </td>
-  </tr>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Literal operators for creating keywords and their identifiers. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
+Topics</h2></td></tr>
+<tr class="memitem:raberu_5Fliterals_5Ffl" id="r_raberu_5Fliterals_5Ffl"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__raberu__literals__fl.html">rbr::literals::operator&quot;&quot;_fl</a></td></tr>
+<tr class="memdesc:group__raberu__literals__fl"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forms an instance of <a class="el" href="structrbr_1_1flag__keyword.html" title="Keyword whose value is its presence.">rbr::flag_keyword</a> from a string literal. <br /></td></tr>
+<tr class="memitem:raberu_5Fliterals_5Fid" id="r_raberu_5Fliterals_5Fid"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__raberu__literals__id.html">rbr::literals::operator&quot;&quot;_id</a></td></tr>
+<tr class="memdesc:group__raberu__literals__id"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forms an instance of <a class="el" href="structrbr_1_1id__.html" title="Keyword identifier made of a string.">rbr::id_</a> from a string literal. <br /></td></tr>
+<tr class="memitem:raberu_5Fliterals_5Fkw" id="r_raberu_5Fliterals_5Fkw"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__raberu__literals__kw.html">rbr::literals::operator&quot;&quot;_kw</a></td></tr>
+<tr class="memdesc:group__raberu__literals__kw"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forms an instance of <a class="el" href="structrbr_1_1any__keyword.html" title="Keyword that accepts the values of any type.">rbr::any_keyword</a> from a string literal. <br /></td></tr>
 </table>
-</div><div class="memdoc">
-
-<p>Stream insertion function. </p>
-<p>Display a textual description of current keyword and bound value over an output stream.</p>
-<p>If <span class="tt">Keyword</span> defines a <span class="tt">display</span> member variable, it will be used to perform this display. Otherwise, its value will be displayed along with either a user-defined identifier or its stringified typename.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">os</td><td>Output stream </td></tr>
-    <tr><td class="paramname">v</td><td>Value bound to current keyword </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The up-to-date output stream</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
-Example:</h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// Defines a keyword type that only accept floating point value</span></div>
-<div class="line"><span class="keyword">struct </span>price_keyword : <a class="code hl_struct" href="structrbr_1_1as__keyword.html">rbr::as_keyword</a>&lt;price_keyword&gt;</div>
-<div class="line">{</div>
-<div class="line">  <span class="keyword">using </span>rbr::as_keyword&lt;price_keyword&gt;::operator=;</div>
-<div class="line"> </div>
-<div class="line">  std::ostream&amp; display(std::ostream&amp; os, <span class="keyword">auto</span> <span class="keyword">const</span>&amp; v) { <span class="keywordflow">return</span> os &lt;&lt; <span class="stringliteral">&quot;Price: &quot;</span> &lt;&lt; v &lt;&lt; <span class="charliteral">&#39;$&#39;</span>; }</div>
-<div class="line">};</div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> price_keyword price = {};</div>
-</div><!-- fragment --> 
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -193,7 +156,6 @@ Example:</h2>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespacerbr.html">rbr</a></li><li class="navelem"><a href="structrbr_1_1typed__keyword.html">typed_keyword</a></li>
   </ul>
 </div>
 </div> <!-- DOXYSTRAP RELATED -->

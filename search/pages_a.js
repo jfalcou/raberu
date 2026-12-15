@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['insertion_0',['Stream insertion',['../tutorial.html#tutorial-stream',1,'']]],
-  ['install_20from_20the_20source_1',['Install from the source',['../setup.html#setup-source',1,'']]]
+  ['helper_20types_0',['Helper Types',['../group__raberu__drop.html#autotoc_md0',1,'Helper Types'],['../group__raberu__fetch.html#autotoc_md2',1,'Helper Types'],['../group__raberu__keywords.html#autotoc_md6',1,'Helper Types'],['../group__raberu__values.html#autotoc_md8',1,'Helper Types'],['../group__raberu__merge.html#autotoc_md10',1,'Helper Types']]],
+  ['helper_20value_1',['Helper Value',['../structrbr_1_1is__equivalent.html#autotoc_md4',1,'']]]
 ];

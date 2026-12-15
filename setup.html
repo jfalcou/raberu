@@ -9,7 +9,7 @@
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
 <title>raberu: Setup</title>
@@ -138,75 +138,121 @@ $(function(){initNavTree('setup.html','',''); });
 <div class="toc"><h3>Table of Contents</h3>
 <ul>
   <li class="level1">
-    <a href="#setup-source">Install from the source </a>
+    <a href="#setup-requirements">Requirements </a>
   </li>
   <li class="level1">
-    <a href="#setup-standalone">Standalone setup </a>
+    <a href="#setup-install">Installation </a>
+    <ul>
+      <li class="level2">
+        <a href="#setup-cpm">With CPM </a>
+      </li>
+      <li class="level2">
+        <a href="#setup-fetchcontent">With FetchContent </a>
+      </li>
+      <li class="level2">
+        <a href="#setup-source">With a git clone </a>
+      </li>
+      <li class="level2">
+        <a href="#setup-standalone">With the standalone file </a>
+      </li>
+    </ul>
   </li>
   <li class="level1">
-    <a href="#setup-fetchcontent">CMake FetchContent </a>
-  </li>
-  <li class="level1">
-    <a href="#setup-cpm">Setup with CPM </a>
+    <a href="#setup-first">First program </a>
   </li>
 </ul>
 </div>
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="setup-source"></a>
-Install from the source</h1>
-<p>Code source of <b>RABERU</b> is available on GitHub and can be retrieved via the following command:</p>
-<div class="fragment"><div class="line">$ git clone https:<span class="comment">//github.com/jfalcou/raberu.git</span></div>
-</div><!-- fragment --><p>Once retrieved, you should have a <span class="tt">raberu</span> folder which contains the whole source code.</p>
-<p>Create a <span class="tt">build</span> directory here and enter it. Once in the <span class="tt">build</span> directory, you can use <b>CMake</b> to generate the build system for <b>RABERU</b>. We recommend using Ninja but any build system is fine.</p>
-<div class="fragment"><div class="line">$ mkdir build</div>
-<div class="line">$ cd build</div>
-<div class="line">$ cmake .. -G Ninja</div>
-</div><!-- fragment --><p>Once <b>CMake</b> completes, you can use the <span class="tt">install</span> target to build and install <b>RABERU</b>. By default, the library will be installed in the <span class="tt">/usr/local</span> directory, thus requiring root privileges.</p>
-<div class="fragment"><div class="line">$ sudo ninja install</div>
-</div><!-- fragment --><p>You can select an alternative installation path by specifying the <span class="tt">CMAKE_INSTALL_PREFIX</span> option at configuration time.</p>
-<div class="fragment"><div class="line">$ cmake .. -G Ninja -DCMAKE_INSTALL_PREFIX=path/to/install</div>
-<div class="line">$ ninja install</div>
-</div><!-- fragment --><p>Once installed, <b>RABERU</b> is usable directly by providing the path to its installed files.</p>
-<h1 class="doxsection"><a class="anchor" id="setup-standalone"></a>
-Standalone setup</h1>
-<p>You can also use <b>RABERU</b> via a single standalone file that can be vendored in your own project without having to deal with <b>RABERU</b> as a dependency.</p>
-<p>Simply use <span class="tt">wget</span> to fetch the latest version and place it where you want:</p>
-<div class="fragment"><div class="line">wget https:<span class="comment">//raw.githubusercontent.com/jfalcou/raberu/refs/heads/standalone/raberu.hpp</span></div>
-</div><!-- fragment --><p>Use <b>RABERU</b> by just compiling your code with the include path pointing to the location of this single file.</p>
-<h1 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
-CMake FetchContent</h1>
-<p>You can also use CMake FetchContent operation and use the <span class="tt">raberu::raberu</span> library target that our CMake exports.</p>
-<div class="fragment"><div class="line">##==================================================================================================</div>
-<div class="line">## Your project setup</div>
-<div class="line">##==================================================================================================</div>
-<div class="line">cmake_minimum_required(VERSION 3.22)</div>
-<div class="line">project(raberu-fetch LANGUAGES CXX)</div>
-<div class="line"> </div>
-<div class="line">include(FetchContent)</div>
-<div class="line">FetchContent_Declare(raberu GIT_REPOSITORY &quot;https://github.com/jfalcou/raberu.git&quot;)</div>
-<div class="line">FetchContent_MakeAvailable(raberu)</div>
-<div class="line"> </div>
-<div class="line">add_executable(test_raberu ../main.cpp)</div>
-<div class="line">target_link_libraries(test_raberu PUBLIC raberu::raberu)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-cpm"></a>
-Setup with CPM</h1>
-<p>The <b>RABERU</b> library can be setup using <a href="https://github.com/cpm-cmake/CPM.cmake">CPM</a>:</p>
-<div class="fragment"><div class="line">##==================================================================================================</div>
-<div class="line">## Your project setup</div>
-<div class="line">##==================================================================================================</div>
-<div class="line">cmake_minimum_required(VERSION 3.18)</div>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="setup-requirements"></a>
+Requirements</h1>
+<p><b>RABERU</b> is a header-only C++20 library. It is currently tested with these compilers:</p>
+<ul>
+<li>g++ 13 and newer</li>
+<li>clang 18 and newer, and Apple clang 17</li>
+<li>Visual Studio 2022, MSVC 19.44</li>
+<li>clang-cl 19.1.5</li>
+<li>icpx 2025.0</li>
+<li>emscripten</li>
+</ul>
+<p>Installing <b>RABERU</b>, or fetching it from a CMake project, requires CMake 3.22 or newer.</p>
+<p>Using <b>RABERU</b> requires no build step, only its headers on the include path.</p>
+<h1 class="doxsection"><a class="anchor" id="setup-install"></a>
+Installation</h1>
+<p>With CPM, FetchContent, or an installed clone, a CMake project links the target <span class="tt">raberu::raberu</span>, which sets the include path and requires C++20.</p>
+<h2 class="doxsection"><a class="anchor" id="setup-cpm"></a>
+With CPM</h2>
+<p>Add <b>RABERU</b> as a <a href="https://github.com/cpm-cmake/CPM.cmake">CPM</a> package:</p>
+<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
 <div class="line">project(raberu-cpm LANGUAGES CXX)</div>
 <div class="line"> </div>
-<div class="line"># Setup CPM - See https://github.com/cpm-cmake/CPM.cmake#adding-cpm</div>
+<div class="line"># cpm.cmake comes from https://github.com/cpm-cmake/CPM.cmake#adding-cpm</div>
 <div class="line">include(cpm.cmake)</div>
 <div class="line"> </div>
 <div class="line">CPMAddPackage ( NAME raberu</div>
 <div class="line">                GIT_REPOSITORY &quot;https://github.com/jfalcou/raberu.git&quot;</div>
-<div class="line">                OPTIONS &quot;RABERU_BUILD_TEST OFF&quot;</div>
+<div class="line">                GIT_TAG main</div>
 <div class="line">              )</div>
 <div class="line"> </div>
-<div class="line">add_executable(test_raberu ../main.cpp)</div>
+<div class="line">add_executable(test_raberu main.cpp)</div>
 <div class="line">target_link_libraries(test_raberu PUBLIC raberu::raberu)</div>
-</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
+With FetchContent</h2>
+<p>Declare <b>RABERU</b> as a <span class="tt">FetchContent</span> dependency:</p>
+<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
+<div class="line">project(raberu-fetch LANGUAGES CXX)</div>
+<div class="line"> </div>
+<div class="line">include(FetchContent)</div>
+<div class="line">FetchContent_Declare(raberu GIT_REPOSITORY &quot;https://github.com/jfalcou/raberu.git&quot; GIT_TAG main)</div>
+<div class="line">FetchContent_MakeAvailable(raberu)</div>
+<div class="line"> </div>
+<div class="line">add_executable(test_raberu main.cpp)</div>
+<div class="line">target_link_libraries(test_raberu PUBLIC raberu::raberu)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-source"></a>
+With a git clone</h2>
+<p>Clone <b>RABERU</b>, configure it without its tests, and install it under a prefix:</p>
+<div class="fragment"><div class="line">$ git clone https:<span class="comment">//github.com/jfalcou/raberu.git</span></div>
+<div class="line">$ cmake -S raberu -B build -DRABERU_BUILD_TEST=OFF -DCMAKE_INSTALL_PREFIX=path/to/install</div>
+<div class="line">$ cmake --install build</div>
+</div><!-- fragment --><p>If <span class="tt">CMAKE_INSTALL_PREFIX</span> is not given, CMake installs <b>RABERU</b> under its default prefix, <span class="tt">/usr/local</span> on Unix, which usually requires administrator rights.</p>
+<p>When the prefix is in <span class="tt">CMAKE_PREFIX_PATH</span>, a CMake project can find <b>RABERU</b> with <span class="tt">find_package</span>:</p>
+<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
+<div class="line">project(raberu-install LANGUAGES CXX)</div>
+<div class="line"> </div>
+<div class="line">find_package(raberu CONFIG REQUIRED)</div>
+<div class="line"> </div>
+<div class="line">add_executable(test_raberu main.cpp)</div>
+<div class="line">target_link_libraries(test_raberu PUBLIC raberu::raberu)</div>
+</div><!-- fragment --><p>If the project is not built with CMake, add the <span class="tt">include</span> directory of the prefix to its include path.</p>
+<h2 class="doxsection"><a class="anchor" id="setup-standalone"></a>
+With the standalone file</h2>
+<p>The branch <span class="tt">standalone</span> has <b>RABERU</b> as a single file, <span class="tt">raberu.hpp</span>. Download it into a directory named <span class="tt">raberu</span>:</p>
+<div class="fragment"><div class="line">$ wget -P raberu https:<span class="comment">//raw.githubusercontent.com/jfalcou/raberu/refs/heads/standalone/raberu.hpp</span></div>
+</div><!-- fragment --><p>Then add the parent of this directory to the include path. The file is included with <span class="tt">#include &lt;raberu/raberu.hpp&gt;</span>, as with the other installations.</p>
+<h1 class="doxsection"><a class="anchor" id="setup-first"></a>
+First program</h1>
+<p>The header <span class="tt">raberu/raberu.hpp</span> gives access to every type and function of <b>RABERU</b>. In this program, the keyword <span class="tt">name</span> takes a <span class="tt">std::string</span>, and <span class="tt">operator&lt;&lt;</span> writes the settings:</p>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> name = <a class="code hl_function" href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::keyword</a>(<span class="stringliteral">&quot;name&quot;</span>_id);</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(name = std::string{<span class="stringliteral">&quot;Jane Doe&quot;</span>});</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__raberu__keyword_html_ga111cd0aae8b0ddc48b0682cb57be4601"><div class="ttname"><a href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::any_keyword::keyword</a></div><div class="ttdeci">constexpr any_keyword&lt; ID &gt; keyword(ID id) noexcept</div><div class="ttdef"><b>Definition</b> keywords.hpp:415</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
+<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+</div><!-- fragment --><div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"></td><td class="markdownTableBodyRight"><a class="el" href="tutorial.html" title="Named Parameters">Named Parameters</a>  </td></tr>
+</table>
+</div><div class="section_buttons"></div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->

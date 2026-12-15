@@ -9,7 +9,7 @@
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
 <title>raberu: rbr::is_equivalent&lt; S1, S2 &gt; Struct Template Reference</title>
@@ -132,36 +132,31 @@ $(function(){initNavTree('structrbr_1_1is__equivalent.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">rbr::is_equivalent&lt; S1, S2 &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__stng.html">Settings definitions and handling</a></div></div></div>
+  <div class="headertitle"><div class="title">rbr::is_equivalent&lt; S1, S2 &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__stng.html">Settings</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Checks the equivalence of two <a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a>.  
- <a href="#details">More...</a></p>
-
-<p><code>#include &lt;raberu/impl/algo/is_equivalent.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;concepts::settings S1, concepts::settings S2&gt;<br />
-struct rbr::is_equivalent&lt; S1, S2 &gt;</div><p>Checks the equivalence of two <a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a>. </p>
-<p>Two <a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a> are equivalent if they contain the same exact set of keywords irregardless of their values or value types.</p>
+struct rbr::is_equivalent&lt; S1, S2 &gt;</div><p>Checks the equivalence of two <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>. </p>
+<p>Two <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> are equivalent if they have the same keywords, in any order, whatever their values.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">S1</td><td><a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a> to compare </td></tr>
-    <tr><td class="paramname">S2</td><td><a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a> to compare</td></tr>
+    <tr><td class="paramname">S1</td><td><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> to compare </td></tr>
+    <tr><td class="paramname">S2</td><td><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> to compare</td></tr>
   </table>
   </dd>
 </dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Helper Value</h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacerbr.html">rbr</a></div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">template</span>&lt;concepts::settings S1, concepts::settings S2&gt;</div>
 <div class="line">  <span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> is_equivalent_v = <a class="code hl_struct" href="structrbr_1_1is__equivalent.html">is_equivalent&lt;S1,S2&gt;::value</a>;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacerbr_html"><div class="ttname"><a href="namespacerbr.html">rbr</a></div><div class="ttdoc">Main Raberu namespace.</div><div class="ttdef"><b>Definition</b> drop.hpp:11</div></div>
+<div class="ttc" id="anamespacerbr_html"><div class="ttname"><a href="namespacerbr.html">rbr</a></div><div class="ttdoc">RABERU namespace</div><div class="ttdef"><b>Definition</b> drop.hpp:11</div></div>
 <div class="ttc" id="astructrbr_1_1is__equivalent_html"><div class="ttname"><a href="structrbr_1_1is__equivalent.html">rbr::is_equivalent</a></div><div class="ttdoc">Checks the equivalence of two rbr::settings.</div><div class="ttdef"><b>Definition</b> is_equivalent.hpp:42</div></div>
-</div><!-- fragment --><p>Contains the result of a call to <a class="el" href="structrbr_1_1is__equivalent.html" title="Checks the equivalence of two rbr::settings.">rbr::is_equivalent</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+</div><!-- fragment --><p><span class="tt">is_equivalent_v&lt;S1, S2&gt;</span> is the value of <span class="tt"><a class="el" href="structrbr_1_1is__equivalent.html" title="Checks the equivalence of two rbr::settings.">rbr::is_equivalent</a>&lt;S1, S2&gt;</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Example:</h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
@@ -175,15 +170,16 @@ Example:</h2>
 <div class="line">  <span class="keyword">auto</span> s2 = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(<span class="stringliteral">&quot;opt1&quot;</span>_kw = 7.8, <span class="stringliteral">&quot;yes&quot;</span>_fl, <span class="stringliteral">&quot;opt2&quot;</span>_kw = 789.987);</div>
 <div class="line">  <span class="keyword">auto</span> s3 = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(<span class="stringliteral">&quot;opt1&quot;</span>_kw = 7.8, <span class="stringliteral">&quot;yes&quot;</span>_fl, <span class="stringliteral">&quot;opt3&quot;</span>_kw = 789.987);</div>
 <div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s2), <span class="keyword">decltype</span>(s3)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s3), <span class="keyword">decltype</span>(s2)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s2), <span class="keyword">decltype</span>(s1)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s1), <span class="keyword">decltype</span>(s2)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s1), <span class="keyword">decltype</span>(s1)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s2), <span class="keyword">decltype</span>(s2)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::boolalpha;</div>
+<div class="line">  std::cout &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s2), <span class="keyword">decltype</span>(s3)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s3), <span class="keyword">decltype</span>(s2)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s2), <span class="keyword">decltype</span>(s1)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s1), <span class="keyword">decltype</span>(s2)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s1), <span class="keyword">decltype</span>(s1)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; rbr::is_equivalent_v&lt;<span class="keyword">decltype</span>(s2), <span class="keyword">decltype</span>(s2)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">Raberu literals namespace.</div><div class="ttdef"><b>Definition</b> keywords.hpp:367</div></div>
-<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">rbr::settings deduction guide</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
+<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

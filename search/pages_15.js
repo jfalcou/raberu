@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['with_20cpm_0',['Setup with CPM',['../setup.html#setup-cpm',1,'']]]
+  ['upcoming_20version_0',['Upcoming version',['../changelog.html#autotoc_md46',1,'']]]
 ];

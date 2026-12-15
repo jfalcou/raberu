@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['function_0',['Helper types and function',['../group__utility.html',1,'']]]
+  ['defined_20literal_20operators_0',['User-defined literal operators',['../group__raberu__udls.html',1,'']]]
 ];

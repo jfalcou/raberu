@@ -1,14 +1,15 @@
 var indexSectionsWithContent =
 {
-  0: "012abcdefhiklmnoprstuvw",
+  0: "012_abcdefghiklmnoprstuvw",
   1: "acfiostu",
   2: "r",
   3: "acdfkmosv",
-  4: "it",
-  5: "o",
-  6: "acdfhklmorstu",
-  7: "012abcdefhiklnoprstuvw",
-  8: "ekos"
+  4: "c",
+  5: "ikst",
+  6: "o",
+  7: "_acdfhklmorstu",
+  8: "012abcdefghiklmnoprstuvw",
+  9: "ekos"
 };
 
 var indexSectionNames =
@@ -17,11 +18,12 @@ var indexSectionNames =
   1: "classes",
   2: "namespaces",
   3: "functions",
-  4: "typedefs",
-  5: "related",
-  6: "groups",
-  7: "pages",
-  8: "concepts"
+  4: "variables",
+  5: "typedefs",
+  6: "related",
+  7: "groups",
+  8: "pages",
+  9: "concepts"
 };
 
 var indexSectionLabels =
@@ -30,10 +32,11 @@ var indexSectionLabels =
   1: "Classes",
   2: "Namespaces",
   3: "Functions",
-  4: "Typedefs",
-  5: "Friends",
-  6: "Modules",
-  7: "Pages",
-  8: "Concepts"
+  4: "Variables",
+  5: "Typedefs",
+  6: "Friends",
+  7: "Modules",
+  8: "Pages",
+  9: "Concepts"
 };
 

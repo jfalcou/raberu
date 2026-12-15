@@ -25,23 +25,24 @@
 var NAVTREE =
 [
   [ "raberu", "index.html", [
-    [ "The Fancy Named Parameters Library", "index.html", "index" ],
+    [ "RABERU: The Fancy Named Parameter Library", "index.html", "index" ],
     [ "How-Tos", "setup.html", [
       [ "Setup", "setup.html", null ],
-      [ "RABERU 101", "tutorial.html", null ],
-      [ "Customizing Keywords", "custom.html", null ]
+      [ "Named Parameters", "tutorial.html", null ],
+      [ "Custom Keywords", "custom.html", null ]
     ] ],
     [ "Reference Documentation", "namespacerbr.html", [
-      [ "Main API", "group__kwds.html", [
-        [ "Keywords", "group__kwds.html", null ],
-        [ "Settings", "group__stng.html", null ]
+      [ "Main API", "group__raberu__kwds.html", [
+        [ "Keywords", "group__raberu__kwds.html", null ],
+        [ "Settings", "group__raberu__stng.html", null ],
+        [ "Utilities", "group__raberu__utility.html", null ]
       ] ],
       [ "Concepts", "concepts.html", "concepts" ],
-      [ "Raberu Namespace", "namespacerbr.html", null ]
+      [ "RABERU Namespace", "namespacerbr.html", null ]
     ] ],
     [ "About The Library", "changelog.html", [
       [ "Changelog", "changelog.html", null ],
-      [ "Licence", "licence.html", null ]
+      [ "License", "licence.html", null ]
     ] ]
   ] ]
 ];

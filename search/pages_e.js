@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['of_20keywords_0',['Flavor of Keywords',['../tutorial.html#tutorial_02',1,'']]],
-  ['options_20settings_1',['Keyword, Options, Settings',['../tutorial.html#tutorial_01',1,'']]]
+  ['merge_20and_20removal_0',['Merge and removal',['../tutorial.html#tutorial-merge',1,'']]]
 ];

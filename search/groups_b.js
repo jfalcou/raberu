@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['types_20and_20function_0',['Helper types and function',['../group__utility.html',1,'']]]
+  ['settings_0',['Settings',['../group__raberu__stng.html',1,'']]]
 ];

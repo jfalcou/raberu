@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['and_20function_0',['Helper types and function',['../group__utility.html',1,'']]],
-  ['and_20handling_1',['and handling',['../group__kwds.html',1,'Keywords definitions and handling'],['../group__stng.html',1,'Settings definitions and handling']]]
+  ['_5ffl_0',['rbr::literals::operator&quot;&quot;_fl',['../group__raberu__literals__fl.html',1,'']]],
+  ['_5fid_1',['rbr::literals::operator&quot;&quot;_id',['../group__raberu__literals__id.html',1,'']]],
+  ['_5fkw_2',['rbr::literals::operator&quot;&quot;_kw',['../group__raberu__literals__kw.html',1,'']]]
 ];

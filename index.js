@@ -1,5 +1,6 @@
 var index =
 [
-    [ "A Short Example", "index.html#autotoc_md35", null ],
-    [ "Licence", "index.html#autotoc_md36", null ]
+    [ "Example", "index.html#autotoc_md60", null ],
+    [ "Documentation", "index.html#autotoc_md61", null ],
+    [ "License", "index.html#autotoc_md62", null ]
 ];

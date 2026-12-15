@@ -9,7 +9,7 @@
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,10 +17,10 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
-<title>raberu: rbr::keywords</title>
+<title>raberu: Keywords</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -106,7 +106,7 @@ $(function() {
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group__stng_ga896526026e355f76431a11b9b06a0d48.html','',''); });
+$(function(){initNavTree('group__raberu__kwds.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -131,79 +131,38 @@ $(function(){initNavTree('group__stng_ga896526026e355f76431a11b9b06a0d48.html','
 </div>
 </div>
 
+<div class="header">
+  <div class="summary">
+<a href="#groups">Topics</a> &#124;
+<a href="#nested-classes">Classes</a>  </div>
+  <div class="headertitle"><div class="title">Keywords <div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a></div></div></div>
+</div><!--header-->
 <div class="contents">
-<a id="ga896526026e355f76431a11b9b06a0d48" name="ga896526026e355f76431a11b9b06a0d48"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga896526026e355f76431a11b9b06a0d48">&#9670;&#160;</a></span>keywords()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;template&lt; typename... &gt; class List, typename... Opts&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto rbr::keywords </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Opts... &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Types and functions that create keywords. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
+Topics</h2></td></tr>
+<tr class="memitem:raberu_5Fflag" id="r_raberu_5Fflag"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__raberu__flag.html">rbr::flag</a></td></tr>
+<tr class="memdesc:group__raberu__flag"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a flag from an identifier. <br /></td></tr>
+<tr class="memitem:raberu_5Fkeyword" id="r_raberu_5Fkeyword"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__raberu__keyword.html">rbr::keyword</a></td></tr>
+<tr class="memdesc:group__raberu__keyword"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a keyword from an identifier. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:rbr_3A_3Aany_5Fkeyword_3C_20ID_20_3E" id="r_rbr_3A_3Aany_5Fkeyword_3C_20ID_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1any__keyword.html">rbr::any_keyword&lt; ID &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keyword that accepts the values of any type.  <a href="structrbr_1_1any__keyword.html#details">More...</a><br /></td></tr>
+<tr class="memitem:rbr_3A_3Aas_5Fkeyword_3C_20Keyword_20_3E" id="r_rbr_3A_3Aas_5Fkeyword_3C_20Keyword_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword&lt; Keyword &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base class of the keywords.  <a href="structrbr_1_1as__keyword.html#details">More...</a><br /></td></tr>
+<tr class="memitem:rbr_3A_3Acall_3C_20Func_20_3E" id="r_rbr_3A_3Acall_3C_20Func_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1call.html">rbr::call&lt; Func &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapper of a function that computes the default value of a keyword.  <a href="structrbr_1_1call.html#details">More...</a><br /></td></tr>
+<tr class="memitem:rbr_3A_3Achecked_5Fkeyword_3C_20ID_2C_20Checker_20_3E" id="r_rbr_3A_3Achecked_5Fkeyword_3C_20ID_2C_20Checker_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1checked__keyword.html">rbr::checked_keyword&lt; ID, Checker &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keyword that accepts the values whose type satisfies a predicate.  <a href="structrbr_1_1checked__keyword.html#details">More...</a><br /></td></tr>
+<tr class="memitem:rbr_3A_3Aflag_5Fkeyword_3C_20ID_20_3E" id="r_rbr_3A_3Aflag_5Fkeyword_3C_20ID_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1flag__keyword.html">rbr::flag_keyword&lt; ID &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keyword whose value is its presence.  <a href="structrbr_1_1flag__keyword.html#details">More...</a><br /></td></tr>
+<tr class="memitem:rbr_3A_3Atyped_5Fkeyword_3C_20ID_2C_20Type_20_3E" id="r_rbr_3A_3Atyped_5Fkeyword_3C_20ID_2C_20Type_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1typed__keyword.html">rbr::typed_keyword&lt; ID, Type &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keyword that accepts the values of one type.  <a href="structrbr_1_1typed__keyword.html#details">More...</a><br /></td></tr>
 </table>
-</div><div class="memdoc">
-
-<p>Retrieved the list of all keywords in a settings. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">List</td><td>A n-ary template type to hold the result values </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">s</td><td>Settings to inspect </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>An instance of rbr::type containing all the keyword from a <a class="el" href="structrbr_1_1settings.html" title="Defines a group of options for processing.">rbr::settings</a>.</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
-Helper Types</h2>
-<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacerbr_1_1result.html">rbr::result</a></div>
-<div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">template</span>&lt;<span class="keyword">typename</span>...&gt; <span class="keyword">class </span>List, <span class="keyword">typename</span> Settings&gt; <span class="keyword">struct </span><a class="code hl_function" href="#ga896526026e355f76431a11b9b06a0d48">keywords</a>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">template</span>&lt;<span class="keyword">typename</span>...&gt; <span class="keyword">class </span>List, <span class="keyword">typename</span> Settings&gt;</div>
-<div class="line">  <span class="keyword">using </span>keywords_t = <span class="keyword">typename</span> <a class="code hl_function" href="#ga896526026e355f76431a11b9b06a0d48">keywords&lt;List,Settings&gt;::type</a>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__stng_ga896526026e355f76431a11b9b06a0d48_html_ga896526026e355f76431a11b9b06a0d48"><div class="ttname"><a href="#ga896526026e355f76431a11b9b06a0d48">rbr::keywords</a></div><div class="ttdeci">constexpr auto keywords(rbr::settings&lt; Opts... &gt; const &amp;s)</div><div class="ttdoc">Retrieved the list of all keywords in a settings.</div><div class="ttdef"><b>Definition</b> keys_values.hpp:59</div></div>
-<div class="ttc" id="anamespacerbr_1_1result_html"><div class="ttname"><a href="namespacerbr_1_1result.html">rbr::result</a></div><div class="ttdoc">Raberu helper traits namespace.</div><div class="ttdef"><b>Definition</b> drop.hpp:61</div></div>
-</div><!-- fragment --><p>Return the type of a call to <a class="el" href="#ga896526026e355f76431a11b9b06a0d48" title="Retrieved the list of all keywords in a settings.">rbr::keywords</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
-Example:</h2>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;tuple&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> opts = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;modal&quot;</span>_fl, <span class="stringliteral">&quot;value&quot;</span>_kw = 13.37);</div>
-<div class="line">  <span class="keyword">auto</span> kws = <a class="code hl_function" href="#ga896526026e355f76431a11b9b06a0d48">rbr::keywords&lt;std::tuple&gt;</a>(opts);</div>
-<div class="line"> </div>
-<div class="line">  std::apply([]&lt;<span class="keyword">typename</span>... T&gt;(T <span class="keyword">const</span>&amp;...) { ((std::cout &lt;&lt; <span class="keyword">typename</span> T::id_type{} &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>), ...); }, kws);</div>
-<div class="line">}</div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">Raberu literals namespace.</div><div class="ttdef"><b>Definition</b> keywords.hpp:367</div></div>
-<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">rbr::settings deduction guide</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -211,7 +170,6 @@ Example:</h2>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="namespacerbr.html">rbr</a></li>
   </ul>
 </div>
 </div> <!-- DOXYSTRAP RELATED -->

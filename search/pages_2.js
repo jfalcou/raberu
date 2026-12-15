@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['2_200_20past_20prologue_0',['Version 2.0 - Past Prologue',['../changelog.html#autotoc_md24',1,'']]]
+  ['2_200_20past_20prologue_0',['Version 2.0 - Past Prologue',['../changelog.html#autotoc_md49',1,'']]]
 ];

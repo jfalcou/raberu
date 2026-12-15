@@ -9,7 +9,7 @@
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
 <title>raberu: rbr::option&lt; Keyword, Value &gt; Struct Template Reference</title>
@@ -133,26 +133,58 @@ $(function(){initNavTree('structrbr_1_1option.html','','structrbr_1_1option-memb
 
 <div class="header">
   <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structrbr_1_1option-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">rbr::option&lt; Keyword, Value &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__stng.html">Settings definitions and handling</a></div></div></div>
+  <div class="headertitle"><div class="title">rbr::option&lt; Keyword, Value &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__stng.html">Settings</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Callable object wrapper for functional default value.  
- <a href="#details">More...</a></p>
-
-<p><code>#include &lt;raberu/impl/keywords.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;concepts::keyword Keyword, typename Value&gt;<br />
-struct rbr::option&lt; Keyword, Value &gt;</div><p>Callable object wrapper for functional default value. </p>
+struct rbr::option&lt; Keyword, Value &gt;</div><p>Value bound to a keyword. </p>
+<p>The stored type is <span class="tt">std::decay_t&lt;Value&gt;</span>, a pointer for a string literal. <a class="el" href="structrbr_1_1option.html" title="Value bound to a keyword.">rbr::option</a> is an aggregate: <span class="tt"><a class="el" href="structrbr_1_1option.html" title="Value bound to a keyword.">rbr::option</a>&lt;K, V&gt;{v}</span> binds <span class="tt">v</span> to the keyword <span class="tt">K</span>.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Keyword</td><td>Keyword for the option </td></tr>
-    <tr><td class="paramname">Value</td><td>Value stored in the option </td></tr>
+    <tr><td class="paramname">Value</td><td>Type of the value given to the keyword</td></tr>
   </table>
   </dd>
 </dl>
-</div></div><!-- contents -->
+<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// The option stores the literal as a pointer</span></div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> title = (<span class="stringliteral">&quot;title&quot;</span>_kw = <span class="stringliteral">&quot;Editor&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; title.contents &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(title)[<span class="stringliteral">&quot;title&quot;</span>_kw] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
+<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a4b89e4f7268e5f4df00098b6a386d6c9" id="r_a4b89e4f7268e5f4df00098b6a386d6c9"><td class="memItemLeft"><a id="a4b89e4f7268e5f4df00098b6a386d6c9" name="a4b89e4f7268e5f4df00098b6a386d6c9"></a>
+using&#160;</td><td class="memItemRight"><b>keyword_type</b> = Keyword</td></tr>
+<tr class="memdesc:a4b89e4f7268e5f4df00098b6a386d6c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the keyword. <br /></td></tr>
+<tr class="memitem:a439da80e518bb31c4809bf145606e4d8" id="r_a439da80e518bb31c4809bf145606e4d8"><td class="memItemLeft"><a id="a439da80e518bb31c4809bf145606e4d8" name="a439da80e518bb31c4809bf145606e4d8"></a>
+using&#160;</td><td class="memItemRight"><b>stored_value_type</b> = std::decay_t&lt;Value&gt;</td></tr>
+<tr class="memdesc:a439da80e518bb31c4809bf145606e4d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the stored value. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a9e4481de8561e34affff2084d8652763" id="r_a9e4481de8561e34affff2084d8652763"><td class="memItemLeft"><a id="a9e4481de8561e34affff2084d8652763" name="a9e4481de8561e34affff2084d8652763"></a>
+<a class="el" href="#a439da80e518bb31c4809bf145606e4d8">stored_value_type</a>&#160;</td><td class="memItemRight"><b>contents</b></td></tr>
+<tr class="memdesc:a9e4481de8561e34affff2084d8652763"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value bound to the keyword. <br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

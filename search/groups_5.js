@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['keywords_20definitions_20and_20handling_0',['Keywords definitions and handling',['../group__kwds.html',1,'']]]
+  ['helper_20types_20and_20functions_0',['Helper types and functions',['../group__raberu__utility.html',1,'']]]
 ];

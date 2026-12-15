@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['library_0',['The Fancy Named Parameters Library',['../index.html',1,'']]],
-  ['licence_1',['Licence',['../licence.html',1,'Licence'],['../index.html#autotoc_md36',1,'Licence']]],
-  ['literal_20operators_2',['User-defined Literal operators',['../group__udls.html',1,'']]],
-  ['log_3',['Change Log',['../changelog.html',1,'']]]
+  ['id_5f_0',['id_',['../structrbr_1_1id__.html',1,'rbr']]],
+  ['id_5ftype_1',['id_type',['../structrbr_1_1any__keyword.html#a461dbb4071e3311a7e99d1ee498eaed2',1,'rbr::any_keyword::id_type'],['../structrbr_1_1flag__keyword.html#a131e22636296d01c1051cdbf0481cd15',1,'rbr::flag_keyword::id_type']]],
+  ['insertion_2',['Stream insertion',['../tutorial.html#tutorial-stream',1,'']]],
+  ['installation_3',['Installation',['../setup.html#setup-install',1,'']]],
+  ['is_5fequivalent_4',['is_equivalent',['../structrbr_1_1is__equivalent.html',1,'rbr']]]
 ];

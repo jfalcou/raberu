@@ -9,7 +9,7 @@
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameters Library" />
+<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
 <title>raberu: rbr::id_&lt; ID &gt; Struct Template Reference</title>
@@ -135,29 +135,45 @@ $(function(){initNavTree('structrbr_1_1id__.html','','structrbr_1_1id__-members'
   <div class="summary">
 <a href="#friends">Friends</a> &#124;
 <a href="structrbr_1_1id__-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">rbr::id_&lt; ID &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__utility.html">Helper types and function</a></div></div></div>
+  <div class="headertitle"><div class="title">rbr::id_&lt; ID &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__utility.html">Helper types and functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Compile-time text based ID.  
- <a href="#details">More...</a></p>
-
-<p><code>#include &lt;raberu/impl/literals.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="structrbr_1_1literals_1_1str.html">literals::str</a> ID&gt;<br />
-struct rbr::id_&lt; ID &gt;</div><p>Compile-time text based ID. </p>
+struct rbr::id_&lt; ID &gt;</div><p>Keyword identifier made of a string. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">ID</td><td>Compile-time string for the ID </td></tr>
+    <tr><td class="paramname">ID</td><td>String of the identifier</td></tr>
   </table>
   </dd>
 </dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// The identifier names a keyword restricted to floating-point types</span></div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> opacity = <a class="code hl_function" href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::keyword&lt;std::is_floating_point&gt;</a>(<span class="stringliteral">&quot;opacity&quot;</span>_id);</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">auto</span> window = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(opacity = 0.5);</div>
+<div class="line">  std::cout &lt;&lt; window[opacity] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__raberu__keyword_html_ga111cd0aae8b0ddc48b0682cb57be4601"><div class="ttname"><a href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::any_keyword::keyword</a></div><div class="ttdeci">constexpr any_keyword&lt; ID &gt; keyword(ID id) noexcept</div><div class="ttdef"><b>Definition</b> keywords.hpp:415</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
+<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__raberu__literals__id.html" title="rbr::literals::operator&quot;&quot;_id">rbr::literals::operator""_id</a> </dd></dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
 <tr class="memitem:a03cbd55c3ba6e14c5ab15862d1332f76" id="r_a03cbd55c3ba6e14c5ab15862d1332f76"><td class="memItemLeft"><a id="a03cbd55c3ba6e14c5ab15862d1332f76" name="a03cbd55c3ba6e14c5ab15862d1332f76"></a>
 std::ostream &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (std::ostream &amp;os, <a class="el" href="structrbr_1_1id__.html">id_</a> const &amp;)</td></tr>
-<tr class="memdesc:a03cbd55c3ba6e14c5ab15862d1332f76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts an <a class="el" href="structrbr_1_1id__.html" title="Compile-time text based ID.">rbr::id_</a> in an output stream. <br /></td></tr>
+<tr class="memdesc:a03cbd55c3ba6e14c5ab15862d1332f76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the string of the identifier between quotes to an output stream. <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

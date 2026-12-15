@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['merge_0',['merge',['../group__stng_ga39cbfeb49cdec50141e18847dde121da.html#ga39cbfeb49cdec50141e18847dde121da',1,'rbr::settings::merge()'],['../group__stng_ga39cbfeb49cdec50141e18847dde121da.html#ga39cbfeb49cdec50141e18847dde121da',1,'rbr::merge()']]]
+  ['merge_0',['merge',['../group__raberu__merge.html#ga7ee715919d9a620eb9106a2ab12940c3',1,'rbr']]]
 ];

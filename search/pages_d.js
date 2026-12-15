@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['named_20parameters_20library_0',['The Fancy Named Parameters Library',['../index.html',1,'']]],
-  ['new_20features_1',['New Features',['../changelog.html#autotoc_md32',1,'']]]
+  ['library_0',['RABERU: The Fancy Named Parameter Library',['../index.html',1,'']]],
+  ['license_1',['License',['../licence.html',1,'License'],['../index.html#autotoc_md62',1,'License']]],
+  ['log_2',['Change Log',['../changelog.html',1,'']]]
 ];

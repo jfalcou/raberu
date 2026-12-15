@@ -1,11 +1,23 @@
 var searchData=
 [
-  ['tag_5ftype_0',['tag_type',['../structrbr_1_1as__keyword.html#a11a66e7b3ce8c54853f238c99de6ef0b',1,'rbr::as_keyword']]],
-  ['the_20fancy_20named_20parameters_20library_1',['The Fancy Named Parameters Library',['../index.html',1,'']]],
-  ['the_20source_2',['Install from the source',['../setup.html#setup-source',1,'']]],
-  ['tutorial_3a_20customizing_20keyword_3',['Tutorial: Customizing Keyword',['../custom.html',1,'']]],
-  ['typed_5fkeyword_4',['typed_keyword',['../structrbr_1_1typed__keyword.html',1,'rbr']]],
-  ['types_5',['Types',['../group__stng_gab9ee73c2f143fc87e4f572624d671f29.html#autotoc_md1',1,'Helper Types'],['../group__stng_ga896526026e355f76431a11b9b06a0d48.html#autotoc_md5',1,'Helper Types'],['../group__stng_ga3f22cab5c8d14abf79568a123cdc4dfd.html#autotoc_md7',1,'Helper Types']]],
-  ['types_6',['types',['../structrbr_1_1types.html',1,'rbr']]],
-  ['types_20and_20function_7',['Helper types and function',['../group__utility.html',1,'']]]
+  ['raberu_20components_0',['Main RABERU components',['../group__raberu__main.html',1,'']]],
+  ['raberu_3a_20the_20fancy_20named_20parameter_20library_1',['RABERU: The Fancy Named Parameter Library',['../index.html',1,'']]],
+  ['rbr_2',['rbr',['../namespacerbr.html',1,'']]],
+  ['rbr_3a_3aconcepts_3',['concepts',['../namespacerbr_1_1concepts.html',1,'rbr']]],
+  ['rbr_3a_3adrop_4',['rbr::drop',['../group__raberu__drop.html',1,'']]],
+  ['rbr_3a_3afetch_5',['rbr::fetch',['../group__raberu__fetch.html',1,'']]],
+  ['rbr_3a_3aflag_6',['rbr::flag',['../group__raberu__flag.html',1,'']]],
+  ['rbr_3a_3akeyword_7',['rbr::keyword',['../group__raberu__keyword.html',1,'']]],
+  ['rbr_3a_3akeywords_8',['rbr::keywords',['../group__raberu__keywords.html',1,'']]],
+  ['rbr_3a_3aliterals_9',['literals',['../namespacerbr_1_1literals.html',1,'rbr']]],
+  ['rbr_3a_3aliterals_3a_3aoperator_20_5ffl_10',['rbr::literals::operator&quot;&quot;_fl',['../group__raberu__literals__fl.html',1,'']]],
+  ['rbr_3a_3aliterals_3a_3aoperator_20_5fid_11',['rbr::literals::operator&quot;&quot;_id',['../group__raberu__literals__id.html',1,'']]],
+  ['rbr_3a_3aliterals_3a_3aoperator_20_5fkw_12',['rbr::literals::operator&quot;&quot;_kw',['../group__raberu__literals__kw.html',1,'']]],
+  ['rbr_3a_3amerge_13',['rbr::merge',['../group__raberu__merge.html',1,'']]],
+  ['rbr_3a_3aresult_14',['result',['../namespacerbr_1_1result.html',1,'rbr']]],
+  ['rbr_3a_3avalues_15',['rbr::values',['../group__raberu__values.html',1,'']]],
+  ['regular_20keywords_16',['Regular keywords',['../tutorial.html#tutorial-keywords',1,'']]],
+  ['release_17',['First autonomous public release.',['../changelog.html#autotoc_md59',1,'']]],
+  ['removal_18',['Merge and removal',['../tutorial.html#tutorial-merge',1,'']]],
+  ['requirements_19',['Requirements',['../setup.html#setup-requirements',1,'']]]
 ];

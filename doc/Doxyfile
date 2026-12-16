@@ -31,6 +31,7 @@ GENERATE_LATEX         = NO
 
 SHOW_GROUPED_MEMB_INC  = NO
 SHOW_HEADERFILE        = YES
+PREDEFINED            += RBR_NO_UNIQUE_ADDRESS=
 
 ## The image the social card metadata in head.html points at, published beside the pages.
 HTML_EXTRA_FILES      += card.png

@@ -518,7 +518,7 @@ namespace rbr
     }
 
     /// Value bound to the keyword
-    Value value;
+    RBR_NO_UNIQUE_ADDRESS Value value;
   };
 
   //====================================================================================================================

@@ -6,6 +6,7 @@
 **/
 //==================================================================================================
 #define TTS_MAIN
+#include <functional>
 #include <iostream>
 #include "common.hpp"
 #include <raberu/raberu.hpp>

@@ -9,9 +9,9 @@
 
 using namespace rbr::literals;
 
-inline constexpr auto name = rbr::keyword("name"_id);
+inline constexpr auto full_name = rbr::keyword("full_name"_id);
 
 int main()
 {
-  std::cout << rbr::settings(name = std::string{"Jane Doe"});
+  std::cout << rbr::settings(full_name = std::string{"Jane Doe"});
 }

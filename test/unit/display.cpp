@@ -22,5 +22,14 @@ TTS_CASE("Check the display of settings(...)")
 
 TTS_CASE("Check the value of a literal ID")
 {
-  TTS_EQUAL(rbr::literals::str{"size"}.value(), std::string_view{"size"});
+  TTS_EQUAL((std::string_view{rbr::literals::str{"size"}.data(), rbr::literals::str{"size"}.size()}),
+            std::string_view{"size"});
+};
+
+TTS_CASE("Check the display of a long literal ID")
+{
+  std::ostringstream os;
+  os << rbr::settings("a_keyword_name_longer_than_thirty_two_characters"_kw = 1);
+
+  TTS_EQUAL(os.str(), std::string{"'a_keyword_name_longer_than_thirty_two_characters' : 1 (int)\n"});
 };

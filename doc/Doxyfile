@@ -30,7 +30,7 @@ GENERATE_LATEX         = NO
 @INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
 
 SHOW_GROUPED_MEMB_INC  = NO
-SHOW_HEADERFILE        = NO
+SHOW_HEADERFILE        = YES
 
 ## The image the social card metadata in head.html points at, published beside the pages.
 HTML_EXTRA_FILES      += card.png

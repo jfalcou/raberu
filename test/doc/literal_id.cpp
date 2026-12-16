@@ -10,7 +10,8 @@
 using namespace rbr::literals;
 
 // The identifier names a keyword restricted to floating-point types
-inline constexpr auto opacity = rbr::keyword<std::is_floating_point>("opacity"_id);
+inline constexpr auto opacity =
+  rbr::keyword("opacity"_id, rbr::if_<std::is_floating_point>);
 
 int main()
 {

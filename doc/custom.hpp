@@ -25,7 +25,7 @@
 //!
 //! A class that derives from rbr::as_keyword, with itself as the template argument, is a
 //! [keyword](@ref rbr::concepts::keyword). Compiler messages name this class, in place of a type such as
-//! `rbr::any_keyword<rbr::id_<rbr::literals::str{"color", 6}>>`.
+//! `rbr::keyword<rbr::id_<rbr::literals::str<5>{"color"}>, void>`.
 //!
 //! The `operator=` of rbr::as_keyword binds a value to the keyword. The implicit copy assignment
 //! operator of the class hides it, and a using declaration brings it back.
@@ -38,8 +38,8 @@
 //! @subsection custom-check Accepted types
 //!
 //! A keyword class can define `check`, a public static member function template. `check<T>()` returns
-//! `true` when the keyword accepts a value of type `T`. When the value is a variable, `T` is a reference,
-//! which `std::remove_cvref_t` removes.
+//! `true` when the keyword accepts a value of type `T`. `T` is the type the option stores, without the
+//! reference and the qualifiers of a variable.
 //!
 //! The `operator=` of rbr::as_keyword calls `check`, and refuses a value whose type `check` rejects.
 //!
@@ -61,18 +61,19 @@
 //!
 //! Any other value is a compilation error, the integer `0xFF0000` included:
 //!
-//! @include errors/custom_assign_error.cpp
+//! @snippet errors/custom_assign_error.cpp custom_assign_error
 //!
-//! @warning A default value, `k | v`, does not go through this `operator=`: only `check` restricts it.
+//! @warning A default value, `k | v`, does not go through this `operator=`, so the keyword refuses a
+//! default only by its `check`.
 //!
 //! @subsection custom-display Display
 //!
 //! A keyword class changes its line in the output of a rbr::settings by one of two members:
 //!
-//! - `identifier`, a static member such as a `std::string_view`, which replaces the class name and
-//!   its brackets.
-//! - `display`, which takes the stream and the value, writes the line, and returns the stream.
-//!   rbr::settings adds the final newline.
+//! - `name`, a static member function such as `static void name(std::ostream& os)`, which writes the
+//!   name of the keyword in place of the class name and its brackets.
+//! - `display`, which takes the stream and the value and writes the line. rbr::settings adds the final
+//!   newline.
 //!
 //! With its member `display`, the keyword `color` writes its value back as a CSS color,
 //! `color: #FF0000`:

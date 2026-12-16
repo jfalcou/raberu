@@ -3,6 +3,11 @@
   Copyright : RABERU Project Contributors
   SPDX-License-Identifier: BSL-1.0
 **/
+// build error-gcc: no matching function for call to
+// build error-gcc: contains_only)(text, size)
+// build error-clang: no matching function for call to 'label'
+// build error-clang: contains_only(text, size)' evaluated to false
+//! [tutorial_contains_error]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -23,3 +28,4 @@ int main()
 {
   label(text = "Hello", color = 3);
 }
+//! [tutorial_contains_error]

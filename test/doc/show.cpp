@@ -16,9 +16,9 @@ struct price_keyword : rbr::as_keyword<price_keyword>
 {
   using rbr::as_keyword<price_keyword>::operator=;
 
-  std::ostream& display(std::ostream& os, auto const& v) const
+  void display(std::ostream& os, auto const& v) const
   {
-    return os << "Price: " << v << '$';
+    os << "Price: " << v << '$';
   }
 };
 

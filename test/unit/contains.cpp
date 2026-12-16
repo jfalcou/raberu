@@ -119,3 +119,20 @@ TTS_CASE("Check settings(...).contains_none constexpr behavior")
   TTS_CONSTEXPR_EXPECT(values.contains_none(is_transparent_, "compact"_fl));
   TTS_CONSTEXPR_EXPECT_NOT(values.contains_none(value_));
 };
+
+TTS_CASE("Check settings(...).contains_* with no keyword or no option")
+{
+  using namespace rbr::literals;
+
+  constexpr rbr::settings values("kw1"_kw = 1);
+  constexpr rbr::settings<> none{};
+
+  TTS_CONSTEXPR_EXPECT_NOT(values.contains_any());
+  TTS_CONSTEXPR_EXPECT(values.contains_none());
+  TTS_CONSTEXPR_EXPECT_NOT(values.contains_only());
+
+  TTS_CONSTEXPR_EXPECT_NOT(none.contains("kw1"_kw));
+  TTS_CONSTEXPR_EXPECT(none.contains_only());
+  TTS_CONSTEXPR_EXPECT(none.contains_only("kw1"_kw));
+  TTS_CONSTEXPR_EXPECT(none.contains_none("kw1"_kw));
+};

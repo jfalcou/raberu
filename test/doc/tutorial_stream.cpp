@@ -9,8 +9,9 @@
 
 using namespace rbr::literals;
 
-inline constexpr auto width = rbr::keyword<int>("width"_id);
-inline constexpr auto opacity = rbr::keyword<std::is_floating_point>("opacity"_id);
+inline constexpr auto width = rbr::keyword("width"_id, rbr::only<int>);
+inline constexpr auto opacity =
+  rbr::keyword("opacity"_id, rbr::if_<std::is_floating_point>);
 
 int main()
 {

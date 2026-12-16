@@ -312,13 +312,14 @@ namespace rbr
   //====================================================================================================================
   //! @defgroup raberu_only rbr::only
   //! @ingroup raberu_kwds
-  //! @brief Check of a keyword that accepts the values of one type
+  //! @brief Keyword check that accepts the values of one type
   //====================================================================================================================
   //! @ingroup raberu_only
   //!
-  //! `rbr::keyword(id, rbr::only<T>)` creates a keyword that accepts the values whose stored type, as
-  //! rbr::option gives it, is exactly `T`. No conversion applies, and `std::ref(x)` is accepted by `rbr::only<T&>`
-  //! alone.
+  //! `rbr::keyword(id, rbr::only<T>)` creates a keyword that accepts the values whose stored type in an
+  //! rbr::option is exactly `T`. No conversion applies.
+  //!
+  //! @note `std::ref(x)` stores a `T&`, so `rbr::only<T&>` alone accepts it.
   //!
   //! @tparam T Type of the accepted values
   //!
@@ -347,13 +348,17 @@ namespace rbr
   //====================================================================================================================
   //! @defgroup raberu_like rbr::like
   //! @ingroup raberu_kwds
-  //! @brief Check of a keyword that accepts the values of one type and the references to them
+  //! @brief Keyword check that accepts the values of one type and the references to them
   //====================================================================================================================
   //! @ingroup raberu_like
   //!
-  //! `rbr::keyword(id, rbr::like<T>)` creates a keyword that accepts the values whose stored type, as rbr::option
-  //! gives it, is `T` once its reference and its qualifiers are removed: a copy of a `T`, and `std::ref(x)` or
-  //! `std::cref(x)` on a `T`. No conversion applies.
+  //! `rbr::keyword(id, rbr::like<T>)` creates a keyword that accepts the values whose stored type in an
+  //! rbr::option is `T` once its reference and its qualifiers are removed:
+  //!
+  //! - a value of type `T`, stored as a copy.
+  //! - `std::ref(x)` and `std::cref(x)`, for an `x` of type `T`.
+  //!
+  //! No conversion applies.
   //!
   //! @tparam T Type of the accepted values
   //!
@@ -382,12 +387,14 @@ namespace rbr
   //====================================================================================================================
   //! @defgroup raberu_if_ rbr::if_
   //! @ingroup raberu_kwds
-  //! @brief Check of a keyword that accepts the values whose type satisfies a trait
+  //! @brief Keyword check that accepts the values whose type satisfies a trait
   //====================================================================================================================
   //! @ingroup raberu_if_
   //!
-  //! `rbr::keyword(id, rbr::if_<Trait>)` creates a keyword that accepts the values whose stored type `T`, as
-  //! rbr::option gives it, has `Trait<T>::value` equal to `true`.
+  //! `rbr::keyword(id, rbr::if_<Trait>)` creates a keyword that accepts the values whose stored type `T`
+  //! in an rbr::option has `Trait<T>::value` equal to `true`.
+  //!
+  //! @note `std::ref(x)` stores a `T&`, so `Trait` receives a reference type.
   //!
   //! @tparam Trait Template whose member `value` is `true` for the accepted types
   //!
@@ -764,11 +771,11 @@ namespace rbr
     //==================================================================================================================
     //! @defgroup raberu_literals_kw rbr::literals::operator""_kw
     //! @ingroup raberu_udls
-    //! @brief Forms a keyword that accepts any type from a string literal
+    //! @brief Forms an instance of rbr::keyword from a string literal
     //==================================================================================================================
     //! @ingroup raberu_literals_kw
     //!
-    //! @return An rbr::keyword whose identifier is the string
+    //! @return An rbr::keyword whose identifier is the string, and which accepts the values of any type
     //!
     //! ## Example:
     //! @include doc/literal_kw.cpp
@@ -844,7 +851,7 @@ namespace rbr
   {
     using rbr_settings = void;
 
-    /// Constructs the settings from a copy of each option, whose keywords are all different
+    /// Constructs the settings from a copy of each option, and fails to compile if two options have the same keyword
     constexpr settings(Options const&... os)
     requires(_::all_unique<typename Options::keyword_type...>)
       : Options(os)...
@@ -906,9 +913,11 @@ namespace rbr
     //==================================================================================================================
     //! @brief Retrieves a value via a keyword
     //!
-    //! The result is a reference to the value bound to `k`. For a flag, the result is `true` if the settings contain
-    //! it, and `false` otherwise. When the settings have no value for a keyword other than a flag, the result is an
-    //! instance of rbr::unknown_key.
+    //! The result is:
+    //!
+    //! - for a flag `k`, `true` if the settings contain `k`, and `false` otherwise.
+    //! - a reference to the value bound to `k`, when the settings have one.
+    //! - an instance of rbr::unknown_key otherwise.
     //!
     //! @param k Keyword to look for
     //! @return The value bound to `k`, or the result given above.
@@ -925,20 +934,21 @@ namespace rbr
     //==================================================================================================================
     //! @brief Retrieves a value via a keyword with a default
     //!
-    //! When the settings have a value for the keyword of `k | d`, the result is the one of `operator[]` on that
-    //! keyword. Otherwise, the result is returned by value, and is:
+    //! When the settings contain the keyword `k` of `k | v`, the result is the one of `operator[]` on `k`. Otherwise,
+    //! the result is:
     //!
-    //!   - `d(s)`, without reference and qualifiers, when `d` is a function object callable with the settings `s`,
-    //!   - the result of `f()` for `k | rbr::call(f)`,
-    //!   - `d` otherwise.
+    //! - `v(s)`, without reference and qualifiers, when `v` is a function object callable with the settings `s`.
+    //! - `f()`, for `v` equal to `rbr::call(f)`.
+    //! - a reference to `x`, for `v` equal to `std::ref(x)` or `std::cref(x)`.
+    //! - a copy of `v` otherwise, a function object not callable with the settings included.
     //!
-    //! The compilation fails if `k` is not a flag and does not accept the type of that result. When the settings have
-    //! a value for `k`, the function object `d` is neither called nor instantiated.
+    //! When the settings do not contain `k`, the compilation fails if `k` is not a flag and does not accept the type
+    //! of the result. When the settings contain `k`, the function object `v` is neither called nor instantiated.
     //!
-    //! @param d Keyword with its default, `k | d`
+    //! @param d Keyword with its default, `k | v`
     //! @return The value bound to `k`, or the default value given above.
     //! ## Example:
-    //! @include doc/subscript.cpp
+    //! @include doc/subscript_default.cpp
     //==================================================================================================================
     template<typename K, typename D> constexpr decltype(auto) operator[](_::with_default<K, D> const& d) const
     {
@@ -1007,11 +1017,12 @@ namespace rbr
   //====================================================================================================================
   //! @ingroup raberu_fetch
   //!
-  //! Reads `k` by the `operator[]` of an rbr::settings made of the options `os`.
+  //! Reads the value of `k` by the `operator[]` of an rbr::settings made of the options `os`.
   //!
   //! @param k  Keyword to look for, with a default or without
   //! @param os Options to inspect
-  //! @return A copy of the result of that `operator[]`.
+  //! @return The result of that `operator[]`, as a copy of the value, or as a reference when the stored type or the
+  //!         default is one.
   //!
   //! ## Helper Types
   //! @code
@@ -1024,8 +1035,8 @@ namespace rbr
   //! }
   //! @endcode
   //!
-  //! `fetch_t<Keyword, Sources...>` is the result type of rbr::fetch, without reference and qualifiers. `Keyword` is
-  //! the keyword, with a default or without, and `Sources` is an rbr::settings or a list of options.
+  //! `fetch_t<Keyword, Sources...>` is the result type of rbr::fetch on a list of options. `Keyword` is the keyword,
+  //! with a default or without, and `Sources` is an rbr::settings or a list of options.
   //!
   //! ## Example:
   //! @include doc/fetch.cpp
@@ -1037,7 +1048,7 @@ namespace rbr
 
   //! @ingroup raberu_fetch
   //!
-  //! Returns `s[k]`, a reference to the value bound to `k` when `s` has one.
+  //! Returns `s[k]`.
   template<typename K, typename... Os> constexpr decltype(auto) fetch(K const& k, settings<Os...> const& s)
   {
     return s[k];

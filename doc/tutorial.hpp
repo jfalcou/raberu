@@ -17,17 +17,22 @@
 //! @section tutorial_01 Options and settings
 //!
 //! A string followed by the suffix `_kw`, such as `"letter"_kw`, is a keyword. This suffix is a
-//! user-defined literal of the namespace `rbr::literals`. Assigning a value to the keyword, as in
-//! `"letter"_kw = 'z'`, creates an option that stores a copy of the value. `std::ref(x)` and
-//! `std::cref(x)` make the option store a reference to `x` instead.
+//! literal operator of the namespace `rbr::literals`.
 //!
-//! @note Arrays decay: a string literal is stored as a `char const*`.
+//! Assigning a value to the keyword, as in `"letter"_kw = 'z'`, creates an option that stores a copy
+//! of the value. `std::ref(x)` and `std::cref(x)` make the option store a reference to `x` instead.
 //!
-//! A function with named parameters takes options of any type, checked by rbr::concepts::option, and
-//! gathers them in a rbr::settings, which has at most one option per keyword: a second option of the
-//! same keyword is a compilation error. The `operator[]` of the settings then reads the value of each
-//! keyword, whatever the order of the options in the call. The function `replicate` builds a string
-//! of `"replication"_kw` copies of the character `"letter"_kw`:
+//! @note Arrays decay, so a string literal is stored as a `char const*`.
+//!
+//! A function with named parameters takes its options as parameters, or as a pack, constrained by
+//! rbr::concepts::option, and gathers them in an rbr::settings.
+//!
+//! An rbr::settings has at most one option per keyword, and a second option of the same keyword is a
+//! compilation error.
+//!
+//! The `operator[]` of the settings reads the value of each keyword, whatever the order of the options
+//! in the call. The function `replicate` reads a count by `"replication"_kw` and a character by
+//! `"letter"_kw`, and builds a string of that many copies of the character:
 //!
 //! @include doc/tutorial01.cpp
 //!
@@ -35,27 +40,31 @@
 //!
 //! @subsection tutorial-keywords Regular keywords
 //!
-//! A regular keyword accepts a value of any type. A `std::integral_constant` gives the function a value
-//! that it reads at compile time, from the type of the result. The `operator[]` of rbr::settings returns
-//! a reference to the stored value, and `std::remove_cvref_t` removes that reference from the type:
+//! A regular keyword accepts a value of any type.
+//!
+//! When the value is a `std::integral_constant`, the function reads it at compile time, from the type
+//! of the result of `operator[]`. That result is a reference to the stored value, so the function
+//! `describe` removes the reference by `std::remove_cvref_t` before it reads the static member `value`:
 //! `std::remove_cvref_t<decltype(settings[unrolling])>::value`.
 //!
 //! A keyword that several functions share is stored in an `inline constexpr` variable. A misspelled
 //! variable name is a compilation error, while a misspelled literal creates another keyword, which the
 //! function never reads.
 //!
-//! `rbr::keyword("threads"_id)` creates the same keyword as `"threads"_kw`:
+//! The literal operator [`""_id`](@ref raberu_literals_id) of `rbr::literals` forms a keyword
+//! identifier, and `rbr::keyword("threads"_id)` creates the same keyword as `"threads"_kw`:
 //!
 //! @include doc/tutorial_regular.cpp
 //!
 //! @subsection tutorial-flags Flags
 //!
-//! A flag is a keyword without a value. The function reads whether the flag is among the options. The
-//! literal `_fl` and the class rbr::flag create a flag, which a call passes without an assignment: a
-//! flag has no `operator=`, so `is_modal = false` does not compile.
+//! A flag is a keyword without a value, which a call passes alone. The literal `_fl` and the class
+//! rbr::flag create one.
 //!
-//! The `operator[]` of rbr::settings returns a `bool` for a flag, `true` when the flag is present and
-//! `false` otherwise:
+//! A flag has no `operator=`, so `"is_modal"_fl = false` does not compile.
+//!
+//! The `operator[]` of rbr::settings returns a `bool` for a flag, `true` when the flag is among the
+//! options and `false` otherwise:
 //!
 //! @include doc/tutorial02.cpp
 //!
@@ -66,8 +75,8 @@
 //!
 //! - with [rbr::only<T>](@ref raberu_only), the keyword accepts the values of type `T`, const or not, and
 //!   no conversion applies.
-//! - with [rbr::like<T>](@ref raberu_like), the keyword also accepts `std::ref(x)` and `std::cref(x)` on
-//!   a `T`.
+//! - with [rbr::like<T>](@ref raberu_like), the keyword also accepts `std::ref(x)` and `std::cref(x)` for
+//!   an `x` of type `T`.
 //! - with [rbr::if_<F>](@ref raberu_if_), where `F` is a template of one type parameter, the keyword
 //!   accepts the values of the types `T` for which `F<T>::value` is `true`.
 //!
@@ -80,24 +89,31 @@
 //!
 //! @subsection tutorial-settings Default values
 //!
-//! The `operator[]` of rbr::settings returns a rbr::unknown_key for a keyword that has no value in the
-//! settings. It also takes `k | v` in place of `k`, and returns `v` when the settings have no value
+//! The `operator[]` of rbr::settings returns an rbr::unknown_key for a keyword that has no value in the
+//! settings.
+//!
+//! The `operator[]` also takes `k | v` in place of `k`, and returns `v` when the settings have no value
 //! for `k`. A checked keyword refuses a default whose type it does not accept, as it refuses such an
 //! assignment.
 //!
 //! When the default is costly or has a side effect, `k | f` takes a function object `f` in place of a
 //! value. The `operator[]` calls `f` with the settings only if the keyword has no value, so `f` can
-//! compute the default from the other options. The generic lambda `[](auto const&) { ... }` ignores
-//! the settings:
+//! compute the default from the other options.
+//!
+//! A function object that ignores the settings takes them as `auto const&`, as the generic lambda
+//! `[](auto const&) { ... }` does:
 //!
 //! @include doc/tutorial_defaults.cpp
 //!
 //! @subsection tutorial-contains Presence of a keyword
 //!
-//! The static member `contains` of rbr::settings returns `true` when the settings have an option or a
-//! flag of a keyword. Called on the type of the settings, `rbr::settings<Options...>`, it is a constant
-//! expression, so a `requires` clause can make an option mandatory, and `if constexpr` can select the
-//! code of a function from its options.
+//! The static member function `contains` of rbr::settings returns `true` when the settings have an option or a
+//! flag of a keyword.
+//!
+//! Called on the type of the settings, `rbr::settings<Options...>`, `contains` is usable in a
+//! constant expression.
+//! A `requires` clause can then make an option mandatory, and `if constexpr` can select the code of a
+//! function from its options.
 //!
 //! Three other members check several keywords at once:
 //!
@@ -108,8 +124,8 @@
 //! An option whose keyword is never read has no effect, and the call compiles. A `requires` clause on
 //! `contains_none` or `contains_only` rejects such an option.
 //!
-//! The functions `write`, `restyle`, `scaled_size`, and `label` each constrain their options by one of these
-//! members:
+//! The functions `write`, `restyle`, `scaled_size`, and `label` each constrain their options by
+//! `contains` or one of the three other members:
 //!
 //! @include doc/tutorial_contains.cpp
 //!
@@ -120,7 +136,7 @@
 //! @subsection tutorial-merge Merge and removal
 //!
 //! rbr::merge combines two rbr::settings. An option of the first one replaces the option of the same
-//! keyword in the second one, so the second one gives the default values of a function. The function
+//! keyword in the second one, so the second one can contain the default values of a function. The function
 //! `open_dialog` merges its options with its defaults:
 //!
 //! @include doc/tutorial_merge.cpp
@@ -132,7 +148,7 @@
 //!
 //! @subsection tutorial-stream Stream insertion
 //!
-//! The operator `<<` writes a rbr::settings to an output stream, one option per line. A line has the
+//! The operator `<<` writes an rbr::settings to an output stream, one option per line. A line has the
 //! keyword name, the value, and the type name of the value, which differs between compilers. The line of
 //! a flag ends with `set`:
 //!

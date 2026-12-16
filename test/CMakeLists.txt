@@ -17,3 +17,15 @@ copa_glob_unit(
   QUIET
   RELATIVE ${TEST_ROOT}
   INTERFACE raberu_test)
+
+copa_glob_failure_unit(
+  PATTERN "failure/*.cpp"
+  QUIET
+  RELATIVE ${TEST_ROOT}
+  INTERFACE raberu_test)
+
+copa_glob_failure_unit(
+  PATTERN "errors/*.cpp"
+  QUIET
+  RELATIVE ${CMAKE_SOURCE_DIR}/doc
+  INTERFACE raberu_test)

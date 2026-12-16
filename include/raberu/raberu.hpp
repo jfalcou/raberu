@@ -185,24 +185,28 @@ namespace rbr::concepts
   //====================================================================================================================
   //! @brief Type that can be bound to a value as an option
   //!
-  //! A class that derives from rbr::as_keyword satisfies this concept, and so do rbr::keyword and rbr::flag.
+  //! A class that derives from rbr::as_keyword satisfies this concept, and so do rbr::keyword and rbr::flag. An
+  //! rbr::settings does not, even when it derives from a flag.
   //!
   //! ## Example:
   //! @include doc/concept_keyword.cpp
   //====================================================================================================================
   template<typename K>
-  concept keyword = requires { typename std::remove_cvref_t<K>::rbr_keyword; };
+  concept keyword = requires { typename std::remove_cvref_t<K>::rbr_keyword; } &&
+                    !requires { typename std::remove_cvref_t<K>::rbr_settings; };
 
   //====================================================================================================================
   //! @brief Type that binds a keyword to a value
   //!
-  //! rbr::option satisfies this concept, and so does rbr::flag.
+  //! rbr::option satisfies this concept, and so does rbr::flag. An rbr::settings does not, even though it derives
+  //! from its options.
   //!
   //! ## Example:
   //! @include doc/tutorial01.cpp
   //====================================================================================================================
   template<typename O>
-  concept option = requires { typename std::remove_cvref_t<O>::rbr_option; };
+  concept option = requires { typename std::remove_cvref_t<O>::rbr_option; } &&
+                   !requires { typename std::remove_cvref_t<O>::rbr_settings; };
 
   //====================================================================================================================
   //! @brief Keyword whose value is its presence

@@ -42,6 +42,7 @@ TTS_CASE("Check rbr::concepts::keyword concept")
   TTS_EXPECT(rbr::concepts::keyword<decltype("modal"_fl)>);
 
   TTS_EXPECT_NOT(rbr::concepts::keyword<float**>);
+  TTS_EXPECT_NOT(rbr::concepts::keyword<decltype(rbr::settings(is_modal_))>);
 };
 
 TTS_CASE("Check rbr::concepts::option concept")
@@ -51,6 +52,8 @@ TTS_CASE("Check rbr::concepts::option concept")
   TTS_EXPECT((rbr::concepts::option<rbr::flag<key>>));
   TTS_EXPECT_NOT(rbr::concepts::option<rbr::keyword<key>>);
   TTS_EXPECT_NOT(rbr::concepts::option<float**>);
+  TTS_EXPECT_NOT(rbr::concepts::option<decltype(rbr::settings(coord_ = 4))>);
+  TTS_EXPECT_NOT(rbr::concepts::option<decltype(rbr::settings(coord_ = 4, is_modal_))>);
 };
 
 TTS_CASE("Check that options and keywords are not invocable")
@@ -67,4 +70,5 @@ TTS_CASE("Check rbr::exactly concept")
   TTS_EXPECT((rbr::concepts::exactly<decltype(param), coord_>));
   TTS_EXPECT((rbr::concepts::exactly<decltype("local"_kw = 6.34f), "local"_kw>));
   TTS_EXPECT_NOT((rbr::concepts::exactly<decltype("local"_kw = 77), coord_>));
+  TTS_EXPECT_NOT((rbr::concepts::exactly<decltype(rbr::settings(coord_ = 9)), coord_>));
 };

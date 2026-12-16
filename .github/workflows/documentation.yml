@@ -23,4 +23,5 @@ jobs:
     with:
       project: raberu
       coverage: true
+      min-parsed-files: 7
       image: ghcr.io/jfalcou/compilers:doc-v1

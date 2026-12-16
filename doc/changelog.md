@@ -19,6 +19,7 @@ Change Log {#changelog}
 * Remove the call of a keyword on options, `k(options...)`, which `rbr::fetch(k, options...)` replaces
 * Include `<cstddef>` and `<type_traits>` alone, without `<ostream>`
 * Remove the members `accept`, `accept_default`, and `show` of the keywords, which only **RABERU** called
+* Convert the default of `k | v` by the custom `operator=` of the keyword when it accepts `v`
 * Ship **RABERU** as the single header `raberu/raberu.hpp`, and stop updating the branch `standalone`
 
 ## Features

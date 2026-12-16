@@ -429,6 +429,14 @@ namespace rbr
       else return true;
     }
 
+    template<typename K> inline constexpr bool custom_assign = true;
+
+    template<typename K, typename D>
+    concept assignable =
+      custom_assign<K> && !requires { typename std::unwrap_ref_decay_t<D>::rbr_call; } && requires(D&& d) {
+        { K{} = RBR_FWD(d) } -> concepts::option;
+      };
+
     template<typename K, typename D> constexpr bool accept_default()
     {
       using stored = std::unwrap_ref_decay_t<D>;
@@ -596,25 +604,34 @@ namespace rbr
     //! The default is a value, or a function object that the `operator[]` of rbr::settings calls with the settings when
     //! they have no value for the keyword.
     //!
+    //! When `d` is not `rbr::call(f)` and `Keyword{} = d` returns an rbr::option, the default is the value of that
+    //! option with a potential conversion if a custom `operator=` is defined.
+    //!
     //! This function takes part in overload resolution only if `d` is not a keyword, and if:
     //!
     //! - for `d` equal to `rbr::call(f)`, the keyword accepts the type of `f()`.
-    //! - for any other default, the keyword accepts `std::unwrap_ref_decay_t` of the type of `d`, or that type is a
-    //!   class type. For `d` equal to `std::ref(x)`, that type is a reference to `x`, and not a class type.
+    //! - for any other default, one of the following holds:
+    //!   - `Keyword{} = d` returns an rbr::option.
+    //!   - the keyword accepts `std::unwrap_ref_decay_t` of the type of `d`.
+    //!   - `std::unwrap_ref_decay_t` of the type of `d` is a class type, which the reference type of `std::ref(x)` is
+    //!     not.
     //!
     //! The `operator[]` of rbr::settings checks a default of class type, such as a function object, on the type of
     //! the result that `operator[]` returns for it.
-    //!
-    //! A custom `operator=` neither converts the default nor changes the types this function accepts.
     //!
     //! @param d Default value
     //! @return An object to pass to rbr::fetch or to the `operator[]` of rbr::settings.
     //==================================================================================================================
     template<typename Default>
-    requires(!concepts::keyword<Default>) && (_::accept_default<Keyword, Default>())
-    constexpr _::with_default<Keyword, std::unwrap_ref_decay_t<Default>> operator|(Default&& d) const
+    requires(!concepts::keyword<Default>) && (_::assignable<Keyword, Default> || _::accept_default<Keyword, Default>())
+    constexpr auto operator|(Default&& d) const
     {
-      return {RBR_FWD(d)};
+      if constexpr (_::assignable<Keyword, Default>)
+      {
+        using stored = decltype(std::remove_cvref_t<decltype(Keyword{} = RBR_FWD(d))>::value);
+        return _::with_default<Keyword, stored>{(Keyword{} = RBR_FWD(d)).value};
+      }
+      else return _::with_default<Keyword, std::unwrap_ref_decay_t<Default>>{RBR_FWD(d)};
     }
 
     /// Compares two instances of the keyword, which are always equal
@@ -683,6 +700,11 @@ namespace rbr
     /// Hook of rbr::as_keyword that writes the name of the keyword to an output stream
     template<typename OS> static void name(OS& os) { _::print_id<ID>(os); }
   };
+
+  namespace _
+  {
+    template<typename ID, typename Check> inline constexpr bool custom_assign<keyword<ID, Check>> = false;
+  }
 
   template<typename ID> keyword(ID const&) -> keyword<ID>;
   template<typename ID, typename Check> keyword(ID const&, Check const&) -> keyword<ID, Check>;
@@ -941,6 +963,9 @@ namespace rbr
     //! - `f()`, for `v` equal to `rbr::call(f)`.
     //! - a reference to `x`, for `v` equal to `std::ref(x)` or `std::cref(x)`.
     //! - a copy of `v` otherwise, a function object not callable with the settings included.
+    //!
+    //! When `k` has a custom `operator=` that accepts `v`, the default is the value it computes from `v`, and the
+    //! result is a copy of that value.
     //!
     //! When the settings do not contain `k`, the compilation fails if `k` is not a flag and does not accept the type
     //! of the result. When the settings contain `k`, the function object `v` is neither called nor instantiated.

@@ -59,6 +59,10 @@
 //! declaration as well, the keyword accepts the values of both operators, and `check` applies to the
 //! operator of rbr::as_keyword alone.
 //!
+//! The default `v` of `k | v` goes through the `operator=` of the class when `v` is a valid argument
+//! of it. The `operator[]` of rbr::settings then returns a value of the stored type whether the call
+//! passes `k` or not.
+//!
 //! The `operator=` of `color_keyword` takes a CSS color of the form `#RRGGBB` as a
 //! `std::string_view`, and stores its value as a `std::uint32_t`:
 //!
@@ -67,9 +71,6 @@
 //! Any other value is a compilation error, the integer `0xFF0000` included:
 //!
 //! @snippet errors/custom_assign_error.cpp custom_assign_error
-//!
-//! @warning The default value of `k | v` does not go through this `operator=`. The keyword refuses a
-//! default only by its `check`, and `operator[]` returns the default without conversion.
 //!
 //! @subsection custom-display Display
 //!

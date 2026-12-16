@@ -6,8 +6,10 @@
 **/
 //==================================================================================================
 #define TTS_MAIN
+#include <cstddef>
 #include <functional>
 #include <iostream>
+#include <string_view>
 #include "common.hpp"
 #include <raberu/raberu.hpp>
 #include <tts/tts.hpp>
@@ -133,4 +135,22 @@ TTS_CASE("Check settings(...) operator[t | v] with a string literal")
 {
   auto values = rbr::settings("other"_kw = 1);
   TTS_EQUAL(std::string{values["text"_kw | "default"]}, std::string{"default"});
+};
+
+struct length_keyword : rbr::as_keyword<length_keyword>
+{
+  auto operator=(std::string_view text) const { return rbr::option<length_keyword, std::size_t>{text.size()}; }
+};
+
+inline constexpr length_keyword length = {};
+
+TTS_CASE("Check settings(...) operator[t | v] with a custom operator=")
+{
+  auto given = rbr::settings(length = "four");
+  auto other = rbr::settings("other"_kw = 1);
+
+  TTS_EQUAL(given[length | "abc"], 4ULL);
+  TTS_EQUAL(other[length | "abc"], 3ULL);
+  TTS_TYPE_IS(decltype(other[length | "abc"]), std::size_t);
+  TTS_EQUAL(other[length | [](auto const&) { return std::size_t{7}; }], 7ULL);
 };

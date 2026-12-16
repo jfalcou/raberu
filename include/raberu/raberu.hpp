@@ -60,6 +60,12 @@
 
 #define RBR_FWD(...) static_cast<decltype(__VA_ARGS__)&&>(__VA_ARGS__)
 
+#if defined(_MSC_VER)
+#define RBR_NO_UNIQUE_ADDRESS [[msvc::no_unique_address]]
+#else
+#define RBR_NO_UNIQUE_ADDRESS [[no_unique_address]]
+#endif
+
 namespace rbr
 {
   //====================================================================================================================
@@ -408,7 +414,7 @@ namespace rbr
     template<typename Keyword, typename Default> struct with_default
     {
       using keyword_type = Keyword;
-      Default value;
+      RBR_NO_UNIQUE_ADDRESS Default value;
     };
 
     template<typename ID, typename OS> void print_id(OS& os)
@@ -430,6 +436,9 @@ namespace rbr
     }
 
     template<typename K> inline constexpr bool custom_assign = true;
+
+    template<typename ID, typename OS, typename V>
+    concept displayable = requires(OS& os, V const& v) { ID{}.display(os, v); };
 
     template<typename K, typename D>
     concept assignable =
@@ -529,7 +538,7 @@ namespace rbr
     using rbr_call = void;
     constexpr explicit call(Func f) : callable(f) {}
     constexpr auto perform() const { return callable(); }
-    Func callable;
+    RBR_NO_UNIQUE_ADDRESS Func callable;
   };
 
   //====================================================================================================================
@@ -691,7 +700,7 @@ namespace rbr
 
     /// Hook of rbr::as_keyword that writes an option by `ID{}.display(os, v)`, when that expression is valid
     template<typename OS, typename V>
-    requires requires(OS& os, V const& v) { ID{}.display(os, v); }
+    requires _::displayable<ID, OS, V>
     void display(OS& os, V const& v) const
     {
       ID{}.display(os, v);
@@ -1322,4 +1331,5 @@ namespace rbr
 }
 
 #undef RBR_FWD
+#undef RBR_NO_UNIQUE_ADDRESS
 #endif

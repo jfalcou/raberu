@@ -26,6 +26,15 @@ inline constexpr auto pattern = rbr::keyword("pattern"_id, rbr::if_<small_type>)
 inline constexpr auto target = rbr::keyword("target"_id, rbr::only<int&>);
 inline constexpr auto total = rbr::keyword("total"_id, rbr::like<int>);
 
+struct real_keyword : rbr::as_keyword<real_keyword>
+{
+  template<typename T> static constexpr bool check() { return std::is_floating_point_v<T>; }
+
+  using rbr::as_keyword<real_keyword>::operator=;
+};
+
+inline constexpr real_keyword real = {};
+
 TTS_CASE("Check constrained keyword::operator= behavior")
 {
   rbr::settings s(angle = 3., pattern = 'z');
@@ -96,3 +105,11 @@ TTS_CASE("Check constrained keyword::operator| on the result of rbr::call")
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif
+
+TTS_CASE("Check a custom keyword with a check()")
+{
+  float variable = 4.f;
+  TTS_EXPECT_COMPILES(real, { real = 4.f; });
+  TTS_EXPECT_COMPILES(real, variable, { real = variable; });
+  TTS_EXPECT_NOT_COMPILES(real, { real = 8ULL; });
+};

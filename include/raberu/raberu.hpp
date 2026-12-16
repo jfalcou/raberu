@@ -396,13 +396,66 @@ namespace rbr
   //====================================================================================================================
   template<template<class> class Trait> inline constexpr if_t<Trait> if_ = {};
 
+  namespace _
+  {
+    template<typename Keyword, typename Default> struct with_default
+    {
+      using keyword_type = Keyword;
+      Default value;
+    };
+
+    template<typename ID, typename OS> void print_id(OS& os)
+    {
+      if constexpr (requires { os << ID{}; }) os << ID{};
+      else
+      {
+        os << '[';
+        _::print_type<ID>(os);
+        os << ']';
+      }
+    }
+
+    template<typename K, typename T> constexpr bool accept()
+    {
+      using stored = std::unwrap_ref_decay_t<T>;
+      if constexpr (requires { K::template check<stored>(); }) return K::template check<stored>();
+      else return true;
+    }
+
+    template<typename K, typename D> constexpr bool accept_default()
+    {
+      using stored = std::unwrap_ref_decay_t<D>;
+      if constexpr (requires { typename stored::rbr_call; })
+        return _::accept<K, decltype(_::declval<stored const&>().perform())>();
+      else return _::accept<K, D>() || std::is_class_v<stored>;
+    }
+
+    template<typename K, typename OS, typename V> void show(OS& os, V const& v)
+    {
+      if constexpr (requires { K{}.display(os, v); }) K{}.display(os, v);
+      else
+      {
+        if constexpr (requires { K::name(os); }) K::name(os);
+        else _::print_id<K>(os);
+        os << " : " << v << " (";
+        _::print_type<V>(os);
+        os << ')';
+      }
+    }
+  }
+
   //====================================================================================================================
   //! @ingroup raberu_stng
   //! @brief Value bound to a keyword
   //!
-  //! The value is stored as `Value`. The `operator=` of a keyword gives `Value` as `std::unwrap_ref_decay_t` of the
-  //! type of its argument: a copy of a value, a pointer for a string literal, and a reference for `std::ref(x)` or
-  //! `std::cref(x)`. `rbr::option<K, V>{v}` binds `v` to the keyword `K`.
+  //! The option stores its value as an object of type `Value`. `Value` is the stored type of the option, which the
+  //! `operator=` of a keyword sets to `std::unwrap_ref_decay_t` of the type of its argument:
+  //!
+  //! - `T` for a value of type `T`, which the option copies.
+  //! - `char const*` for a string literal.
+  //! - `T&` for `std::ref(x)`, and `T const&` for `std::cref(x)`, for an `x` of type `T`.
+  //!
+  //! Alternatively, `rbr::option<K, V>{v}` binds `v` to the keyword `K` without using the `operator=`.
   //!
   //! @tparam Keyword Keyword for the option
   //! @tparam Value   Type of the stored value
@@ -430,10 +483,13 @@ namespace rbr
     {
     }
 
-    /// Writes the keyword and its value to an output stream, by the `show` member of the keyword
+    //! @brief Writes the option to an output stream
+    //!
+    //! The default output is `name : value (type)`, with the name of the keyword and the type name of the value. When
+    //! the keyword has a custom `display`, the output is delegated to it.
     template<typename OS> friend OS& operator<<(OS& os, option const& o)
     {
-      Keyword{}.show(os, o.value);
+      _::show<Keyword>(os, o.value);
       return os;
     }
 
@@ -461,36 +517,43 @@ namespace rbr
     Func callable;
   };
 
-  namespace _
-  {
-    template<typename Keyword, typename Default> struct with_default
-    {
-      using keyword_type = Keyword;
-      Default value;
-    };
-
-    template<typename ID, typename OS> void print_id(OS& os)
-    {
-      if constexpr (requires { os << ID{}; }) os << ID{};
-      else
-      {
-        os << '[';
-        _::print_type<ID>(os);
-        os << ']';
-      }
-    }
-  }
-
   //====================================================================================================================
   //! @ingroup raberu_kwds
   //! @brief Base class of the keywords
   //!
   //! A class that derives from rbr::as_keyword, with itself as the template argument, is a
-  //! [keyword](@ref rbr::concepts::keyword). The implicit copy assignment operator of the class hides the `operator=`
-  //! of the base. The class brings it back by `using rbr::as_keyword<Keyword>::operator=`, or defines its own, which
-  //! returns an rbr::option.
+  //! [keyword](@ref rbr::concepts::keyword).
+  //!
+  //! The implicit copy assignment operator of the class hides the `operator=` of the base. The class can then:
+  //!
+  //! - restore it by the using declaration `using rbr::as_keyword<Keyword>::operator=`.
+  //! - define its own `operator=`, which returns an rbr::option, as in [Custom Keywords](@ref custom-extension).
+  //! - do both.
   //!
   //! @tparam Keyword Class of the keyword
+  //!
+  //! ## Customization
+  //!
+  //! The class customizes the keyword by three optional public members:
+  //!
+  //! - `template<typename U> static constexpr bool check()`
+  //!   - Returns `true` if the keyword accepts the values whose stored type is `U`.
+  //!   - `U` is `std::unwrap_ref_decay_t` of the type of the value: `float` for a `float`, `float&` for
+  //!     `std::ref(f)`, and `float const&` for `std::cref(f)` or for `std::ref` of a `float const`.
+  //!   - `check` applies to the `operator=` of rbr::as_keyword and to `operator|`, and not to a custom `operator=`.
+  //!   - Without `check`, the keyword accepts every value.
+  //! - `void display(std::ostream& os, V const& v) const`
+  //!   - Writes the option of the keyword whose stored value is `v`. Its result is ignored.
+  //!   - `V` is the stored type, and `v` can also be taken by value. The member is called on `Keyword{}`.
+  //!   - Without `display`, the line is `name : v (type)`, where `type` is the type name of `v`.
+  //! - `static void name(std::ostream& os)`
+  //!   - Writes the name of the keyword.
+  //!   - Without `name`, the name is written by `os << Keyword{}` if that expression is valid, and as the class name
+  //!     between brackets otherwise.
+  //!
+  //! [Custom Keywords](@ref custom) has an example of each hook.
+  //!
+  //! @note A private hook is ignored, without a diagnostic.
   //!
   //! ## Example:
   //! @include doc/tutorial_opacity.cpp
@@ -505,79 +568,43 @@ namespace rbr
     static constexpr bool is_flag = false;
 
     //==================================================================================================================
-    //! @brief Checks if a keyword accepts the values of a type
-    //!
-    //! Returns `Keyword::check<U>()` when `Keyword` defines `check` as a public static member template, and `true`
-    //! otherwise. `U` is `std::unwrap_ref_decay_t<T>`, the type rbr::option stores: `float` for a variable or a
-    //! temporary of type `float`, and `float&` for `std::ref(f)`.
-    //!
-    //! @tparam T Type of the value
-    //! @return `true` if the keyword accepts a value of type `T`, `false` otherwise.
-    //!
-    //! ## Example:
-    //! @snippet doc/accept.cpp Custom Accept
-    //==================================================================================================================
-    template<typename T> static constexpr bool accept()
-    {
-      using stored = std::unwrap_ref_decay_t<T>;
-      if constexpr (requires { Keyword::template check<stored>(); }) return Keyword::template check<stored>();
-      else return true;
-    }
-
-    //==================================================================================================================
     //! @brief Binds a value to the keyword
     //!
-    //! This function takes part in overload resolution only if `v` is not a keyword and the keyword accepts its type.
+    //! This function takes part in overload resolution only if `v` is not a keyword and the keyword accepts its
+    //! stored type.
     //!
     //! @param v Value to bind
     //! @return An rbr::option that binds the keyword to `v`.
-    //!
-    //! ## Example:
-    //! @include doc/option.cpp
     //==================================================================================================================
     template<typename Value>
-    requires(!concepts::keyword<Value>) && (accept<Value>())
+    requires(!concepts::keyword<Value>) && (_::accept<Keyword, Value>())
     constexpr option<Keyword, std::unwrap_ref_decay_t<Value>> operator=(Value&& v) const
     {
       return option<Keyword, std::unwrap_ref_decay_t<Value>>{RBR_FWD(v)};
     }
 
     //==================================================================================================================
-    //! @brief Checks if a keyword accepts a default value of a type
-    //!
-    //! Returns `accept<R>()` for `rbr::call(f)`, where `R` is the type of `f()`, and `true` for any other class type,
-    //! a function object included. For another type, returns `accept<Default>()`. The `operator[]` of rbr::settings
-    //! checks the type of the default value it computes from a class type.
-    //!
-    //! @tparam Default Type of the default value
-    //! @return `true` if the keyword accepts a default value of type `Default`, `false` otherwise.
-    //!
-    //! ## Example:
-    //! @include doc/subscript.cpp
-    //==================================================================================================================
-    template<typename Default> static constexpr bool accept_default()
-    {
-      using stored = std::unwrap_ref_decay_t<Default>;
-      if constexpr (requires { typename stored::rbr_call; })
-        return accept<decltype(_::declval<stored const&>().perform())>();
-      else return accept<Default>() || std::is_class_v<stored>;
-    }
-
-    //==================================================================================================================
     //! @brief Gives the keyword a default value
     //!
     //! The default is a value, or a function object that the `operator[]` of rbr::settings calls with the settings when
-    //! they have no value for the keyword. This function takes part in overload resolution only if `d` is not a
-    //! keyword and `accept_default` is `true` for its type. It does not call the `operator=` of the keyword.
+    //! they have no value for the keyword.
+    //!
+    //! This function takes part in overload resolution only if `d` is not a keyword, and if:
+    //!
+    //! - for `d` equal to `rbr::call(f)`, the keyword accepts the type of `f()`.
+    //! - for any other default, the keyword accepts `std::unwrap_ref_decay_t` of the type of `d`, or that type is a
+    //!   class type. For `d` equal to `std::ref(x)`, that type is a reference to `x`, and not a class type.
+    //!
+    //! The `operator[]` of rbr::settings checks a default of class type, such as a function object, on the type of
+    //! the result that `operator[]` returns for it.
+    //!
+    //! A custom `operator=` neither converts the default nor changes the types this function accepts.
     //!
     //! @param d Default value
     //! @return An object to pass to rbr::fetch or to the `operator[]` of rbr::settings.
-    //!
-    //! ## Example:
-    //! @include doc/subscript.cpp
     //==================================================================================================================
     template<typename Default>
-    requires(!concepts::keyword<Default>) && (accept_default<Default>())
+    requires(!concepts::keyword<Default>) && (_::accept_default<Keyword, Default>())
     constexpr _::with_default<Keyword, std::unwrap_ref_decay_t<Default>> operator|(Default&& d) const
     {
       return {RBR_FWD(d)};
@@ -585,42 +612,19 @@ namespace rbr
 
     /// Compares two instances of the keyword, which are always equal
     friend constexpr bool operator==(Keyword const&, Keyword const&) noexcept { return true; }
-
-    //==================================================================================================================
-    //! @brief Writes the keyword and its value to an output stream
-    //!
-    //! Calls `display(os, v)` when `Keyword` defines it. Otherwise, writes the name of the keyword, `v`, and the type
-    //! name of `v`. The name is written by the static member `name(os)` of `Keyword` if it has one, by `os << Keyword{}`
-    //! if that expression is valid, and as the class name between brackets otherwise.
-    //!
-    //! @param os Output stream
-    //! @param v  Value bound to the keyword
-    //!
-    //! ## Example:
-    //! @snippet doc/show.cpp Custom Show
-    //==================================================================================================================
-    template<typename OS, typename V> void show(OS& os, V const& v) const
-    {
-      if constexpr (requires { Keyword{}.display(os, v); }) Keyword{}.display(os, v);
-      else
-      {
-        if constexpr (requires { Keyword::name(os); }) Keyword::name(os);
-        else _::print_id<Keyword>(os);
-        os << " : " << v << " (";
-        _::print_type<V>(os);
-        os << ')';
-      }
-    }
   };
 
   //====================================================================================================================
   //! @ingroup raberu_kwds
   //! @brief Keyword made of an identifier
   //!
-  //! `rbr::keyword(id)` creates a keyword that accepts the values of any type, and `rbr::keyword(id, check)` one that
-  //! accepts the values that `check` accepts, rbr::only or rbr::if_. Without a check, the keyword accepts the values
-  //! of type `T` for which `ID::check<T>()` is `true` when `ID` defines it. Keywords of different types are different
-  //! keywords, even with the same identifier.
+  //! - `rbr::keyword(id)` creates a keyword that accepts the values of any type. When `ID` defines `check`, the
+  //!   keyword accepts the values whose stored type `T` has `ID::check<T>()` equal to `true`.
+  //! - `rbr::keyword(id, check)` creates a keyword that accepts the values that `check` accepts. rbr::only,
+  //!   rbr::like, and rbr::if_ are such checks.
+  //!
+  //! Keywords of different types are different keywords, even with the same identifier. Settings that contain
+  //! `"a"_kw` do not contain `rbr::keyword("a"_id, rbr::only<int>)`.
   //!
   //! The keyword writes its name by `os << ID{}` when that expression is valid, and as the name of `ID` between
   //! brackets otherwise. It writes an option by `ID{}.display(os, v)` when that expression is valid.
@@ -653,7 +657,7 @@ namespace rbr
     {
     }
 
-    /// Returns `true` if the keyword accepts the values of type `T`, `false` otherwise
+    /// Hook of rbr::as_keyword that returns `true` if the keyword accepts the values of type `T`, `false` otherwise
     template<typename T> static constexpr bool check()
     {
       if constexpr (!std::is_void_v<Check>) return Check::template value<T>;
@@ -661,7 +665,7 @@ namespace rbr
       else return true;
     }
 
-    /// Writes the keyword and its value to an output stream by `ID{}.display(os, v)`, when that expression is valid
+    /// Hook of rbr::as_keyword that writes an option by `ID{}.display(os, v)`, when that expression is valid
     template<typename OS, typename V>
     requires requires(OS& os, V const& v) { ID{}.display(os, v); }
     void display(OS& os, V const& v) const
@@ -669,7 +673,7 @@ namespace rbr
       ID{}.display(os, v);
     }
 
-    /// Writes the name of the keyword to an output stream
+    /// Hook of rbr::as_keyword that writes the name of the keyword to an output stream
     template<typename OS> static void name(OS& os) { _::print_id<ID>(os); }
   };
 
@@ -715,25 +719,22 @@ namespace rbr
     /// Compares two instances of the flag, which are always equal
     friend constexpr bool operator==(flag, flag) noexcept { return true; }
 
-    /// Writes the flag to an output stream, as `show` does
-    template<typename OS> friend OS& operator<<(OS& os, flag const& f)
+    /// Writes the line `name : set` of the flag to an output stream
+    template<typename OS> friend OS& operator<<(OS& os, flag const&)
     {
-      f.show(os);
+      _::print_id<ID>(os);
+      os << " : set";
       return os;
     }
 
-    /// Gives the flag a default value of any type, or a function object called with the settings
+    //! @brief Gives the flag a default value
+    //!
+    //! The default is a value of any type, or a function object called with the settings. The `operator[]` of
+    //! rbr::settings returns it in place of `false` when the settings do not contain the flag.
     template<typename Default>
     friend constexpr _::with_default<flag, std::unwrap_ref_decay_t<Default>> operator|(flag const&, Default&& d)
     {
       return {RBR_FWD(d)};
-    }
-
-    /// Writes the name of the flag and `: set` to an output stream
-    template<typename OS> void show(OS& os) const
-    {
-      _::print_id<ID>(os);
-      os << " : set";
     }
   };
 
@@ -946,7 +947,7 @@ namespace rbr
       {
         using result = _::default_result_t<D, settings>;
         if constexpr (!K::is_flag)
-          static_assert(K::template accept<result>(), "RABERU - The keyword does not accept the default value");
+          static_assert(_::accept<K, result>(), "RABERU - The keyword does not accept the default value");
 
         if constexpr (requires { d.value(*this); }) return result(d.value(*this));
         else if constexpr (requires { typename D::rbr_call; }) return result(d.value.perform());

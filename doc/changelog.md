@@ -18,6 +18,7 @@ Change Log {#changelog}
 * Write the name of a custom keyword by its static member function `name`, in place of its member `identifier`
 * Remove the call of a keyword on options, `k(options...)`, which `rbr::fetch(k, options...)` replaces
 * Include `<cstddef>` and `<type_traits>` alone, without `<ostream>`
+* Remove the members `accept`, `accept_default`, and `show` of the keywords, which only **RABERU** called
 * Ship **RABERU** as the single header `raberu/raberu.hpp`, and stop updating the branch `standalone`
 
 ## Features

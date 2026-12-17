@@ -96,7 +96,11 @@ namespace rbr
 
 namespace rbr::_
 {
-  template<typename T> T&& declval() noexcept;
+  template<typename T> using declfn_t = auto (*)() noexcept -> T;
+
+  template<typename T, typename...> extern declfn_t<T&&> declval;
+
+  template<typename... Ts> extern declfn_t<void> declval<void, Ts...>;
 
   template<typename... Ts> struct list
   {

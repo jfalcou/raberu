@@ -1025,12 +1025,6 @@ namespace rbr
   {
     template<typename K, typename S> extern unknown_key fetch_type;
 
-    template<typename S1, typename S2> inline constexpr bool equivalent = false;
-
-    template<typename... O1s, typename... O2s>
-    inline constexpr bool equivalent<settings<O1s...>, settings<O2s...>> =
-      sizeof...(O1s) == sizeof...(O2s) && (has<typename O1s::keyword_type, settings<O2s...>> && ...);
-
     template<typename K, typename S>
     requires(K::is_flag)
     extern bool fetch_type<K, S>;
@@ -1262,7 +1256,11 @@ namespace rbr
   }
 
   template<concepts::settings S1, concepts::settings S2>
-  inline constexpr bool is_equivalent_v = _::equivalent<std::remove_cvref_t<S1>, std::remove_cvref_t<S2>>;
+  inline constexpr bool is_equivalent_v = is_equivalent_v<std::remove_cvref_t<S1>, std::remove_cvref_t<S2>>;
+
+  template<typename... O1s, typename... O2s>
+  inline constexpr bool is_equivalent_v<settings<O1s...>, settings<O2s...>> =
+    sizeof...(O1s) == sizeof...(O2s) && (_::has<typename O1s::keyword_type, settings<O2s...>> && ...);
 
   //====================================================================================================================
   //! @ingroup raberu_stng

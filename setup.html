@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">raberu<span id="projectnumber">&#160;v2.0.0</span>
    </div>
@@ -181,7 +184,7 @@ Installation</h1>
 <h2 class="doxsection"><a class="anchor" id="setup-cpm"></a>
 With CPM</h2>
 <p>Add <b>RABERU</b> as a <a href="https://github.com/cpm-cmake/CPM.cmake">CPM</a> package:</p>
-<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
 <div class="line">project(raberu-cpm LANGUAGES CXX)</div>
 <div class="line"> </div>
 <div class="line"># cpm.cmake comes from https://github.com/cpm-cmake/CPM.cmake#adding-cpm</div>
@@ -197,7 +200,7 @@ With CPM</h2>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
 With FetchContent</h2>
 <p>Declare <b>RABERU</b> as a <span class="tt">FetchContent</span> dependency:</p>
-<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
 <div class="line">project(raberu-fetch LANGUAGES CXX)</div>
 <div class="line"> </div>
 <div class="line">include(FetchContent)</div>
@@ -214,7 +217,7 @@ With a git clone</h2>
 <div class="line">$ cmake --install build</div>
 </div><!-- fragment --><p>If <span class="tt">CMAKE_INSTALL_PREFIX</span> is not given, CMake installs <b>RABERU</b> under its default prefix, <span class="tt">/usr/local</span> on Unix, which usually requires administrator rights.</p>
 <p>When the prefix is in <span class="tt">CMAKE_PREFIX_PATH</span>, a CMake project can find <b>RABERU</b> with <span class="tt">find_package</span>:</p>
-<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
 <div class="line">project(raberu-install LANGUAGES CXX)</div>
 <div class="line"> </div>
 <div class="line">find_package(raberu CONFIG REQUIRED)</div>

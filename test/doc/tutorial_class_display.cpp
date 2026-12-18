@@ -22,11 +22,11 @@ struct color_keyword : rbr::as_keyword<color_keyword>
   }
 
   // Writes the value back as a CSS color
-  std::ostream& display(std::ostream& os, std::uint32_t v) const
+  void display(std::ostream& os, std::uint32_t v) const
   {
     std::ostringstream css;
     css << std::hex << std::uppercase << std::setw(6) << std::setfill('0') << v;
-    return os << "color: #" << css.str();
+    os << "color: #" << css.str();
   }
 };
 

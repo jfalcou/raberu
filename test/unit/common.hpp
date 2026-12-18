@@ -8,6 +8,7 @@
 #pragma once
 #include <raberu/raberu.hpp>
 #include <array>
+#include <ostream>
 #include <string>
 #include <type_traits>
 
@@ -36,10 +37,10 @@ template<typename T> struct small_type : std::bool_constant<(sizeof(T) < 4)>
 inline constexpr auto custom_ = ::rbr::keyword("custom"_id);
 inline constexpr auto coord_ = "coord"_kw;
 
-inline constexpr auto value_ = ::rbr::keyword<float>("value"_id);
-inline constexpr auto name_ = ::rbr::keyword<std::string>("name"_id);
+inline constexpr auto value_ = ::rbr::keyword("value"_id, rbr::only<float>);
+inline constexpr auto name_ = ::rbr::keyword("name"_id, rbr::only<std::string>);
 
-inline constexpr auto factor_ = ::rbr::keyword<small_type>("factor"_id);
+inline constexpr auto factor_ = ::rbr::keyword("factor"_id, rbr::if_<small_type>);
 
 inline constexpr auto is_transparent_ = ::rbr::flag("is_transparent"_id);
 inline constexpr auto is_modal_ = "is_modal"_fl;

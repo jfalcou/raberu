@@ -89,13 +89,12 @@
 //! If the project is not built with CMake, add the `include` directory of the prefix to its include
 //! path.
 //!
-//! @subsection setup-standalone With the standalone file
+//! @subsection setup-file With the header file
 //!
-//! The branch `standalone` has **RABERU** as a single file, `raberu.hpp`. Download it into a directory
-//! named `raberu`:
+//! **RABERU** is a single file, `include/raberu/raberu.hpp`. Download it into a directory named `raberu`:
 //!
 //! @code
-//! $ wget -P raberu https://raw.githubusercontent.com/jfalcou/raberu/refs/heads/standalone/raberu.hpp
+//! $ wget -P raberu https://raw.githubusercontent.com/jfalcou/raberu/refs/heads/main/include/raberu/raberu.hpp
 //! @endcode
 //!
 //! Then add the parent of this directory to the include path. The file is included with

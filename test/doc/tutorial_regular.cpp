@@ -17,7 +17,7 @@ template<rbr::concepts::option... Options> void describe(Options const&... optio
   auto const settings = rbr::settings(options...);
 
   // The factor is read at compile time, and the number of threads at run time
-  constexpr int factor = decltype(settings[unrolling])::value;
+  constexpr int factor = std::remove_cvref_t<decltype(settings[unrolling])>::value;
   std::cout << "Unrolled by " << factor << " on " << settings[threads]
             << " threads\n";
 }

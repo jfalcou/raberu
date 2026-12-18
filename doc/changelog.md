@@ -5,7 +5,34 @@ Change Log {#changelog}
 
 ## Breaking Changes
 * Make the one-argument constructors of `rbr::call` and `rbr::flag_keyword` explicit ([#76](https://github.com/jfalcou/raberu/pull/76))
-* Check the result type of the function given to `rbr::call` against the type a keyword accepts
+* Check the result type of the function given to `rbr::call` against the type a keyword accepts ([#78](https://github.com/jfalcou/raberu/pull/78))
+* Replace `rbr::any_keyword`, `rbr::checked_keyword`, `rbr::typed_keyword`, and `rbr::flag_keyword` by the classes
+  `rbr::keyword` and `rbr::flag`
+* Restrict a keyword by `rbr::keyword(id, rbr::only<T>)` or `rbr::keyword(id, rbr::if_<Trait>)`, in place of a template
+  argument of `rbr::keyword`
+* Refuse a value assigned to a flag
+* Pass to `check` the type the option stores, without the reference and the qualifiers of a variable
+* Return a reference to the stored value from `rbr::settings::operator[]`, and from `rbr::fetch` on a `rbr::settings`
+* Rename the member `contents` of `rbr::option` to `value`, and its type `stored_value_type` to `value_type`
+* Make `rbr::literals::str` a template on the number of characters, with `data()` in place of `value()`
+* Write the name of a custom keyword by its static member function `name`, in place of its member `identifier`
+* Remove the call of a keyword on options, `k(options...)`, which `rbr::fetch(k, options...)` replaces
+* Include `<cstddef>` and `<type_traits>` alone, without `<ostream>`
+* Remove the members `accept`, `accept_default`, and `show` of the keywords, which only **RABERU** called
+* Convert the default of `k | v` by the custom `operator=` of the keyword when it accepts `v`
+* Ship **RABERU** as the single header `raberu/raberu.hpp`, and stop updating the branch `standalone`
+
+## Features
+* Compute a default value by a function object called with the settings, `k | f`, which replaces the deprecated
+  `rbr::call`
+* Store a reference for `std::ref(x)` and `std::cref(x)`
+* Accept names of any length in `_kw`, `_fl`, and `_id`, and remove `RBR_MAX_LITERAL_SIZE`
+* Add the concept `rbr::concepts::flag`
+* Add the check `rbr::like<T>`, which accepts a `T` and the references to it
+* Add `rbr::apply`, which calls a function with the options of a `rbr::settings`
+
+## Compile Time
+* Reduce the compile time and the memory of the code that uses **RABERU**
 
 ## Fixes
 * Disable the unit tests by default when **RABERU** is built from another project

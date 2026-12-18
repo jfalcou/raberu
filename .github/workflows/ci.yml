@@ -23,34 +23,12 @@ concurrency:
 
 jobs:
   ##################################################################################################
-  ## Fast gate: pre-commit checks, standalone generation and sanitizers all start together with no
-  ## interdependency - only once all three pass does the (much heavier) compiler matrix start below.
+  ## Fast gate: pre-commit checks and sanitizers start together with no interdependency - only once
+  ## both pass does the (much heavier) compiler matrix start below.
   ##################################################################################################
   precommit:
     name: Meta Checks
     uses: jfalcou/copacabana/.github/workflows/precommit.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
-
-  ##################################################################################################
-  ## Ensure Standalone is viable
-  ##################################################################################################
-  standalone-generation:
-    name: Standalone Generation
-    runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/jfalcou/compilers:minimal-v1
-    steps:
-      - name: Fetch current branch
-        uses: actions/checkout@v7
-
-      - name: Generate standalone header
-        run: |
-          cmake -S . -B build -G Ninja -DRABERU_BUILD_TEST=OFF -DRABERU_BUILD_DOCUMENTATION=OFF
-          cmake --build build --target raberu-standalone
-
-      - name: Test standalone header
-        run: |
-          cd build
-          g++ -std=c++20 -S -I. ../test/integration/main.cpp -DRABERU_STANDALONE
 
   ##################################################################################################
   ## Sanitizers (ASan+UBSan)
@@ -76,7 +54,7 @@ jobs:
   ##################################################################################################
   architectures:
     name: Architectures
-    needs: [precommit, standalone-generation, sanitizer-tests]
+    needs: [precommit, sanitizer-tests]
     permissions:
       contents: read
       pull-requests: write
@@ -89,7 +67,7 @@ jobs:
 
   windows-tests:
     name: Windows
-    needs: [precommit, standalone-generation, sanitizer-tests]
+    needs: [precommit, sanitizer-tests]
     uses: jfalcou/copacabana/.github/workflows/matrix.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
     with:
       file: .github/matrices/windows.yml

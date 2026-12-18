@@ -38,3 +38,10 @@ TTS_CASE("Check rbr::values")
   TTS_TYPE_IS((rbr::result::values_t<opt_t, std::variant>), (std::variant<int, float, char>));
   TTS_EQUAL((std::tuple{1, 3.5f, 'z'}), (rbr::values<std::tuple>(opt)));
 };
+
+TTS_CASE("Check rbr::_::declval")
+{
+  TTS_TYPE_IS(decltype(rbr::_::declval<void>()), void);
+  TTS_TYPE_IS(decltype(rbr::_::declval<int>()), int&&);
+  TTS_TYPE_IS(decltype(rbr::_::declval<int const&>()), int const&);
+};

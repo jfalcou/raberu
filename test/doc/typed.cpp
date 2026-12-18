@@ -9,7 +9,7 @@
 using namespace rbr::literals;
 
 // The width accepts an int alone
-inline constexpr auto width = rbr::keyword<int>("width"_id);
+inline constexpr auto width = rbr::keyword("width"_id, rbr::only<int>);
 
 int main()
 {

@@ -13,6 +13,6 @@ int main()
   // The option stores the literal as a pointer
   auto const title = ("title"_kw = "Editor");
 
-  std::cout << title.contents << "\n";
+  std::cout << title.value << "\n";
   std::cout << rbr::settings(title)["title"_kw] << "\n";
 }

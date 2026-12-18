@@ -20,6 +20,7 @@
 //! - [Setup](@ref setup)
 //! - [Named Parameters](@ref tutorial)
 //! - [Custom Keywords](@ref custom)
+//! - [Compile-Time Cost](@ref compile-time)
 //! - [Main API](@ref raberu_main)
 //! - [Changelog](@ref changelog)
 //!

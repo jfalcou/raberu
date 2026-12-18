@@ -23,5 +23,6 @@ jobs:
     with:
       project: raberu
       coverage: true
-      min-parsed-files: 7
+      min-parsed-files: 8
+      deploy-options: -DRABERU_BENCHMARK_DOCUMENTATION=ON
       image: ghcr.io/jfalcou/compilers:doc-v1

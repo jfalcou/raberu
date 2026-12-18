@@ -16,6 +16,7 @@ LAYOUT_FILE            = layout.xml
 INPUT                  = ../include .
 INCLUDE_PATH           = ../include
 EXAMPLE_PATH           = ../test/doc ../test/integration .
+EXAMPLE_PATH          += $(DOXYGEN_OUPUT)/bench
 FILE_PATTERNS          = *.hpp *.md
 
 ## The implementation namespace is not part of the interface

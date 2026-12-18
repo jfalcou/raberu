@@ -19,6 +19,7 @@ include(${COPACABANA_SOURCE_DIR}/copacabana/cmake/copacabana.cmake)
 
 copa_add_option(RABERU_BUILD_TEST "Build tests for Raberu" ${PROJECT_IS_TOP_LEVEL} LABEL "Unit tests")
 copa_add_option(RABERU_BUILD_DOCUMENTATION "Build Doxygen for Raberu" OFF LABEL "Doxygen")
+copa_add_option(RABERU_BENCHMARK_DOCUMENTATION "Measure the compile-time cost of RABERU in the documentation" OFF)
 copa_add_option(RABERU_ENABLE_SANITIZERS "Build tests with AddressSanitizer + UndefinedBehaviorSanitizer" OFF
                 LABEL "Sanitizers")
 copa_add_option(RABERU_ENABLE_COVERAGE "Build tests with code coverage instrumentation" OFF LABEL "Coverage")
@@ -69,6 +70,16 @@ if(RABERU_BUILD_DOCUMENTATION)
     COLOR_HUE 6
     COLOR_SATURATION 66
     COLOR_LIGHTNESS 51)
+
+  if(RABERU_BENCHMARK_DOCUMENTATION)
+    add_subdirectory(benchmarks/compile-time)
+    add_dependencies(raberu-doxygen raberu-compile-bench)
+  else()
+    foreach(block meta include options-gcc options-clang option-gcc option-clang)
+      file(WRITE "${PROJECT_BINARY_DIR}/doc/bench/bench-${block}.html"
+           "<p>This build of the documentation did not run the measures.</p>\n")
+    endforeach()
+  endif()
 endif()
 
 ##======================================================================================================================

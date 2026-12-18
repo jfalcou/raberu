@@ -93,7 +93,7 @@
 //!
 //! | Previous | Next |
 //! |:---------|-----:|
-//! | [Named Parameters](@ref tutorial) |  |
+//! | [Named Parameters](@ref tutorial) | [Compile-Time Cost](@ref compile-time) |
 //!
 //! </div>
 //==================================================================================================

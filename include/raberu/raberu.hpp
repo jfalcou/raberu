@@ -1025,6 +1025,12 @@ namespace rbr
   {
     template<typename K, typename S> extern unknown_key fetch_type;
 
+    template<typename S1, typename S2> inline constexpr bool equivalent = false;
+
+    template<typename... O1s, typename... O2s>
+    inline constexpr bool equivalent<settings<O1s...>, settings<O2s...>> =
+      sizeof...(O1s) == sizeof...(O2s) && (has<typename O1s::keyword_type, settings<O2s...>> && ...);
+
     template<typename K, typename S>
     requires(K::is_flag)
     extern bool fetch_type<K, S>;
@@ -1255,11 +1261,15 @@ namespace rbr
     return RBR_FWD(f)(static_cast<Os const&>(s)...);
   }
 
+  template<concepts::settings S1, concepts::settings S2>
+  inline constexpr bool is_equivalent_v = _::equivalent<std::remove_cvref_t<S1>, std::remove_cvref_t<S2>>;
+
   //====================================================================================================================
   //! @ingroup raberu_stng
   //! @brief Checks the equivalence of two rbr::settings
   //!
-  //! Two rbr::settings are equivalent if they have the same keywords, in any order, whatever their values.
+  //! Two rbr::settings are equivalent if they have the same keywords, in any order, whatever their values. The
+  //! references and qualifiers of `S1` and `S2` are ignored.
   //!
   //! @tparam S1 rbr::settings to compare
   //! @tparam S2 rbr::settings to compare
@@ -1268,28 +1278,20 @@ namespace rbr
   //! @code
   //! namespace rbr
   //! {
-  //!   template<typename S1, typename S2>
+  //!   template<concepts::settings S1, concepts::settings S2>
   //!   inline constexpr bool is_equivalent_v = is_equivalent<S1, S2>::value;
   //! }
   //! @endcode
   //!
-  //! `is_equivalent_v<S1, S2>` is the value of `rbr::is_equivalent<S1, S2>`, references and qualifiers of `S1` and
-  //! `S2` aside.
+  //! `is_equivalent_v<S1, S2>` is the value of `rbr::is_equivalent<S1, S2>`.
   //!
   //! ## Example:
   //! @include doc/is_equivalent.cpp
   //====================================================================================================================
-  template<typename S1, typename S2> struct is_equivalent;
-
-  template<typename... O1s, typename... O2s>
-  struct is_equivalent<settings<O1s...>, settings<O2s...>>
-    : std::bool_constant<sizeof...(O1s) == sizeof...(O2s) &&
-                         (std::is_base_of_v<_::key<typename O1s::keyword_type>, settings<O2s...>> && ...)>
+  template<concepts::settings S1, concepts::settings S2>
+  struct is_equivalent : std::bool_constant<is_equivalent_v<S1, S2>>
   {
   };
-
-  template<typename S1, typename S2>
-  inline constexpr bool is_equivalent_v = is_equivalent<std::remove_cvref_t<S1>, std::remove_cvref_t<S2>>::value;
 
   namespace result
   {

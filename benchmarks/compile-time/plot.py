@@ -172,9 +172,9 @@ def stacked_chart(bars, title):
             out.append(svg_text(center + slot * 0.2 + 8, (y(base) + y(base + ms)) / 2 + 4, f"+{1000 * t:.0f} ms"
                                 if base else f"{1000 * t:.0f} ms", f'fill="{COLORS[name]}" font-weight="bold"'))
             base += ms
-        out.append(svg_text(center, y(base) - 8, f"{base:.0f} ms", f'fill="{INK}" text-anchor="middle"'))
-        out.append(svg_text(center, HEIGHT - bottom + 18, label, f'fill="{INK}" font-weight="bold" text-anchor="middle"'))
-        out.append(svg_text(center, HEIGHT - bottom + 32, detail, f'fill="{INK}" text-anchor="middle"'))
+        out.extend([svg_text(center, y(base) - 8, f"{base:.0f} ms", f'fill="{INK}" text-anchor="middle"'),
+                    svg_text(center, HEIGHT - bottom + 18, label, f'fill="{INK}" font-weight="bold" text-anchor="middle"'),
+                    svg_text(center, HEIGHT - bottom + 32, detail, f'fill="{INK}" text-anchor="middle"')])
     return close(out)
 
 

@@ -1286,8 +1286,10 @@ namespace rbr
   //! ## Example:
   //! @include doc/is_equivalent.cpp
   //====================================================================================================================
+  template<typename S1, typename S2> struct is_equivalent;
+
   template<concepts::settings S1, concepts::settings S2>
-  struct is_equivalent : std::bool_constant<is_equivalent_v<S1, S2>>
+  struct is_equivalent<S1, S2> : std::bool_constant<is_equivalent_v<S1, S2>>
   {
   };
 

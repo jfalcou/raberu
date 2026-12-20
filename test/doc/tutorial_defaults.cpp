@@ -23,7 +23,7 @@ void open_window(Options const&... options)
   auto const settings = rbr::settings(options...);
 
   // The function computes the height only when the call gives none
-  int const h = settings[height | rbr::call(screen_height)];
+  int const h = settings[height | [](auto const&) { return screen_height(); }];
   std::cout << settings[width | 800] << " x " << h << "\n";
 }
 

@@ -8,7 +8,7 @@
 
 template<rbr::literals::str Name> void greet()
 {
-  std::cout << "Hello " << Name.value() << "\n";
+  std::cout << "Hello " << Name.data() << "\n";
 }
 
 int main()

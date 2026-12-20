@@ -17,8 +17,8 @@ inline constexpr auto no_unrolling = unroll<1>;
 
 void f(rbr::concepts::option auto const& opt)
 {
-  auto const values = rbr::settings(opt);
-  std::cout << "Unrolled by " << values[unrolling] << "\n";
+  auto const options = rbr::settings(opt);
+  std::cout << "Unrolled by " << options[unrolling] << "\n";
 }
 
 int main()

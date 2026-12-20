@@ -14,14 +14,14 @@ template<typename T> struct large_type : std::bool_constant<(sizeof(T) >= 4)>
 {
 };
 
-inline constexpr auto color = rbr::keyword<std::uint32_t>("color"_id);
-inline constexpr auto entropy = rbr::keyword<large_type>("entropy"_id);
+inline constexpr auto color = rbr::keyword("color"_id, rbr::only<std::uint32_t>);
+inline constexpr auto entropy = rbr::keyword("entropy"_id, rbr::if_<large_type>);
 
 int main()
 {
   // color = 255 does not compile, since 255 is an int
-  auto const values = rbr::settings(color = std::uint32_t{255}, entropy = 0.5);
+  auto const options = rbr::settings(color = std::uint32_t{255}, entropy = 0.5);
 
-  std::cout << values[color] << "\n";
-  std::cout << values[entropy] << "\n";
+  std::cout << options[color] << "\n";
+  std::cout << options[entropy] << "\n";
 }

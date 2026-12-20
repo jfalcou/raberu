@@ -12,15 +12,16 @@ int main()
 
   int i = 77;
 
-  auto values = rbr::settings("size"_kw = 75ULL, "transparent"_fl);
+  auto options = rbr::settings("size"_kw = 75ULL, "transparent"_fl);
 
-  std::cout << rbr::fetch("transparent"_fl, values) << "\n";
+  std::cout << rbr::fetch("transparent"_fl, options) << "\n";
   std::cout << rbr::fetch("size"_kw, "size"_kw = 75ULL, "transparent"_fl) << "\n";
   std::cout << rbr::fetch("value"_kw | 13.37, "size"_kw = 75ULL, "transparent"_fl)
             << "\n";
-  std::cout << rbr::fetch("value"_kw | 13.37, values) << "\n";
-  std::cout << rbr::fetch("modal"_fl | rbr::call([&i]() { return i++; }),
-                          "size"_kw = 75ULL, "transparent"_fl)
+  std::cout << rbr::fetch("value"_kw | 13.37, options) << "\n";
+  std::cout << rbr::fetch(
+                 "modal"_fl | [&i](auto const&) { return i++; }, "size"_kw = 75ULL,
+                 "transparent"_fl)
             << "\n\n";
 
   std::cout << "i = " << i << "\n";

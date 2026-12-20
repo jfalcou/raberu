@@ -16,6 +16,7 @@ LAYOUT_FILE            = layout.xml
 INPUT                  = ../include .
 INCLUDE_PATH           = ../include
 EXAMPLE_PATH           = ../test/doc ../test/integration .
+EXAMPLE_PATH          += $(DOXYGEN_OUPUT)/bench
 FILE_PATTERNS          = *.hpp *.md
 
 ## The implementation namespace is not part of the interface
@@ -30,7 +31,8 @@ GENERATE_LATEX         = NO
 @INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
 
 SHOW_GROUPED_MEMB_INC  = NO
-SHOW_HEADERFILE        = NO
+SHOW_HEADERFILE        = YES
+PREDEFINED            += RBR_NO_UNIQUE_ADDRESS=
 
 ## The image the social card metadata in head.html points at, published beside the pages.
 HTML_EXTRA_FILES      += card.png

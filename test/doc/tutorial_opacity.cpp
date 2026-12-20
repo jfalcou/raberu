@@ -13,7 +13,7 @@ struct opacity_keyword : rbr::as_keyword<opacity_keyword>
 
   template<typename T> static constexpr bool check()
   {
-    return std::is_floating_point_v<std::remove_cvref_t<T>>;
+    return std::is_floating_point_v<T>;
   }
 };
 
@@ -24,7 +24,7 @@ int main()
   float const half = 0.5f;
 
   // opacity = 1 does not compile, since 1 is an int
-  auto const values = rbr::settings(opacity = half);
+  auto const options = rbr::settings(opacity = half);
 
-  std::cout << values[opacity] << "\n";
+  std::cout << options[opacity] << "\n";
 }

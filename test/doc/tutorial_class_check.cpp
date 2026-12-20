@@ -14,7 +14,7 @@ struct color_keyword : rbr::as_keyword<color_keyword>
 
   template<typename T> static constexpr bool check()
   {
-    return std::is_same_v<std::remove_cvref_t<T>, std::uint32_t>;
+    return std::is_same_v<T, std::uint32_t>;
   }
 };
 

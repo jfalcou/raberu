@@ -31,7 +31,7 @@ if(RABERU_BUILD_TEST)
   include(${PROJECT_SOURCE_DIR}/cmake/compiler.cmake)
 endif()
 copa_project_version(
-  MAJOR 2
+  MAJOR 3
   MINOR 0
   PATCH 0
   REPOSITORY https://github.com/jfalcou/raberu)

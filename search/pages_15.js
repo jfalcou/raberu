@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['upcoming_20version_0',['Upcoming version',['../changelog.html#autotoc_md46',1,'']]]
+  ['upcoming_20version_0',['Upcoming version',['../changelog.html#autotoc_md44',1,'']]]
 ];

@@ -1,0 +1,287 @@
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Named parameters for C++20, constexpr from end to end" />
+<link rel="canonical" href="https://jfalcou.github.io/raberu/" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
+<meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/raberu/" />
+<meta property="og:image" content="https://jfalcou.github.io/raberu/card.png" />
+<meta property="og:site_name" content="RABERU Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
+<meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
+<meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
+<title>raberu: rbr::keyword&lt; ID, Check &gt; Struct Template Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<a href="https://github.com/jfalcou/raberu" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">raberu<span id="projectnumber">&#160;v2.0.0</span>
+   </div>
+   <div id="projectbrief">Fancy Named Parameter Library</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('structrbr_1_1keyword.html','','structrbr_1_1keyword-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="structrbr_1_1keyword-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">rbr::keyword&lt; ID, Check &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__kwds.html">Keywords</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;raberu/raberu.hpp&gt;</code></p>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename ID, typename Check = void&gt;<br />
+struct rbr::keyword&lt; ID, Check &gt;</div><p>Keyword made of an identifier. </p>
+<ul>
+<li><span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword(id)</a></span> creates a keyword that accepts the values of any type. When <span class="tt">ID</span> defines <span class="tt"><a class="el" href="#a0b428f1645c72b48ca0f30125958c617" title="Hook of rbr::as_keyword that returns true if the keyword accepts the values of type T,...">check</a></span>, the keyword accepts the values whose stored type <span class="tt">T</span> has <span class="tt">ID::check&lt;T&gt;()</span> equal to <span class="tt">true</span>.</li>
+<li><span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword(id, check)</a></span> creates a keyword that accepts the values that <span class="tt"><a class="el" href="#a0b428f1645c72b48ca0f30125958c617" title="Hook of rbr::as_keyword that returns true if the keyword accepts the values of type T,...">check</a></span> accepts. <a class="el" href="group__raberu__only.html#ga60a85cc46fba7980a2fb6fd7dabba755">rbr::only</a>, <a class="el" href="group__raberu__like.html#gaa5f7f78e51359561696c33d89c008c85">rbr::like</a>, and <a class="el" href="group__raberu__if__.html#ga85824b280b25c2643d22c7c99a83192a">rbr::if_</a> are such checks.</li>
+</ul>
+<p>Keywords of different types are different keywords, even with the same identifier. Settings that contain <span class="tt">"a"_kw</span> do not contain <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>("a"_id, <a class="el" href="group__raberu__only.html#ga60a85cc46fba7980a2fb6fd7dabba755">rbr::only</a>&lt;int&gt;)</span>.</p>
+<p>The keyword writes its name by <span class="tt">os &lt;&lt; ID{}</span> when that expression is valid, and as the name of <span class="tt">ID</span> between brackets otherwise. It writes an option by <span class="tt">ID{}.display(os, v)</span> when that expression is valid.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">ID</td><td>Type of the keyword identifier </td></tr>
+    <tr><td class="paramname">Check</td><td><span class="tt">void</span>, or a type whose static member <span class="tt">value&lt;T&gt;</span> is <span class="tt">true</span> for the accepted types <span class="tt">T</span></td></tr>
+  </table>
+  </dd>
+</dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> full_name = <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;full_name&quot;</span>_id);</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(full_name = std::string{<span class="stringliteral">&quot;Jane Doe&quot;</span>});</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
+<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="astructrbr_1_1keyword_html"><div class="ttname"><a href="structrbr_1_1keyword.html">rbr::keyword</a></div><div class="ttdoc">Keyword made of an identifier.</div><div class="ttdef"><b>Definition</b> raberu.hpp:682</div></div>
+</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__raberu__literals__kw.html" title="rbr::literals::operator&quot;&quot;_kw">rbr::literals::operator""_kw</a> </dd></dl>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:ad961ed1fc8cce17993065ac7d6942a8f" id="r_ad961ed1fc8cce17993065ac7d6942a8f"><td class="memItemLeft"><a id="ad961ed1fc8cce17993065ac7d6942a8f" name="ad961ed1fc8cce17993065ac7d6942a8f"></a>
+using&#160;</td><td class="memItemRight"><b>id_type</b> = ID</td></tr>
+<tr class="memdesc:ad961ed1fc8cce17993065ac7d6942a8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the keyword identifier. <br /></td></tr>
+<tr class="memitem:a176b8c137bb9f0c9dca8a5397fe31089" id="r_a176b8c137bb9f0c9dca8a5397fe31089"><td class="memItemLeft"><a id="a176b8c137bb9f0c9dca8a5397fe31089" name="a176b8c137bb9f0c9dca8a5397fe31089"></a>
+using&#160;</td><td class="memItemRight"><b>keyword_type</b></td></tr>
+<tr class="memdesc:a176b8c137bb9f0c9dca8a5397fe31089"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class of the keyword. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9683fcc89a52c125b5147e6d182d0a9e" id="r_a9683fcc89a52c125b5147e6d182d0a9e"><td class="memTemplParams" colspan="2"><a id="a9683fcc89a52c125b5147e6d182d0a9e" name="a9683fcc89a52c125b5147e6d182d0a9e"></a>
+template&lt;typename OS, typename V&gt; </td></tr>
+<tr class="memitem:a9683fcc89a52c125b5147e6d182d0a9e template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>display</b> (OS &amp;os, V const &amp;v) const</td></tr>
+<tr class="memdesc:a9683fcc89a52c125b5147e6d182d0a9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hook of <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a> that writes an option by <span class="tt">ID{}.display(os, v)</span>, when that expression is valid. <br /></td></tr>
+<tr class="memitem:a89ee55e8bf595803f25563c0db351fa3" id="r_a89ee55e8bf595803f25563c0db351fa3"><td class="memItemLeft"><a id="a89ee55e8bf595803f25563c0db351fa3" name="a89ee55e8bf595803f25563c0db351fa3"></a>
+constexpr&#160;</td><td class="memItemRight"><b>keyword</b> () noexcept=default</td></tr>
+<tr class="memdesc:a89ee55e8bf595803f25563c0db351fa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the keyword. <br /></td></tr>
+<tr class="memitem:ad8b71f9a6178c980bd51f0ce163fffe5" id="r_ad8b71f9a6178c980bd51f0ce163fffe5"><td class="memItemLeft"><a id="ad8b71f9a6178c980bd51f0ce163fffe5" name="ad8b71f9a6178c980bd51f0ce163fffe5"></a>
+constexpr&#160;</td><td class="memItemRight"><b>keyword</b> (ID const &amp;) noexcept</td></tr>
+<tr class="memdesc:ad8b71f9a6178c980bd51f0ce163fffe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the keyword from its identifier. <br /></td></tr>
+<tr class="memitem:ad23f7e85ade8170d452119df84755524" id="r_ad23f7e85ade8170d452119df84755524"><td class="memTemplParams" colspan="2"><a id="ad23f7e85ade8170d452119df84755524" name="ad23f7e85ade8170d452119df84755524"></a>
+template&lt;typename C&gt; </td></tr>
+<tr class="memitem:ad23f7e85ade8170d452119df84755524 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><b>keyword</b> (ID const &amp;, C const &amp;) noexcept</td></tr>
+<tr class="memdesc:ad23f7e85ade8170d452119df84755524"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the keyword from its identifier and its check. <br /></td></tr>
+<tr class="memitem:aa53ed1ec7f2905d65837e6d7d41ab80f" id="r_aa53ed1ec7f2905d65837e6d7d41ab80f"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="structrbr_1_1as__keyword.html#aa53ed1ec7f2905d65837e6d7d41ab80f">operator|</a> (Default &amp;&amp;d) const</td></tr>
+<tr class="memdesc:aa53ed1ec7f2905d65837e6d7d41ab80f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the keyword a default value.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a0b428f1645c72b48ca0f30125958c617" id="r_a0b428f1645c72b48ca0f30125958c617"><td class="memTemplParams" colspan="2"><a id="a0b428f1645c72b48ca0f30125958c617" name="a0b428f1645c72b48ca0f30125958c617"></a>
+template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a0b428f1645c72b48ca0f30125958c617 template"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><b>check</b> ()</td></tr>
+<tr class="memdesc:a0b428f1645c72b48ca0f30125958c617"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hook of <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a> that returns <span class="tt">true</span> if the keyword accepts the values of type <span class="tt">T</span>, <span class="tt">false</span> otherwise. <br /></td></tr>
+<tr class="memitem:a923d971911ed60e7e20651ccea03aaee" id="r_a923d971911ed60e7e20651ccea03aaee"><td class="memTemplParams" colspan="2"><a id="a923d971911ed60e7e20651ccea03aaee" name="a923d971911ed60e7e20651ccea03aaee"></a>
+template&lt;typename OS&gt; </td></tr>
+<tr class="memitem:a923d971911ed60e7e20651ccea03aaee template"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><b>name</b> (OS &amp;os)</td></tr>
+<tr class="memdesc:a923d971911ed60e7e20651ccea03aaee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hook of <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a> that writes the name of the keyword to an output stream. <br /></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="aa53ed1ec7f2905d65837e6d7d41ab80f" name="aa53ed1ec7f2905d65837e6d7d41ab80f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa53ed1ec7f2905d65837e6d7d41ab80f">&#9670;&#160;</a></span>operator|()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto <a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword</a>&lt; Keyword &gt;::operator| </td>
+          <td>(</td>
+          <td class="paramtype">Default &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the keyword a default value. </p>
+<p>The default is a value, or a function object that the <span class="tt">operator[]</span> of <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> calls with the settings when they have no value for the keyword.</p>
+<p>When <span class="tt">d</span> is not <span class="tt"><a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call(f)</a></span> and <span class="tt">Keyword{} = d</span> returns an <a class="el" href="structrbr_1_1option.html" title="Value bound to a keyword.">rbr::option</a>, the default is the value of that option with a potential conversion if a custom <span class="tt">operator=</span> is defined.</p>
+<p>This function takes part in overload resolution only if <span class="tt">d</span> is not a keyword, and if:</p>
+<ul>
+<li>for <span class="tt">d</span> equal to <span class="tt"><a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call(f)</a></span>, the keyword accepts the type of <span class="tt">f()</span>.</li>
+<li>for any other default, one of the following holds:<ul>
+<li><span class="tt">Keyword{} = d</span> returns an <a class="el" href="structrbr_1_1option.html" title="Value bound to a keyword.">rbr::option</a>.</li>
+<li>the keyword accepts <span class="tt">std::unwrap_ref_decay_t</span> of the type of <span class="tt">d</span>.</li>
+<li><span class="tt">std::unwrap_ref_decay_t</span> of the type of <span class="tt">d</span> is a class type, which the reference type of <span class="tt">std::ref(x)</span> is not.</li>
+</ul>
+</li>
+</ul>
+<p>The <span class="tt">operator[]</span> of <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> checks a default of class type, such as a function object, on the type of the result that <span class="tt">operator[]</span> returns for it.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">d</td><td>Default value </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An object to pass to <a class="el" href="group__raberu__fetch.html#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a> or to the <span class="tt">operator[]</span> of <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacerbr.html">rbr</a></li><li class="navelem"><a href="structrbr_1_1keyword.html">keyword</a></li>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

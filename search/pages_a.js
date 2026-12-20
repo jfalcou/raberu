@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['helper_20types_0',['Helper Types',['../group__raberu__drop.html#autotoc_md0',1,'Helper Types'],['../group__raberu__fetch.html#autotoc_md2',1,'Helper Types'],['../group__raberu__keywords.html#autotoc_md6',1,'Helper Types'],['../group__raberu__values.html#autotoc_md8',1,'Helper Types'],['../group__raberu__merge.html#autotoc_md10',1,'Helper Types']]],
-  ['helper_20value_1',['Helper Value',['../structrbr_1_1is__equivalent.html#autotoc_md4',1,'']]]
+  ['header_20file_0',['With the header file',['../setup.html#setup-file',1,'']]],
+  ['helper_20types_1',['Helper Types',['../group__raberu__fetch.html#autotoc_md31',1,'Helper Types'],['../group__raberu__merge.html#autotoc_md33',1,'Helper Types'],['../group__raberu__drop.html#autotoc_md35',1,'Helper Types'],['../group__raberu__keywords.html#autotoc_md37',1,'Helper Types'],['../group__raberu__values.html#autotoc_md39',1,'Helper Types']]],
+  ['helper_20value_2',['Helper Value',['../structrbr_1_1is__equivalent.html#autotoc_md42',1,'']]]
 ];

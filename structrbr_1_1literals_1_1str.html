@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
-<title>raberu: rbr::literals::str Struct Reference</title>
+<title>raberu: rbr::literals::str&lt; N &gt; Struct Template Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -137,14 +137,23 @@ $(function(){initNavTree('structrbr_1_1literals_1_1str.html','','structrbr_1_1li
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="structrbr_1_1literals_1_1str-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">rbr::literals::str Struct Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__utility.html">Helper types and functions</a></div></div></div>
+  <div class="headertitle"><div class="title">rbr::literals::str&lt; N &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__utility.html">Helper types and functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><code>#include &lt;raberu/raberu.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>String usable as a template argument. </p>
-<p>The string has at most <span class="tt">RBR_MAX_LITERAL_SIZE - 1</span> characters, 31 by default.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
+<div class="textblock"><div class="compoundTemplParams">template&lt;std::size_t N&gt;<br />
+struct rbr::literals::str&lt; N &gt;</div><p>String usable as a template argument. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">N</td><td>Number of characters, the final null character excluded</td></tr>
+  </table>
+  </dd>
+</dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 Example:</h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
@@ -152,7 +161,7 @@ Example:</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span>&lt;rbr::literals::str Name&gt; <span class="keywordtype">void</span> greet()</div>
 <div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Hello &quot;</span> &lt;&lt; Name.value() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Hello &quot;</span> &lt;&lt; Name.data() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
@@ -163,12 +172,18 @@ Example:</h2>
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a05cb07a3152a4d57fa6cfbfba1fe4931" id="r_a05cb07a3152a4d57fa6cfbfba1fe4931"><td class="memItemLeft"><a id="a05cb07a3152a4d57fa6cfbfba1fe4931" name="a05cb07a3152a4d57fa6cfbfba1fe4931"></a>
-constexpr std::size_t&#160;</td><td class="memItemRight"><b>size</b> () const</td></tr>
-<tr class="memdesc:a05cb07a3152a4d57fa6cfbfba1fe4931"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of characters, the final null character included. <br /></td></tr>
-<tr class="memitem:a7d7cb4cd532aef2a7da9e343dc60c41d" id="r_a7d7cb4cd532aef2a7da9e343dc60c41d"><td class="memItemLeft"><a id="a7d7cb4cd532aef2a7da9e343dc60c41d" name="a7d7cb4cd532aef2a7da9e343dc60c41d"></a>
-constexpr std::string_view&#160;</td><td class="memItemRight"><b>value</b> () const</td></tr>
-<tr class="memdesc:a7d7cb4cd532aef2a7da9e343dc60c41d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the characters, the final null character excluded. <br /></td></tr>
+<tr class="memitem:ae64cd49247fa933d4163de0ecf250971" id="r_ae64cd49247fa933d4163de0ecf250971"><td class="memItemLeft"><a id="ae64cd49247fa933d4163de0ecf250971" name="ae64cd49247fa933d4163de0ecf250971"></a>
+constexpr char const *&#160;</td><td class="memItemRight"><b>data</b> () const noexcept</td></tr>
+<tr class="memdesc:ae64cd49247fa933d4163de0ecf250971"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the characters, followed by a null character. <br /></td></tr>
+<tr class="memitem:a4a07bb22b10548c601e38df53f1ebcc8" id="r_a4a07bb22b10548c601e38df53f1ebcc8"><td class="memItemLeft"><a id="a4a07bb22b10548c601e38df53f1ebcc8" name="a4a07bb22b10548c601e38df53f1ebcc8"></a>
+constexpr&#160;</td><td class="memItemRight"><b>str</b> (char const (&amp;s)[N+1]) noexcept</td></tr>
+<tr class="memdesc:a4a07bb22b10548c601e38df53f1ebcc8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies the characters of a string literal. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a02e234149fd55b0587439999979c2895" id="r_a02e234149fd55b0587439999979c2895"><td class="memItemLeft"><a id="a02e234149fd55b0587439999979c2895" name="a02e234149fd55b0587439999979c2895"></a>
+static constexpr std::size_t&#160;</td><td class="memItemRight"><b>size</b> () noexcept</td></tr>
+<tr class="memdesc:a02e234149fd55b0587439999979c2895"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of characters, the final null character excluded. <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

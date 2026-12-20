@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['keyword_0',['keyword',['../group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601',1,'rbr::any_keyword::keyword()'],['../group__raberu__keyword.html#ga1defddc866f08ffe48f8cede54d6c662',1,'rbr::checked_keyword::keyword()'],['../group__raberu__keyword.html#ga22ca1174daaba7df70425196133e015d',1,'rbr::typed_keyword::keyword()'],['../group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601',1,'rbr::keyword(ID id) noexcept'],['../group__raberu__keyword.html#ga1defddc866f08ffe48f8cede54d6c662',1,'rbr::keyword(ID id) noexcept'],['../group__raberu__keyword.html#ga22ca1174daaba7df70425196133e015d',1,'rbr::keyword(ID id) noexcept']]],
-  ['keywords_1',['keywords',['../group__raberu__keywords.html#ga896526026e355f76431a11b9b06a0d48',1,'rbr']]]
+  ['keyword_0',['keyword',['../structrbr_1_1keyword.html#a89ee55e8bf595803f25563c0db351fa3',1,'rbr::keyword::keyword() noexcept=default'],['../structrbr_1_1keyword.html#ad8b71f9a6178c980bd51f0ce163fffe5',1,'rbr::keyword::keyword(ID const &amp;) noexcept'],['../structrbr_1_1keyword.html#ad23f7e85ade8170d452119df84755524',1,'rbr::keyword::keyword(ID const &amp;, C const &amp;) noexcept']]],
+  ['keywords_1',['keywords',['../group__raberu__keywords.html#ga97a0e5a760fdbe8cd06c0ff3445d534f',1,'rbr']]]
 ];

@@ -140,6 +140,8 @@ $(function(){initNavTree('structrbr_1_1call.html','','structrbr_1_1call-members'
   <div class="headertitle"><div class="title">rbr::call&lt; Func &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__kwds.html">Keywords</a></div></div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><code>#include &lt;raberu/raberu.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Func&gt;<br />
 struct rbr::call&lt; Func &gt;</div><p>Wrapper of a function that computes the default value of a keyword. </p>
@@ -150,7 +152,7 @@ struct rbr::call&lt; Func &gt;</div><p>Wrapper of a function that computes the d
   </table>
   </dd>
 </dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Example:</h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
@@ -166,15 +168,15 @@ Example:</h2>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> window = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(<span class="stringliteral">&quot;width&quot;</span>_kw = 800);</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> window = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(<span class="stringliteral">&quot;width&quot;</span>_kw = 800);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// The function runs for the height alone, which has no value</span></div>
 <div class="line">  std::cout &lt;&lt; window[<span class="stringliteral">&quot;width&quot;</span>_kw | <a class="code hl_struct" href="structrbr_1_1call.html">rbr::call</a>(compute)] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; window[<span class="stringliteral">&quot;height&quot;</span>_kw | <a class="code hl_struct" href="structrbr_1_1call.html">rbr::call</a>(compute)] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
-<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
-<div class="ttc" id="astructrbr_1_1call_html"><div class="ttname"><a href="structrbr_1_1call.html">rbr::call</a></div><div class="ttdoc">Wrapper of a function that computes the default value of a keyword.</div><div class="ttdef"><b>Definition</b> keywords.hpp:39</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
+<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="astructrbr_1_1call_html"><div class="ttname"><a href="structrbr_1_1call.html">rbr::call</a></div><div class="ttdoc">Wrapper of a function that computes the default value of a keyword.</div><div class="ttdef"><b>Definition</b> raberu.hpp:545</div></div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

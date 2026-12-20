@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="sans-serif" font-size="12">
+<text x="56.0" y="22.0" fill="#808080" font-size="14">Compile time by number of options, clang++ 22.1.2 -O0</text>
+<line x1="56.0" x2="670.0" y1="356.0" y2="356.0" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="360.0" fill="#808080" text-anchor="end">10 ms</text>
+<line x1="56.0" x2="670.0" y1="323.4" y2="323.4" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="327.4" fill="#808080" text-anchor="end">20 ms</text>
+<line x1="56.0" x2="670.0" y1="280.4" y2="280.4" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="284.4" fill="#808080" text-anchor="end">50 ms</text>
+<line x1="56.0" x2="670.0" y1="247.8" y2="247.8" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="251.8" fill="#808080" text-anchor="end">100 ms</text>
+<line x1="56.0" x2="670.0" y1="215.2" y2="215.2" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="219.2" fill="#808080" text-anchor="end">200 ms</text>
+<line x1="56.0" x2="670.0" y1="172.2" y2="172.2" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="176.2" fill="#808080" text-anchor="end">500 ms</text>
+<line x1="56.0" x2="670.0" y1="139.6" y2="139.6" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="143.6" fill="#808080" text-anchor="end">1 s</text>
+<line x1="56.0" x2="670.0" y1="107.1" y2="107.1" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="111.1" fill="#808080" text-anchor="end">2 s</text>
+<line x1="56.0" x2="670.0" y1="64.0" y2="64.0" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="68.0" fill="#808080" text-anchor="end">5 s</text>
+<text x="68.0" y="372.0" fill="#808080" text-anchor="middle">1</text>
+<text x="289.2" y="372.0" fill="#808080" text-anchor="middle">8</text>
+<text x="363.0" y="372.0" fill="#808080" text-anchor="middle">16</text>
+<text x="436.8" y="372.0" fill="#808080" text-anchor="middle">32</text>
+<text x="510.5" y="372.0" fill="#808080" text-anchor="middle">64</text>
+<text x="584.2" y="372.0" fill="#808080" text-anchor="middle">128</text>
+<text x="658.0" y="372.0" fill="#808080" text-anchor="middle">256</text>
+<text x="363.0" y="392.0" fill="#808080" text-anchor="middle">number of options, log scale</text>
+<rect x="56.0" y="35" width="14" height="10" fill="#d1495b"/>
+<text x="76.0" y="44.0" fill="#d1495b" font-weight="bold">_kw literals</text>
+<rect x="190.0" y="35" width="14" height="10" fill="#2e86ab"/>
+<text x="210.0" y="44.0" fill="#2e86ab" font-weight="bold">rbr::as_keyword classes</text>
+<polyline points="68.0,302.3 289.2,288.6 363.0,276.6 436.8,256.1 510.5,226.4 584.2,182.4 658.0,127.9" fill="none" stroke="#d1495b" stroke-width="2.5"/>
+<line x1="68.0" x2="68.0" y1="305.0" y2="301.4" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="68.0" cy="302.3" r="3" fill="#d1495b"/>
+<line x1="289.2" x2="289.2" y1="290.3" y2="287.3" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="289.2" cy="288.6" r="3" fill="#d1495b"/>
+<line x1="363.0" x2="363.0" y1="278.6" y2="275.3" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="363.0" cy="276.6" r="3" fill="#d1495b"/>
+<line x1="436.8" x2="436.8" y1="256.7" y2="255.4" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="436.8" cy="256.1" r="3" fill="#d1495b"/>
+<line x1="510.5" x2="510.5" y1="227.2" y2="225.7" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="510.5" cy="226.4" r="3" fill="#d1495b"/>
+<line x1="584.2" x2="584.2" y1="183.0" y2="182.3" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="584.2" cy="182.4" r="3" fill="#d1495b"/>
+<line x1="658.0" x2="658.0" y1="128.3" y2="127.4" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="658.0" cy="127.9" r="3" fill="#d1495b"/>
+<polyline points="68.0,303.9 289.2,293.1 363.0,283.5 436.8,268.0 510.5,243.8 584.2,205.4 658.0,154.9" fill="none" stroke="#2e86ab" stroke-width="2.5"/>
+<line x1="68.0" x2="68.0" y1="306.1" y2="302.8" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="68.0" cy="303.9" r="3" fill="#2e86ab"/>
+<line x1="289.2" x2="289.2" y1="296.4" y2="291.6" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="289.2" cy="293.1" r="3" fill="#2e86ab"/>
+<line x1="363.0" x2="363.0" y1="284.1" y2="282.2" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="363.0" cy="283.5" r="3" fill="#2e86ab"/>
+<line x1="436.8" x2="436.8" y1="268.4" y2="267.6" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="436.8" cy="268.0" r="3" fill="#2e86ab"/>
+<line x1="510.5" x2="510.5" y1="245.2" y2="243.4" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="510.5" cy="243.8" r="3" fill="#2e86ab"/>
+<line x1="584.2" x2="584.2" y1="205.9" y2="204.4" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="584.2" cy="205.4" r="3" fill="#2e86ab"/>
+<line x1="658.0" x2="658.0" y1="155.1" y2="154.8" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="658.0" cy="154.9" r="3" fill="#2e86ab"/>
+<text x="74.0" y="294.3" fill="#d1495b" font-size="11" text-anchor="start">31 ms</text>
+<text x="74.0" y="317.9" fill="#2e86ab" font-size="11" text-anchor="start">30 ms</text>
+<text x="283.2" y="282.6" fill="#d1495b" font-size="11" text-anchor="end">42 ms</text>
+<text x="295.2" y="307.1" fill="#2e86ab" font-size="11" text-anchor="start">38 ms</text>
+<text x="357.0" y="270.6" fill="#d1495b" font-size="11" text-anchor="end">54 ms</text>
+<text x="369.0" y="297.5" fill="#2e86ab" font-size="11" text-anchor="start">47 ms</text>
+<text x="430.8" y="250.1" fill="#d1495b" font-size="11" text-anchor="end">84 ms</text>
+<text x="442.8" y="282.0" fill="#2e86ab" font-size="11" text-anchor="start">65 ms</text>
+<text x="504.5" y="220.4" fill="#d1495b" font-size="11" text-anchor="end">160 ms</text>
+<text x="516.5" y="257.8" fill="#2e86ab" font-size="11" text-anchor="start">110 ms</text>
+<text x="578.2" y="176.4" fill="#d1495b" font-size="11" text-anchor="end">400 ms</text>
+<text x="590.2" y="219.4" fill="#2e86ab" font-size="11" text-anchor="start">250 ms</text>
+<text x="652.0" y="121.9" fill="#d1495b" font-size="11" text-anchor="end">1.3 s</text>
+<text x="664.0" y="168.9" fill="#2e86ab" font-size="11" text-anchor="start">720 ms</text>
+</svg>

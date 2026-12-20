@@ -138,10 +138,12 @@ $(function(){initNavTree('conceptrbr_1_1concepts_1_1exactly.html','',''); });
   <div class="headertitle"><div class="title">rbr::concepts::exactly Concept Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><code>#include &lt;raberu/raberu.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Type of an option of a given keyword. </p>
-<p>The type <span class="tt">Option</span> satisfies <span class="tt">exactly&lt;Keyword&gt;</span> if it is the type of an option of the keyword <span class="tt">Keyword</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<p>The type <span class="tt">O</span> satisfies <span class="tt">exactly&lt;O, Keyword&gt;</span> if it is the type of an option of the keyword <span class="tt">Keyword</span>, references and qualifiers aside.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Example:</h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
@@ -155,7 +157,7 @@ Example:</h2>
 <div class="line"><span class="keywordtype">void</span> resize(<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1exactly.html">rbr::concepts::exactly&lt;width&gt;</a> <span class="keyword">auto</span> <span class="keyword">const</span>&amp; w,</div>
 <div class="line">            <a class="code hl_concept" href="conceptrbr_1_1concepts_1_1exactly.html">rbr::concepts::exactly&lt;height&gt;</a> <span class="keyword">auto</span> <span class="keyword">const</span>&amp; h)</div>
 <div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(w, h);</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(w, h);</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
@@ -163,12 +165,14 @@ Example:</h2>
 <div class="line">  <span class="comment">// resize(height = 600, width = 800) does not compile</span></div>
 <div class="line">  resize(width = 800, height = 600);</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptrbr_1_1concepts_1_1exactly_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1exactly.html">rbr::concepts::exactly</a></div><div class="ttdoc">Type of an option of a given keyword.</div><div class="ttdef"><b>Definition</b> concepts.hpp:70</div></div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
-<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="aconceptrbr_1_1concepts_1_1exactly_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1exactly.html">rbr::concepts::exactly</a></div><div class="ttdoc">Type of an option of a given keyword.</div><div class="ttdef"><b>Definition</b> raberu.hpp:247</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
+<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
 </div><!-- fragment --> </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
-<div class="fragment"><div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Option, auto Keyword&gt;</div>
-<div class="line">  <span class="keyword">concept </span><a class="code hl_concept" href="conceptrbr_1_1concepts_1_1exactly.html">exactly</a> = stdfix::same_as&lt;<span class="keyword">typename</span> Option::keyword_type, std::remove_cvref_t&lt;<span class="keyword">decltype</span>(Keyword)&gt;&gt;</div>
+<div class="fragment"><div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> O, auto Keyword&gt;</div>
+<div class="line">  <span class="keyword">concept </span><a class="code hl_concept" href="conceptrbr_1_1concepts_1_1exactly.html">exactly</a> =</div>
+<div class="line">    <a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">option&lt;O&gt;</a> &amp;&amp; std::is_same_v&lt;typename std::remove_cvref_t&lt;O&gt;::keyword_type, std::remove_cvref_t&lt;<span class="keyword">decltype</span>(Keyword)&gt;&gt;</div>
+<div class="ttc" id="aconceptrbr_1_1concepts_1_1option_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a></div><div class="ttdoc">Type that binds a keyword to a value.</div><div class="ttdef"><b>Definition</b> raberu.hpp:212</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
-<title>raberu: Member List</title>
+<title>raberu: rbr::only_t&lt; T &gt; Struct Template Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -109,7 +109,7 @@ $(function() {
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structrbr_1_1checked__keyword.html','',''); });
+$(function(){initNavTree('structrbr_1_1only__t.html','','structrbr_1_1only__t-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -135,28 +135,59 @@ $(function(){initNavTree('structrbr_1_1checked__keyword.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">rbr::checked_keyword&lt; ID, Checker &gt; Member List</div></div>
+  <div class="summary">
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="structrbr_1_1only__t-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">rbr::only_t&lt; T &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__kwds.html">Keywords</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>This is the complete list of members for <a class="el" href="structrbr_1_1checked__keyword.html">rbr::checked_keyword&lt; ID, Checker &gt;</a>, including all inherited members.</p>
-<table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html#ae5420c9dd19d328b53c23f2768b4a7df">accept</a>()</td><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword&lt; checked_keyword&lt; ID, Checker &gt; &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structrbr_1_1checked__keyword.html#ad7374b4c1a162e728ad0d60815536a0b">display</a>(std::ostream &amp;os, V const &amp;v) const</td><td class="entry"><a class="el" href="structrbr_1_1checked__keyword.html">rbr::checked_keyword&lt; ID, Checker &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="group__raberu__keyword.html#ga1defddc866f08ffe48f8cede54d6c662">keyword</a>(ID id) noexcept</td><td class="entry"><a class="el" href="structrbr_1_1checked__keyword.html">rbr::checked_keyword&lt; ID, Checker &gt;</a></td><td class="entry"><span class="mlabel">related</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html#a40466d5e41a179d4ba59dc36ba2ee36b">operator()</a>(Os &amp;&amp;... o) const</td><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword&lt; checked_keyword&lt; ID, Checker &gt; &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html#ad8afe5ffee5a87a2dea65e75d8f9c501">operator&lt;=&gt;</a>(as_keyword const &amp;) const noexcept=default</td><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword&lt; checked_keyword&lt; ID, Checker &gt; &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html#a409f2a5335b450e52586bf33217136cf">operator=</a>(Type &amp;&amp;v) const noexcept</td><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword&lt; checked_keyword&lt; ID, Checker &gt; &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html#a2fb398268d0ca74637047903a9ed20e8">operator|</a>(Type &amp;&amp;v) const noexcept</td><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword&lt; checked_keyword&lt; ID, Checker &gt; &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html#aa5f2825b11a01b5cf8680759d8bf6177">show</a>(std::ostream &amp;os, V const &amp;v) const</td><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword&lt; checked_keyword&lt; ID, Checker &gt; &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html#a11a66e7b3ce8c54853f238c99de6ef0b">tag_type</a> typedef</td><td class="entry"><a class="el" href="structrbr_1_1as__keyword.html">rbr::as_keyword&lt; checked_keyword&lt; ID, Checker &gt; &gt;</a></td><td class="entry"></td></tr>
-</table></div><!-- contents -->
+<p><code>#include &lt;raberu/raberu.hpp&gt;</code></p>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
+struct rbr::only_t&lt; T &gt;</div><p>Type of the check <a class="el" href="group__raberu__only.html#ga60a85cc46fba7980a2fb6fd7dabba755">rbr::only</a>, which accepts the values of one type. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>Type of the accepted values</td></tr>
+  </table>
+  </dd>
+</dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// The width accepts an int alone</span></div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> width = <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;width&quot;</span>_id, <a class="code hl_variable" href="group__raberu__only.html#ga60a85cc46fba7980a2fb6fd7dabba755">rbr::only&lt;int&gt;</a>);</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(width = 800);</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__raberu__only_html_ga60a85cc46fba7980a2fb6fd7dabba755"><div class="ttname"><a href="group__raberu__only.html#ga60a85cc46fba7980a2fb6fd7dabba755">rbr::only</a></div><div class="ttdeci">constexpr only_t&lt; T &gt; only</div><div class="ttdef"><b>Definition</b> raberu.hpp:343</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
+<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="astructrbr_1_1keyword_html"><div class="ttname"><a href="structrbr_1_1keyword.html">rbr::keyword</a></div><div class="ttdoc">Keyword made of an identifier.</div><div class="ttdef"><b>Definition</b> raberu.hpp:682</div></div>
+</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__raberu__only.html" title="rbr::only">rbr::only</a> </dd></dl>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a41b556fdd80d9878ca81eb993ae1261f" id="r_a41b556fdd80d9878ca81eb993ae1261f"><td class="memTemplParams" colspan="2"><a id="a41b556fdd80d9878ca81eb993ae1261f" name="a41b556fdd80d9878ca81eb993ae1261f"></a>
+template&lt;typename U&gt; </td></tr>
+<tr class="memitem:a41b556fdd80d9878ca81eb993ae1261f template"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><b>value</b> = std::is_same_v&lt;U, T&gt;</td></tr>
+<tr class="memdesc:a41b556fdd80d9878ca81eb993ae1261f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">true</span> if <span class="tt">U</span> is <span class="tt">T</span>, <span class="tt">false</span> otherwise <br /></td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
+    <li class="navelem"><a href="namespacerbr.html">rbr</a></li><li class="navelem"><a href="structrbr_1_1only__t.html">only_t</a></li>
   </ul>
 </div>
 </div> <!-- DOXYSTRAP RELATED -->

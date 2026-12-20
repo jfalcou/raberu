@@ -159,11 +159,12 @@ $(function(){initNavTree('custom.html','',''); });
   </li>
 </ul>
 </div>
-<div class="textblock"><p>An option stored in a variable shortens the calls that use it. A keyword defined as a class selects the values it accepts and its line in the output of a <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>.</p>
+<div class="textblock"><p>An option stored in a variable shortens the calls that use it. A keyword defined as a class sets the values it accepts and the way <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> prints its option.</p>
 <h1 class="doxsection"><a class="anchor" id="custom_01"></a>
 Pre-bound options</h1>
-<p>An option is an object, so a variable can store one, and a call can pass this variable in place of the assignment. Such a pre-bound option gives a name to a value that calls use often. When the values of a keyword form a family, such as the unrolling factors of a loop, a variable template may store one option per value, and its template argument selects the value.</p>
-<p>The function <span class="tt">f</span> reads an unrolling factor that is a <span class="tt">std::integral_constant</span>. The option <span class="tt">no_unrolling</span> binds the factor 1, and <span class="tt">unroll&lt;8&gt;</span> replaces <span class="tt">unrolling = std::integral_constant&lt;int, 8&gt;{}</span> in a call, while <span class="tt">f</span> still reads the value by the keyword <span class="tt">unrolling</span>:</p>
+<p>A pre-bound option is an option stored in a variable. A call passes the variable in place of the assignment <span class="tt">k = v</span>, and the calls that share a value write the assignment once, in the definition of the variable.</p>
+<p>When the values of a keyword form a family, such as the unrolling factors of a loop, a variable template stores one option per value, and its template argument selects the value.</p>
+<p>The function <span class="tt">f</span> reads the keyword <span class="tt">unrolling</span>, whose value is an unrolling factor of type <span class="tt">std::integral_constant</span>. The option <span class="tt">no_unrolling</span> binds the factor 1. The variable template <span class="tt">unroll</span> binds any factor, and a call writes <span class="tt">unroll&lt;8&gt;</span> in place of <span class="tt">unrolling = std::integral_constant&lt;int, 8&gt;{}</span>:</p>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
@@ -171,7 +172,7 @@ Pre-bound options</h1>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> unrolling = <a class="code hl_function" href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::keyword</a>(<span class="stringliteral">&quot;unrolling&quot;</span>_id);</div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> unrolling = <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;unrolling&quot;</span>_id);</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span>&lt;<span class="keywordtype">int</span> N&gt;</div>
 <div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> unroll = (unrolling = std::integral_constant&lt;int, N&gt;{});</div>
@@ -179,8 +180,8 @@ Pre-bound options</h1>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">void</span> f(<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a> <span class="keyword">auto</span> <span class="keyword">const</span>&amp; opt)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a> = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(opt);</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Unrolled by &quot;</span> &lt;&lt; <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>[unrolling] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> options = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(opt);</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Unrolled by &quot;</span> &lt;&lt; options[unrolling] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
@@ -188,16 +189,15 @@ Pre-bound options</h1>
 <div class="line">  f(no_unrolling);</div>
 <div class="line">  f(unroll&lt;8&gt;);</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptrbr_1_1concepts_1_1option_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a></div><div class="ttdoc">Type that binds a keyword to a value.</div><div class="ttdef"><b>Definition</b> concepts.hpp:43</div></div>
-<div class="ttc" id="agroup__raberu__keyword_html_ga111cd0aae8b0ddc48b0682cb57be4601"><div class="ttname"><a href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::any_keyword::keyword</a></div><div class="ttdeci">constexpr any_keyword&lt; ID &gt; keyword(ID id) noexcept</div><div class="ttdef"><b>Definition</b> keywords.hpp:415</div></div>
-<div class="ttc" id="agroup__raberu__values_html_ga3f22cab5c8d14abf79568a123cdc4dfd"><div class="ttname"><a href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">rbr::values</a></div><div class="ttdeci">constexpr auto values(rbr::settings&lt; Opts... &gt; const &amp;s)</div><div class="ttdef"><b>Definition</b> keys_values.hpp:94</div></div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
-<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="aconceptrbr_1_1concepts_1_1option_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a></div><div class="ttdoc">Type that binds a keyword to a value.</div><div class="ttdef"><b>Definition</b> raberu.hpp:212</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
+<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="astructrbr_1_1keyword_html"><div class="ttname"><a href="structrbr_1_1keyword.html">rbr::keyword</a></div><div class="ttdoc">Keyword made of an identifier.</div><div class="ttdef"><b>Definition</b> raberu.hpp:682</div></div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="custom_02"></a>
 Keyword classes</h1>
-<p>A class that derives from <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a>, with itself as the template argument, is a <a class="el" href="conceptrbr_1_1concepts_1_1keyword.html" title="rbr::concepts::keyword">keyword</a>. Compiler messages name this class, in place of a type such as <span class="tt"><a class="el" href="structrbr_1_1any__keyword.html" title="Keyword that accepts the values of any type.">rbr::any_keyword</a>&lt;<a class="el" href="structrbr_1_1id__.html" title="Keyword identifier made of a string.">rbr::id_</a>&lt;<a class="el" href="structrbr_1_1literals_1_1str.html" title="String usable as a template argument.">rbr::literals::str</a>{"color", 6}&gt;&gt;</span>.</p>
-<p>The <span class="tt">operator=</span> of <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a> binds a value to the keyword. The implicit copy assignment operator of the class hides it, and a using declaration brings it back.</p>
-<p>The keyword <span class="tt">color</span> is an instance of such a class. The settings show its option under the class name, between brackets:</p>
+<p>A class that derives from <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a>, with itself as the template argument, is a <a class="el" href="conceptrbr_1_1concepts_1_1keyword.html" title="rbr::concepts::keyword">keyword</a>. Compiler messages name this class, in place of a type such as <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>&lt;<a class="el" href="structrbr_1_1id__.html" title="Keyword identifier made of a string.">rbr::id_</a>&lt;<a class="el" href="structrbr_1_1literals_1_1str.html" title="String usable as a template argument.">rbr::literals::str</a>&lt;5&gt;{"color"}&gt;, void&gt;</span>.</p>
+<p>The <span class="tt">operator=</span> of <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a> binds a value to the keyword. The implicit copy assignment operator of the class hides it, and a using declaration restores it.</p>
+<p>The keyword <span class="tt">color</span> is an instance of such a class. An <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> prints its option under the class name, between brackets:</p>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -211,12 +211,12 @@ Keyword classes</h1>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(color = 0xFF0000);</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(color = 0xFF0000);</div>
 <div class="line">}</div>
-<div class="ttc" id="astructrbr_1_1as__keyword_html"><div class="ttname"><a href="structrbr_1_1as__keyword.html">rbr::as_keyword</a></div><div class="ttdoc">Base class of the keywords.</div><div class="ttdef"><b>Definition</b> keywords.hpp:87</div></div>
+<div class="ttc" id="astructrbr_1_1as__keyword_html"><div class="ttname"><a href="structrbr_1_1as__keyword.html">rbr::as_keyword</a></div><div class="ttdoc">Base class of the keywords.</div><div class="ttdef"><b>Definition</b> raberu.hpp:594</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="custom-check"></a>
 Accepted types</h2>
-<p>A keyword class can define <span class="tt">check</span>, a public static member function template. <span class="tt">check&lt;T&gt;()</span> returns <span class="tt">true</span> when the keyword accepts a value of type <span class="tt">T</span>. When the value is a variable, <span class="tt">T</span> is a reference, which <span class="tt">std::remove_cvref_t</span> removes.</p>
+<p>A keyword class can define <span class="tt">check</span>, a public static member function template. <span class="tt">check&lt;T&gt;()</span> returns <span class="tt">true</span> when the keyword accepts the values whose stored type in an <a class="el" href="structrbr_1_1option.html" title="Value bound to a keyword.">rbr::option</a> is <span class="tt">T</span>. A <span class="tt">float const</span> variable is stored as a <span class="tt">float</span>, and <span class="tt">std::ref(f)</span> as a <span class="tt">float&amp;</span>.</p>
 <p>The <span class="tt">operator=</span> of <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a> calls <span class="tt">check</span>, and refuses a value whose type <span class="tt">check</span> rejects.</p>
 <p>The keyword <span class="tt">color</span> now accepts only <span class="tt">std::uint32_t</span> values:</p>
 <div class="fragment"><div class="line"></div>
@@ -231,7 +231,7 @@ Accepted types</h2>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> check()</div>
 <div class="line">  {</div>
-<div class="line">    <span class="keywordflow">return</span> std::is_same_v&lt;std::remove_cvref_t&lt;T&gt;, std::uint32_t&gt;;</div>
+<div class="line">    <span class="keywordflow">return</span> std::is_same_v&lt;T, std::uint32_t&gt;;</div>
 <div class="line">  }</div>
 <div class="line">};</div>
 <div class="line"> </div>
@@ -242,13 +242,14 @@ Accepted types</h2>
 <div class="line">  std::uint32_t <span class="keyword">const</span> red = 0xFF0000;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// color = 0xFF0000 does not compile, since 0xFF0000 is an int</span></div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(color = red);</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(color = red);</div>
 <div class="line">}</div>
 </div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>A private <span class="tt">check</span> is ignored, and the keyword then accepts every type.</dd></dl>
 <h2 class="doxsection"><a class="anchor" id="custom-extension"></a>
 Assignment</h2>
-<p>A keyword class can define its own <span class="tt">operator=</span>, which returns an <a class="el" href="structrbr_1_1option.html" title="Value bound to a keyword.">rbr::option</a>. Its parameter then selects the accepted values, and its body computes the stored value.</p>
-<p>The <span class="tt">operator=</span> of <span class="tt">color_keyword</span> takes a CSS color, <span class="tt">#RRGGBB</span>, as a <span class="tt">std::string_view</span>, and stores its value as a <span class="tt">std::uint32_t</span>:</p>
+<p>A keyword class can define its own <span class="tt">operator=</span>, which returns an <a class="el" href="structrbr_1_1option.html" title="Value bound to a keyword.">rbr::option</a>. The type of its parameter then sets the accepted values, and its body computes the stored value. With the using declaration as well, the keyword accepts the values of both operators, and <span class="tt">check</span> applies to the operator of <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a> alone.</p>
+<p>The default <span class="tt">v</span> of <span class="tt">k | v</span> goes through the <span class="tt">operator=</span> of the class when <span class="tt">v</span> is a valid argument of it. The <span class="tt">operator[]</span> of <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> then returns a value of the stored type whether the call passes <span class="tt">k</span> or not.</p>
+<p>The <span class="tt">operator=</span> of <span class="tt">color_keyword</span> takes a CSS color of the form <span class="tt">#RRGGBB</span> as a <span class="tt">std::string_view</span>, and stores its value as a <span class="tt">std::uint32_t</span>:</p>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;charconv&gt;</span></div>
@@ -271,12 +272,11 @@ Assignment</h2>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(color = <span class="stringliteral">&quot;#FF0000&quot;</span>);</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(color = <span class="stringliteral">&quot;#FF0000&quot;</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="astructrbr_1_1option_html"><div class="ttname"><a href="structrbr_1_1option.html">rbr::option</a></div><div class="ttdoc">Value bound to a keyword.</div><div class="ttdef"><b>Definition</b> keywords.hpp:59</div></div>
+<div class="ttc" id="astructrbr_1_1option_html"><div class="ttname"><a href="structrbr_1_1option.html">rbr::option</a></div><div class="ttdoc">Value bound to a keyword.</div><div class="ttdef"><b>Definition</b> raberu.hpp:499</div></div>
 </div><!-- fragment --><p>Any other value is a compilation error, the integer <span class="tt">0xFF0000</span> included:</p>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;charconv&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -285,11 +285,11 @@ Assignment</h2>
 <div class="line"><span class="keyword">struct </span>color_keyword : <a class="code hl_struct" href="structrbr_1_1as__keyword.html">rbr::as_keyword</a>&lt;color_keyword&gt;</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// Takes a CSS color, #RRGGBB, and stores its integer value</span></div>
-<div class="line">  <span class="keyword">auto</span> operator=(std::string_view css)<span class="keyword"> const</span></div>
+<div class="line">  <span class="keyword">auto</span> <a class="code hl_function" href="structrbr_1_1as__keyword.html#a7d21736fcf818bb31de56e5454b7bea3">operator=</a>(std::string_view css)<span class="keyword"> const</span></div>
 <div class="line"><span class="keyword">  </span>{</div>
 <div class="line">    std::uint32_t value = 0;</div>
 <div class="line">    std::from_chars(css.data() + 1, css.data() + css.size(), value, 16);</div>
-<div class="line">    <span class="keywordflow">return</span> <a class="code hl_struct" href="structrbr_1_1option.html">rbr::option&lt;color_keyword, std::uint32_t&gt;</a>{value};</div>
+<div class="line">    <span class="keywordflow">return</span> rbr::option&lt;color_keyword, std::uint32_t&gt;{value};</div>
 <div class="line">  }</div>
 <div class="line">};</div>
 <div class="line"> </div>
@@ -297,17 +297,17 @@ Assignment</h2>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(color = 0xFF0000);</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(color = 0xFF0000);</div>
 <div class="line">}</div>
-</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>A default value, <span class="tt">k | v</span>, does not go through this <span class="tt">operator=</span>: only <span class="tt">check</span> restricts it.</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="custom-display"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="custom-display"></a>
 Display</h2>
-<p>A keyword class changes its line in the output of a <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> by one of two members:</p>
+<p>A keyword class changes its line in the output of an <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> by one of two members:</p>
 <ul>
-<li><span class="tt">identifier</span>, a static member such as a <span class="tt">std::string_view</span>, which replaces the class name and its brackets.</li>
-<li><span class="tt">display</span>, which takes the stream and the value, writes the line, and returns the stream. <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> adds the final newline.</li>
+<li><span class="tt">name</span>, a static member function such as <span class="tt">static void name(std::ostream&amp; os)</span>, which writes the name of the keyword in place of the class name and its brackets.</li>
+<li><span class="tt">display</span>, a member function such as <span class="tt">void display(std::ostream&amp; os, V v) const</span>, called on an instance of the class, which writes the whole line for the stored value <span class="tt">v</span> of type <span class="tt">V</span>. <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> adds the final newline.</li>
 </ul>
-<p>With its member <span class="tt">display</span>, the keyword <span class="tt">color</span> writes its value back as a CSS color, <span class="tt">color: #FF0000</span>:</p>
+<p>When the class defines both, <span class="tt">display</span> writes the line and <span class="tt">name</span> is not called.</p>
+<p>With its member <span class="tt">display</span>, the keyword <span class="tt">color</span> writes its value back as a CSS color, as in <span class="tt">color: #FF0000</span>:</p>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;charconv&gt;</span></div>
@@ -328,11 +328,11 @@ Display</h2>
 <div class="line">  }</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Writes the value back as a CSS color</span></div>
-<div class="line">  std::ostream&amp; display(std::ostream&amp; os, std::uint32_t v)<span class="keyword"> const</span></div>
+<div class="line">  <span class="keywordtype">void</span> display(std::ostream&amp; os, std::uint32_t v)<span class="keyword"> const</span></div>
 <div class="line"><span class="keyword">  </span>{</div>
 <div class="line">    std::ostringstream css;</div>
 <div class="line">    css &lt;&lt; std::hex &lt;&lt; std::uppercase &lt;&lt; std::setw(6) &lt;&lt; std::setfill(<span class="charliteral">&#39;0&#39;</span>) &lt;&lt; v;</div>
-<div class="line">    <span class="keywordflow">return</span> os &lt;&lt; <span class="stringliteral">&quot;color: #&quot;</span> &lt;&lt; css.str();</div>
+<div class="line">    os &lt;&lt; <span class="stringliteral">&quot;color: #&quot;</span> &lt;&lt; css.str();</div>
 <div class="line">  }</div>
 <div class="line">};</div>
 <div class="line"> </div>
@@ -340,13 +340,13 @@ Display</h2>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(color = <span class="stringliteral">&quot;#FF0000&quot;</span>);</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(color = <span class="stringliteral">&quot;#FF0000&quot;</span>);</div>
 <div class="line">}</div>
 </div><!-- fragment --><div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="tutorial.html" title="Named Parameters">Named Parameters</a>  </td><td class="markdownTableBodyRight"></td></tr>
+<td class="markdownTableBodyLeft"><a class="el" href="tutorial.html" title="Named Parameters">Named Parameters</a>  </td><td class="markdownTableBodyRight"><a class="el" href="compile-time.html" title="Compile-Time Cost">Compile-Time Cost</a>  </td></tr>
 </table>
 </div><div class="section_buttons"></div> </div></div><!-- contents -->
 </div><!-- PageDoc -->

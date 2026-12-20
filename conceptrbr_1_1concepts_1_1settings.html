@@ -138,10 +138,12 @@ $(function(){initNavTree('conceptrbr_1_1concepts_1_1settings.html','',''); });
   <div class="headertitle"><div class="title">rbr::concepts::settings Concept Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><code>#include &lt;raberu/raberu.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Type that groups options. </p>
 <p><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> satisfies this concept.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Example:</h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
@@ -162,12 +164,12 @@ Example:</h2>
 <div class="line">  check_contains(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;malus&quot;</span>_kw = 3.5));</div>
 <div class="line">  check_contains(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;malus&quot;</span>_kw = 6.5, <span class="stringliteral">&quot;value&quot;</span>_kw = 17));</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
-<div class="ttc" id="astructrbr_1_1settings_html"><div class="ttname"><a href="structrbr_1_1settings.html">rbr::settings</a></div><div class="ttdoc">Group of options.</div><div class="ttdef"><b>Definition</b> settings.hpp:61</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
+<div class="ttc" id="astructrbr_1_1settings_html"><div class="ttname"><a href="structrbr_1_1settings.html">rbr::settings</a></div><div class="ttdoc">Group of options.</div><div class="ttdef"><b>Definition</b> raberu.hpp:890</div></div>
 </div><!-- fragment --> </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> S&gt;</div>
-<div class="line">  <span class="keyword">concept </span><a class="code hl_concept" href="conceptrbr_1_1concepts_1_1settings.html">settings</a> = <span class="keyword">requires</span>(S <span class="keyword">const</span>&amp; s) { <span class="keyword">typename</span> S::rbr_settings; }</div>
-<div class="ttc" id="aconceptrbr_1_1concepts_1_1settings_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1settings.html">rbr::concepts::settings</a></div><div class="ttdoc">Type that groups options.</div><div class="ttdef"><b>Definition</b> concepts.hpp:58</div></div>
+<div class="line">  <span class="keyword">concept </span><a class="code hl_concept" href="conceptrbr_1_1concepts_1_1settings.html">settings</a> = <span class="keyword">requires</span> { <span class="keyword">typename</span> std::remove_cvref_t&lt;S&gt;::rbr_settings; }</div>
+<div class="ttc" id="aconceptrbr_1_1concepts_1_1settings_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1settings.html">rbr::concepts::settings</a></div><div class="ttdoc">Type that groups options.</div><div class="ttdef"><b>Definition</b> raberu.hpp:235</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

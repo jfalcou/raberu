@@ -173,10 +173,9 @@ template&lt;<a class="el" href="structrbr_1_1literals_1_1str.html">str</a> ID&gt
   </tr>
 </table>
 </div><div class="memdoc">
-<p>The result is passed to <a class="el" href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::keyword</a> or <a class="el" href="group__raberu__flag.html#ga60fda926872a208eda660f2640179f46">rbr::flag</a>.</p>
-<p>The string has at most <span class="tt">RBR_MAX_LITERAL_SIZE - 1</span> characters, 31 by default. To raise the limit, define <span class="tt">RBR_MAX_LITERAL_SIZE</span> before the first include of the library.</p>
+<p>The result is passed to <a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a> or <a class="el" href="structrbr_1_1flag.html" title="Keyword whose value is its presence.">rbr::flag</a>.</p>
 <dl class="section return"><dt>Returns</dt><dd>An <a class="el" href="structrbr_1_1id__.html" title="Keyword identifier made of a string.">rbr::id_</a> made of the string</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 Example:</h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
@@ -186,16 +185,18 @@ Example:</h2>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// The identifier names a keyword restricted to floating-point types</span></div>
-<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> opacity = <a class="code hl_function" href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::keyword&lt;std::is_floating_point&gt;</a>(<span class="stringliteral">&quot;opacity&quot;</span>_id);</div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> opacity =</div>
+<div class="line">  <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;opacity&quot;</span>_id, <a class="code hl_variable" href="group__raberu__if__.html#ga85824b280b25c2643d22c7c99a83192a">rbr::if_&lt;std::is_floating_point&gt;</a>);</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> window = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(opacity = 0.5);</div>
+<div class="line">  <span class="keyword">auto</span> window = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(opacity = 0.5);</div>
 <div class="line">  std::cout &lt;&lt; window[opacity] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__raberu__keyword_html_ga111cd0aae8b0ddc48b0682cb57be4601"><div class="ttname"><a href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::any_keyword::keyword</a></div><div class="ttdeci">constexpr any_keyword&lt; ID &gt; keyword(ID id) noexcept</div><div class="ttdef"><b>Definition</b> keywords.hpp:415</div></div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
-<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="agroup__raberu__if___html_ga85824b280b25c2643d22c7c99a83192a"><div class="ttname"><a href="group__raberu__if__.html#ga85824b280b25c2643d22c7c99a83192a">rbr::if_</a></div><div class="ttdeci">constexpr if_t&lt; Trait &gt; if_</div><div class="ttdef"><b>Definition</b> raberu.hpp:418</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
+<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="astructrbr_1_1keyword_html"><div class="ttname"><a href="structrbr_1_1keyword.html">rbr::keyword</a></div><div class="ttdoc">Keyword made of an identifier.</div><div class="ttdef"><b>Definition</b> raberu.hpp:682</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

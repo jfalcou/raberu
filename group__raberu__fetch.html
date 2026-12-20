@@ -145,34 +145,32 @@ $(function(){initNavTree('group__raberu__fetch.html','',''); });
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:gab9ee73c2f143fc87e4f572624d671f29" id="r_gab9ee73c2f143fc87e4f572624d671f29"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword K, concepts::option... Os&gt; </td></tr>
-<tr class="memitem:gab9ee73c2f143fc87e4f572624d671f29 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#gab9ee73c2f143fc87e4f572624d671f29">rbr::fetch</a> (K const &amp;k, Os const &amp;... os)</td></tr>
-<tr class="memitem:ga728a418a00e14abba03b4924d897f200" id="r_ga728a418a00e14abba03b4924d897f200"><td class="memTemplParams" colspan="2">template&lt;typename K, concepts::settings Settings&gt; </td></tr>
-<tr class="memitem:ga728a418a00e14abba03b4924d897f200 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#ga728a418a00e14abba03b4924d897f200">rbr::fetch</a> (K const &amp;k, Settings const &amp;opts)</td></tr>
-<tr class="memitem:ga1fcfa44191016fc6588ed35ffeb652cc" id="r_ga1fcfa44191016fc6588ed35ffeb652cc"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword K, typename V, concepts::option... Os&gt; </td></tr>
-<tr class="memitem:ga1fcfa44191016fc6588ed35ffeb652cc template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#ga1fcfa44191016fc6588ed35ffeb652cc">rbr::fetch</a> (raberu_implementation_defined const &amp;k, Os const &amp;... os)</td></tr>
+<tr class="memitem:gafeb7bcc45bac27f10967ce34747419fc" id="r_gafeb7bcc45bac27f10967ce34747419fc"><td class="memTemplParams" colspan="2">template&lt;typename K, concepts::option... Os&gt; </td></tr>
+<tr class="memitem:gafeb7bcc45bac27f10967ce34747419fc template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a> (K const &amp;k, Os const &amp;... os) -&gt; raberu_implementation_defined</td></tr>
+<tr class="memitem:ga9a7e5340a548f9f70d5806f6c4706e38" id="r_ga9a7e5340a548f9f70d5806f6c4706e38"><td class="memTemplParams" colspan="2">template&lt;typename K, typename... Os&gt; </td></tr>
+<tr class="memitem:ga9a7e5340a548f9f70d5806f6c4706e38 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#ga9a7e5340a548f9f70d5806f6c4706e38">rbr::fetch</a> (K const &amp;k, <a class="el" href="structrbr_1_1settings.html">settings</a>&lt; Os... &gt; const &amp;s)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="gab9ee73c2f143fc87e4f572624d671f29" name="gab9ee73c2f143fc87e4f572624d671f29"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gab9ee73c2f143fc87e4f572624d671f29">&#9670;&#160;</a></span>fetch() <span class="overload">[1/3]</span></h2>
+<a id="gafeb7bcc45bac27f10967ce34747419fc" name="gafeb7bcc45bac27f10967ce34747419fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafeb7bcc45bac27f10967ce34747419fc">&#9670;&#160;</a></span>fetch() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;concepts::keyword K, concepts::option... Os&gt; </div>
+template&lt;typename K, concepts::option... Os&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">decltype(auto) rbr::fetch </td>
+          <td class="memname">auto rbr::fetch </td>
           <td>(</td>
           <td class="paramtype">K const &amp;</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Os const &amp;...</td>          <td class="paramname"><span class="paramname"><em>os</em></span>&#160;)</td>
+          <td class="paramtype">Os const &amp;...</td>          <td class="paramname"><span class="paramname"><em>os</em></span>&#160;) -&gt; raberu_implementation_defined</td>
         </tr>
       </table>
   </td>
@@ -181,35 +179,28 @@ template&lt;concepts::keyword K, concepts::option... Os&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>The result is the value bound to <span class="tt">k</span> among <span class="tt">os</span>. If <span class="tt">os</span> has no such value, the result is:</p>
-<ul>
-<li>the value <span class="tt">v</span> for a keyword with a default value, <span class="tt">k | v</span>,</li>
-<li>the result of <span class="tt">f()</span> for a keyword with a default function, <span class="tt">k | <a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call(f)</a></span>,</li>
-<li><span class="tt">false</span> for a flag without a default,</li>
-<li>an instance of <a class="el" href="structrbr_1_1unknown__key.html" title="Result of the lookup of a keyword without a value.">rbr::unknown_key</a> for any other keyword.</li>
-</ul>
-<p>The result is returned by value.</p>
+<p>Reads the value of <span class="tt">k</span> by the <span class="tt">operator[]</span> of an <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> made of the options <span class="tt">os</span>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">k</td><td>Keyword to look for </td></tr>
+    <tr><td class="paramname">k</td><td>Keyword to look for, with a default or without </td></tr>
     <tr><td class="paramname">os</td><td>Options to inspect </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The value bound to <span class="tt">k</span>, or the result given above.</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+<dl class="section return"><dt>Returns</dt><dd>The result of that <span class="tt">operator[]</span>, as a copy of the value, or as a reference when the stored type or the default is one.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 Helper Types</h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacerbr_1_1result.html">rbr::result</a></div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">auto</span> Keyword, <span class="keyword">typename</span>... Sources&gt; <span class="keyword">struct </span><a class="code hl_function" href="#gab9ee73c2f143fc87e4f572624d671f29">fetch</a>;</div>
+<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">auto</span> Keyword, <span class="keyword">typename</span>... Sources&gt; <span class="keyword">struct </span><a class="code hl_function" href="#gafeb7bcc45bac27f10967ce34747419fc">fetch</a>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">auto</span> Keyword, <span class="keyword">typename</span>... Sources&gt;</div>
-<div class="line">  <span class="keyword">using </span>fetch_t = <span class="keyword">typename</span> <a class="code hl_function" href="#gab9ee73c2f143fc87e4f572624d671f29">fetch</a>&lt;Keyword,Sources...&gt;::type;</div>
+<div class="line">  <span class="keyword">using </span>fetch_t = <span class="keyword">typename</span> <a class="code hl_function" href="#gafeb7bcc45bac27f10967ce34747419fc">fetch</a>&lt;Keyword, Sources...&gt;::type;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__raberu__fetch_html_gab9ee73c2f143fc87e4f572624d671f29"><div class="ttname"><a href="#gab9ee73c2f143fc87e4f572624d671f29">rbr::fetch</a></div><div class="ttdeci">constexpr decltype(auto) fetch(K const &amp;k, Os const &amp;... os)</div><div class="ttdef"><b>Definition</b> fetch.hpp:49</div></div>
-<div class="ttc" id="anamespacerbr_1_1result_html"><div class="ttname"><a href="namespacerbr_1_1result.html">rbr::result</a></div><div class="ttdoc">Result types of the RABERU functions.</div><div class="ttdef"><b>Definition</b> drop.hpp:73</div></div>
-</div><!-- fragment --><p><span class="tt">fetch_t&lt;Keyword, Sources...&gt;</span> is the result type of <a class="el" href="#gab9ee73c2f143fc87e4f572624d671f29">rbr::fetch</a>. <span class="tt">Keyword</span> is the keyword itself, and <span class="tt">Sources</span> is a <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> or a list of options.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<div class="ttc" id="agroup__raberu__fetch_html_gafeb7bcc45bac27f10967ce34747419fc"><div class="ttname"><a href="#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a></div><div class="ttdeci">constexpr auto fetch(K const &amp;k, Os const &amp;... os) -&gt; raberu_implementation_defined</div><div class="ttdef"><b>Definition</b> raberu.hpp:1086</div></div>
+<div class="ttc" id="anamespacerbr_1_1result_html"><div class="ttname"><a href="namespacerbr_1_1result.html">rbr::result</a></div><div class="ttdoc">Result types of the RABERU functions.</div></div>
+</div><!-- fragment --><p><span class="tt">fetch_t&lt;Keyword, Sources...&gt;</span> is the result type of <a class="el" href="#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a> on a list of options. <span class="tt">Keyword</span> is the keyword, with a default or without, and <span class="tt">Sources</span> is an <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> or a list of options.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 Example:</h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
@@ -221,33 +212,32 @@ Example:</h2>
 <div class="line"> </div>
 <div class="line">  <span class="keywordtype">int</span> i = 77;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a> = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl);</div>
+<div class="line">  <span class="keyword">auto</span> options = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl);</div>
 <div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="#gab9ee73c2f143fc87e4f572624d671f29">rbr::fetch</a>(<span class="stringliteral">&quot;transparent&quot;</span>_fl, <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="#gab9ee73c2f143fc87e4f572624d671f29">rbr::fetch</a>(<span class="stringliteral">&quot;size&quot;</span>_kw, <span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="#gab9ee73c2f143fc87e4f572624d671f29">rbr::fetch</a>(<span class="stringliteral">&quot;value&quot;</span>_kw | 13.37, <span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl)</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a>(<span class="stringliteral">&quot;transparent&quot;</span>_fl, options) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a>(<span class="stringliteral">&quot;size&quot;</span>_kw, <span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a>(<span class="stringliteral">&quot;value&quot;</span>_kw | 13.37, <span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl)</div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="#gab9ee73c2f143fc87e4f572624d671f29">rbr::fetch</a>(<span class="stringliteral">&quot;value&quot;</span>_kw | 13.37, <a class="code hl_function" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">values</a>) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="#gab9ee73c2f143fc87e4f572624d671f29">rbr::fetch</a>(<span class="stringliteral">&quot;modal&quot;</span>_fl | <a class="code hl_struct" href="structrbr_1_1call.html">rbr::call</a>([&amp;i]() { <span class="keywordflow">return</span> i++; }),</div>
-<div class="line">                          <span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl)</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a>(<span class="stringliteral">&quot;value&quot;</span>_kw | 13.37, options) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a>(</div>
+<div class="line">                 <span class="stringliteral">&quot;modal&quot;</span>_fl | [&amp;i](<span class="keyword">auto</span> <span class="keyword">const</span>&amp;) { <span class="keywordflow">return</span> i++; }, <span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL,</div>
+<div class="line">                 <span class="stringliteral">&quot;transparent&quot;</span>_fl)</div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;\n\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;i = &quot;</span> &lt;&lt; i &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__raberu__values_html_ga3f22cab5c8d14abf79568a123cdc4dfd"><div class="ttname"><a href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">rbr::values</a></div><div class="ttdeci">constexpr auto values(rbr::settings&lt; Opts... &gt; const &amp;s)</div><div class="ttdef"><b>Definition</b> keys_values.hpp:94</div></div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
-<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
-<div class="ttc" id="astructrbr_1_1call_html"><div class="ttname"><a href="structrbr_1_1call.html">rbr::call</a></div><div class="ttdoc">Wrapper of a function that computes the default value of a keyword.</div><div class="ttdef"><b>Definition</b> keywords.hpp:39</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
+<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="ga728a418a00e14abba03b4924d897f200" name="ga728a418a00e14abba03b4924d897f200"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga728a418a00e14abba03b4924d897f200">&#9670;&#160;</a></span>fetch() <span class="overload">[2/3]</span></h2>
+<a id="ga9a7e5340a548f9f70d5806f6c4706e38" name="ga9a7e5340a548f9f70d5806f6c4706e38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9a7e5340a548f9f70d5806f6c4706e38">&#9670;&#160;</a></span>fetch() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename K, concepts::settings Settings&gt; </div>
+template&lt;typename K, typename... Os&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -260,7 +250,7 @@ template&lt;typename K, concepts::settings Settings&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Settings const &amp;</td>          <td class="paramname"><span class="paramname"><em>opts</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structrbr_1_1settings.html">settings</a>&lt; Os... &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -269,39 +259,7 @@ template&lt;typename K, concepts::settings Settings&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Returns the value of <span class="tt">k</span> in the options of <span class="tt">opts</span>, where <span class="tt">k</span> has a default or none. </p>
-
-</div>
-</div>
-<a id="ga1fcfa44191016fc6588ed35ffeb652cc" name="ga1fcfa44191016fc6588ed35ffeb652cc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga1fcfa44191016fc6588ed35ffeb652cc">&#9670;&#160;</a></span>fetch() <span class="overload">[3/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;concepts::keyword K, typename V, concepts::option... Os&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">decltype(auto) rbr::fetch </td>
-          <td>(</td>
-          <td class="paramtype">raberu_implementation_defined const &amp;</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Os const &amp;...</td>          <td class="paramname"><span class="paramname"><em>os</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Returns the value of <span class="tt">k</span> in <span class="tt">os</span>, where <span class="tt">k</span> has a default, <span class="tt">k | v</span> or <span class="tt">k | <a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call(f)</a></span>. </p>
+<p>Returns <span class="tt">s[k]</span>. </p>
 
 </div>
 </div>

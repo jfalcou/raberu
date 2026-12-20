@@ -138,10 +138,12 @@ $(function(){initNavTree('conceptrbr_1_1concepts_1_1option.html','',''); });
   <div class="headertitle"><div class="title">rbr::concepts::option Concept Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><code>#include &lt;raberu/raberu.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Type that binds a keyword to a value. </p>
-<p><a class="el" href="structrbr_1_1option.html" title="Value bound to a keyword.">rbr::option</a> satisfies this concept, and so does <a class="el" href="structrbr_1_1flag__keyword.html" title="Keyword whose value is its presence.">rbr::flag_keyword</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<p><a class="el" href="structrbr_1_1option.html" title="Value bound to a keyword.">rbr::option</a> satisfies this concept, and so does <a class="el" href="structrbr_1_1flag.html" title="Keyword whose value is its presence.">rbr::flag</a>. An <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> does not, even though it derives from its options.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Example:</h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
@@ -152,7 +154,7 @@ Example:</h2>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> params = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(p0, p1);</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> params = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(p0, p1);</div>
 <div class="line">  <span class="keywordflow">return</span> std::string(params[<span class="stringliteral">&quot;replication&quot;</span>_kw], params[<span class="stringliteral">&quot;letter&quot;</span>_kw]);</div>
 <div class="line">}</div>
 <div class="line"> </div>
@@ -163,16 +165,13 @@ Example:</h2>
 <div class="line">  std::cout &lt;&lt; replicate(<span class="stringliteral">&quot;replication&quot;</span>_kw = 9, <span class="stringliteral">&quot;letter&quot;</span>_kw = <span class="charliteral">&#39;z&#39;</span>) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; replicate(<span class="stringliteral">&quot;letter&quot;</span>_kw = <span class="charliteral">&#39;!&#39;</span>, <span class="stringliteral">&quot;replication&quot;</span>_kw = 3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptrbr_1_1concepts_1_1option_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a></div><div class="ttdoc">Type that binds a keyword to a value.</div><div class="ttdef"><b>Definition</b> concepts.hpp:43</div></div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
-<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="aconceptrbr_1_1concepts_1_1option_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a></div><div class="ttdoc">Type that binds a keyword to a value.</div><div class="ttdef"><b>Definition</b> raberu.hpp:212</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
+<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
 </div><!-- fragment --> </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> O&gt;</div>
-<div class="line">  <span class="keyword">concept </span><a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">option</a> = <span class="keyword">requires</span>(O <span class="keyword">const</span>&amp; o) {</div>
-<div class="line">    {</div>
-<div class="line">      o(<span class="keyword">typename</span> std::remove_cvref_t&lt;O&gt;::keyword_type{})</div>
-<div class="line">    } -&gt; stdfix::same_as&lt;typename std::remove_cvref_t&lt;O&gt;::stored_value_type&gt;;</div>
-<div class="line">  }</div>
+<div class="line">  <span class="keyword">concept </span><a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">option</a> = <span class="keyword">requires</span> { <span class="keyword">typename</span> std::remove_cvref_t&lt;O&gt;::rbr_option; } &amp;&amp;</div>
+<div class="line">                   !<span class="keyword">requires</span> { <span class="keyword">typename</span> std::remove_cvref_t&lt;O&gt;::rbr_settings; }</div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

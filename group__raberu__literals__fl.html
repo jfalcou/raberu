@@ -141,7 +141,7 @@ $(function(){initNavTree('group__raberu__literals__fl.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Forms an instance of <a class="el" href="structrbr_1_1flag__keyword.html" title="Keyword whose value is its presence.">rbr::flag_keyword</a> from a string literal. </p>
+<div class="textblock"><p>Forms an instance of <a class="el" href="structrbr_1_1flag.html" title="Keyword whose value is its presence.">rbr::flag</a> from a string literal. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -173,9 +173,8 @@ template&lt;<a class="el" href="structrbr_1_1literals_1_1str.html">str</a> ID&gt
   </tr>
 </table>
 </div><div class="memdoc">
-<p>The string has at most <span class="tt">RBR_MAX_LITERAL_SIZE - 1</span> characters, 31 by default. To raise the limit, define <span class="tt">RBR_MAX_LITERAL_SIZE</span> before the first include of the library.</p>
-<dl class="section return"><dt>Returns</dt><dd>An <a class="el" href="structrbr_1_1flag__keyword.html" title="Keyword whose value is its presence.">rbr::flag_keyword</a> whose identifier is the string</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+<dl class="section return"><dt>Returns</dt><dd>An <a class="el" href="structrbr_1_1flag.html" title="Keyword whose value is its presence.">rbr::flag</a> whose identifier is the string</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 Example:</h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
@@ -186,12 +185,12 @@ Example:</h2>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// The flag is set by its presence in the settings</span></div>
-<div class="line">  <span class="keyword">auto</span> window = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(<span class="stringliteral">&quot;modal&quot;</span>_fl);</div>
+<div class="line">  <span class="keyword">auto</span> window = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(<span class="stringliteral">&quot;modal&quot;</span>_fl);</div>
 <div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; window[<span class="stringliteral">&quot;modal&quot;</span>_fl] &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; window[<span class="stringliteral">&quot;resizable&quot;</span>_fl]</div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
-<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
+<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

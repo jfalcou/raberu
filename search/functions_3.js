@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['fetch_0',['fetch',['../group__raberu__fetch.html#gab9ee73c2f143fc87e4f572624d671f29',1,'rbr::fetch(K const &amp;k, Os const &amp;... os)'],['../group__raberu__fetch.html#ga1fcfa44191016fc6588ed35ffeb652cc',1,'rbr::fetch(raberu_implementation_defined const &amp;k, Os const &amp;... os)'],['../group__raberu__fetch.html#ga728a418a00e14abba03b4924d897f200',1,'rbr::fetch(K const &amp;k, Settings const &amp;opts)']]],
-  ['flag_1',['flag',['../group__raberu__flag.html#ga60fda926872a208eda660f2640179f46',1,'rbr']]]
+  ['fetch_0',['fetch',['../group__raberu__fetch.html#gafeb7bcc45bac27f10967ce34747419fc',1,'rbr::fetch(K const &amp;k, Os const &amp;... os) -&gt; raberu_implementation_defined'],['../group__raberu__fetch.html#ga9a7e5340a548f9f70d5806f6c4706e38',1,'rbr::fetch(K const &amp;k, settings&lt; Os... &gt; const &amp;s)']]],
+  ['flag_1',['flag',['../structrbr_1_1flag.html#a0c0431f1e900b1ad480fa3f7aae3c109',1,'rbr::flag::flag() noexcept=default'],['../structrbr_1_1flag.html#adfa99e1fc0a2f6767cc9d55bbe3584d0',1,'rbr::flag::flag(ID const &amp;) noexcept']]]
 ];

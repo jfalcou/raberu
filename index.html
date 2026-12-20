@@ -140,7 +140,7 @@ $(function(){initNavTree('index.html','',''); });
 <div class="contents">
 <div class="textblock"><p><b>RABERU</b> is a C++20 library for functions with named parameters, which a call passes in any order. It provides:</p>
 <ul>
-<li>keywords, created by the literals <span class="tt">_kw</span> and <span class="tt">_fl</span>, the functions <a class="el" href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::keyword</a> and <a class="el" href="group__raberu__flag.html#ga60fda926872a208eda660f2640179f46">rbr::flag</a>, or a class derived from <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a>.</li>
+<li>keywords, created by the literals <span class="tt">_kw</span> and <span class="tt">_fl</span>, the classes <a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a> and <a class="el" href="structrbr_1_1flag.html" title="Keyword whose value is its presence.">rbr::flag</a>, or a class derived from <a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a>.</li>
 <li><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>, which gathers the options of a call and reads them by keyword.</li>
 <li>keywords, options, and settings usable in constant expressions.</li>
 </ul>
@@ -155,7 +155,7 @@ Example</h1>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> params = <a class="code hl_function" href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a>(p0, p1);</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> params = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(p0, p1);</div>
 <div class="line">  <span class="keywordflow">return</span> std::string(params[<span class="stringliteral">&quot;replication&quot;</span>_kw], params[<span class="stringliteral">&quot;letter&quot;</span>_kw]);</div>
 <div class="line">}</div>
 <div class="line"> </div>
@@ -166,15 +166,16 @@ Example</h1>
 <div class="line">  std::cout &lt;&lt; replicate(<span class="stringliteral">&quot;replication&quot;</span>_kw = 9, <span class="stringliteral">&quot;letter&quot;</span>_kw = <span class="charliteral">&#39;z&#39;</span>) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; replicate(<span class="stringliteral">&quot;letter&quot;</span>_kw = <span class="charliteral">&#39;!&#39;</span>, <span class="stringliteral">&quot;replication&quot;</span>_kw = 3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptrbr_1_1concepts_1_1option_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a></div><div class="ttdoc">Type that binds a keyword to a value.</div><div class="ttdef"><b>Definition</b> concepts.hpp:43</div></div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div><div class="ttdef"><b>Definition</b> keywords.hpp:456</div></div>
-<div class="ttc" id="anamespacerbr_html_ae9bbf50288a429ab1d6048bdb85493e0"><div class="ttname"><a href="namespacerbr.html#ae9bbf50288a429ab1d6048bdb85493e0">rbr::settings</a></div><div class="ttdeci">settings(Opts const &amp;... opts) -&gt; settings&lt; Opts... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
+<div class="ttc" id="aconceptrbr_1_1concepts_1_1option_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a></div><div class="ttdoc">Type that binds a keyword to a value.</div><div class="ttdef"><b>Definition</b> raberu.hpp:212</div></div>
+<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
+<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
 Documentation</h1>
 <ul>
 <li><a class="el" href="setup.html" title="Setup">Setup</a></li>
 <li><a class="el" href="tutorial.html" title="Named Parameters">Named Parameters</a></li>
 <li><a class="el" href="custom.html" title="Custom Keywords">Custom Keywords</a></li>
+<li><a class="el" href="compile-time.html" title="Compile-Time Cost">Compile-Time Cost</a></li>
 <li><a class="el" href="group__raberu__main.html" title="Main RABERU components">Main API</a></li>
 <li><a class="el" href="changelog.html" title="Change Log">Changelog</a></li>
 </ul>

@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['typed_5fkeyword_0',['typed_keyword',['../structrbr_1_1typed__keyword.html',1,'rbr']]],
-  ['types_1',['types',['../structrbr_1_1types.html',1,'rbr']]]
+  ['only_5ft_0',['only_t',['../structrbr_1_1only__t.html',1,'rbr']]],
+  ['option_1',['option',['../structrbr_1_1option.html',1,'rbr']]]
 ];

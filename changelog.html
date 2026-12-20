@@ -139,13 +139,41 @@ $(function(){initNavTree('changelog.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2raberu_2raberu_2doc_2changelog"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
 Upcoming version</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
 Breaking Changes</h2>
 <ul>
-<li>Make the one-argument constructors of <span class="tt"><a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call</a></span> and <span class="tt"><a class="el" href="structrbr_1_1flag__keyword.html" title="Keyword whose value is its presence.">rbr::flag_keyword</a></span> explicit (<a href="https://github.com/jfalcou/raberu/pull/76">#76</a>)</li>
-<li>Check the result type of the function given to <span class="tt"><a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call</a></span> against the type a keyword accepts</li>
+<li>Make the one-argument constructors of <span class="tt"><a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call</a></span> and <span class="tt">rbr::flag_keyword</span> explicit (<a href="https://github.com/jfalcou/raberu/pull/76">#76</a>)</li>
+<li>Check the result type of the function given to <span class="tt"><a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call</a></span> against the type a keyword accepts (<a href="https://github.com/jfalcou/raberu/pull/78">#78</a>)</li>
+<li>Replace <span class="tt">rbr::any_keyword</span>, <span class="tt">rbr::checked_keyword</span>, <span class="tt">rbr::typed_keyword</span>, and <span class="tt">rbr::flag_keyword</span> by the classes <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a></span> and <span class="tt"><a class="el" href="structrbr_1_1flag.html" title="Keyword whose value is its presence.">rbr::flag</a></span></li>
+<li>Restrict a keyword by <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>(id, <a class="el" href="group__raberu__only.html#ga60a85cc46fba7980a2fb6fd7dabba755">rbr::only</a>&lt;T&gt;)</span> or <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>(id, <a class="el" href="group__raberu__if__.html#ga85824b280b25c2643d22c7c99a83192a">rbr::if_</a>&lt;Trait&gt;)</span>, in place of a template argument of <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a></span></li>
+<li>Refuse a value assigned to a flag</li>
+<li>Pass to <span class="tt">check</span> the type the option stores, without the reference and the qualifiers of a variable</li>
+<li>Return a reference to the stored value from <span class="tt">rbr::settings::operator[]</span>, and from <span class="tt"><a class="el" href="group__raberu__fetch.html#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a></span> on a <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a></span></li>
+<li>Rename the member <span class="tt">contents</span> of <span class="tt"><a class="el" href="structrbr_1_1option.html" title="Value bound to a keyword.">rbr::option</a></span> to <span class="tt">value</span>, and its type <span class="tt">stored_value_type</span> to <span class="tt">value_type</span></li>
+<li>Make <span class="tt"><a class="el" href="structrbr_1_1literals_1_1str.html" title="String usable as a template argument.">rbr::literals::str</a></span> a template on the number of characters, with <span class="tt">data()</span> in place of <span class="tt">value()</span></li>
+<li>Write the name of a custom keyword by its static member function <span class="tt">name</span>, in place of its member <span class="tt">identifier</span></li>
+<li>Remove the call of a keyword on options, <span class="tt">k(options...)</span>, which <span class="tt">rbr::fetch(k, options...)</span> replaces</li>
+<li>Include <span class="tt">&lt;cstddef&gt;</span> and <span class="tt">&lt;type_traits&gt;</span> alone, without <span class="tt">&lt;ostream&gt;</span></li>
+<li>Remove the members <span class="tt">accept</span>, <span class="tt">accept_default</span>, and <span class="tt">show</span> of the keywords, which only <b>RABERU</b> called</li>
+<li>Convert the default of <span class="tt">k | v</span> by the custom <span class="tt">operator=</span> of the keyword when it accepts <span class="tt">v</span></li>
+<li>Ship <b>RABERU</b> as the single header <span class="tt">raberu/raberu.hpp</span>, and stop updating the branch <span class="tt">standalone</span></li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+Features</h2>
+<ul>
+<li>Compute a default value by a function object called with the settings, <span class="tt">k | f</span>, which replaces the deprecated <span class="tt"><a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call</a></span></li>
+<li>Store a reference for <span class="tt">std::ref(x)</span> and <span class="tt">std::cref(x)</span></li>
+<li>Accept names of any length in <span class="tt">_kw</span>, <span class="tt">_fl</span>, and <span class="tt">_id</span>, and remove <span class="tt">RBR_MAX_LITERAL_SIZE</span></li>
+<li>Add the concept <span class="tt"><a class="el" href="conceptrbr_1_1concepts_1_1flag.html" title="Keyword whose value is its presence.">rbr::concepts::flag</a></span></li>
+<li>Add the check <span class="tt"><a class="el" href="group__raberu__like.html#gaa5f7f78e51359561696c33d89c008c85">rbr::like</a>&lt;T&gt;</span>, which accepts a <span class="tt">T</span> and the references to it</li>
+<li>Add <span class="tt"><a class="el" href="group__raberu__apply.html#ga687595afa184e9b1516635eb08f85206">rbr::apply</a></span>, which calls a function with the options of a <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a></span></li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+Compile Time</h2>
+<ul>
+<li>Reduce the compile time and the memory of the code that uses <b>RABERU</b></li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
 Fixes</h2>
@@ -158,17 +186,17 @@ Version 2.0 - Past Prologue</h1>
 Breaking Changes</h2>
 <ul>
 <li>Move the header to <span class="tt">&lt;raberu/raberu.hpp&gt;</span>, require CMake 3.22, and fetch copacabana at the configuration (<a href="https://github.com/jfalcou/raberu/pull/23">#23</a>)</li>
-<li>Take the checker of <span class="tt"><a class="el" href="structrbr_1_1checked__keyword.html" title="Keyword that accepts the values whose type satisfies a predicate.">rbr::checked_keyword</a></span> and <span class="tt"><a class="el" href="group__raberu__keyword.html#ga111cd0aae8b0ddc48b0682cb57be4601">rbr::keyword</a></span> as a template with one type parameter and a member <span class="tt">value</span>, and remove <span class="tt">rbr::concepts::type_checker</span> (<a href="https://github.com/jfalcou/raberu/pull/12">#12</a>)</li>
+<li>Take the checker of <span class="tt">rbr::checked_keyword</span> and <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a></span> as a template with one type parameter and a member <span class="tt">value</span>, and remove <span class="tt">rbr::concepts::type_checker</span> (<a href="https://github.com/jfalcou/raberu/pull/12">#12</a>)</li>
 <li>Limit the names given to <span class="tt">_kw</span>, <span class="tt">_fl</span>, and <span class="tt">_id</span> to 31 characters, one less than the macro <span class="tt">RBR_MAX_LITERAL_SIZE</span>, and replace <span class="tt">rbr::literals::str_&lt;N&gt;</span> by <span class="tt"><a class="el" href="structrbr_1_1literals_1_1str.html" title="String usable as a template argument.">rbr::literals::str</a></span> (<a href="https://github.com/jfalcou/raberu/pull/21">#21</a>)</li>
-<li>Return a <span class="tt">bool</span> from <span class="tt"><a class="el" href="structrbr_1_1settings.html#a7a99be5f170a42c9af2ce44ab368fe8a" title="Checks whether the settings have an option of a keyword.">rbr::settings::contains</a></span>, and store the value of a flag as a <span class="tt">bool</span>, in place of a <span class="tt">std::bool_constant</span> (<a href="https://github.com/jfalcou/raberu/pull/29">#29</a>)</li>
+<li>Return a <span class="tt">bool</span> from <span class="tt"><a class="el" href="structrbr_1_1settings.html#af0846d457f7a1b4a61b2576e8abf6730" title="Checks whether the settings have an option of a keyword.">rbr::settings::contains</a></span>, and store the value of a flag as a <span class="tt">bool</span>, in place of a <span class="tt">std::bool_constant</span> (<a href="https://github.com/jfalcou/raberu/pull/29">#29</a>)</li>
 <li>Move from the MIT license to the Boost Software License 1.0 (<a href="https://github.com/jfalcou/raberu/commit/8243916a7e9e3f06c2734c8a1e794f9cf6221043">8243916</a>)</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
 Features</h2>
 <ul>
 <li>Add <span class="tt"><a class="el" href="structrbr_1_1is__equivalent.html" title="Checks the equivalence of two rbr::settings.">rbr::is_equivalent</a></span> and <span class="tt">rbr::is_equivalent_v</span>, for comparing the keywords of two settings (<a href="https://github.com/jfalcou/raberu/pull/14">#14</a>)</li>
-<li>Display a custom keyword by its member <span class="tt">identifier</span>, and evaluate <span class="tt"><a class="el" href="group__raberu__keywords.html#ga896526026e355f76431a11b9b06a0d48">rbr::keywords</a></span> and <span class="tt"><a class="el" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">rbr::values</a></span> in constant expressions (<a href="https://github.com/jfalcou/raberu/pull/21">#21</a>)</li>
-<li>Add <span class="tt">rbr::result::merge_t</span> and <span class="tt">rbr::result::drop_t</span>, the types of the results of <span class="tt"><a class="el" href="group__raberu__merge.html#ga7ee715919d9a620eb9106a2ab12940c3">rbr::merge</a></span> and <span class="tt"><a class="el" href="group__raberu__drop.html#ga024a81fad3a56ef6494870f44dbdc9a4">rbr::drop</a></span> (<a href="https://github.com/jfalcou/raberu/pull/23">#23</a>)</li>
+<li>Display a custom keyword by its member <span class="tt">identifier</span>, and evaluate <span class="tt"><a class="el" href="group__raberu__keywords.html#ga97a0e5a760fdbe8cd06c0ff3445d534f">rbr::keywords</a></span> and <span class="tt"><a class="el" href="group__raberu__values.html#ga5b978ec4d04169061ddc954c65378e77">rbr::values</a></span> in constant expressions (<a href="https://github.com/jfalcou/raberu/pull/21">#21</a>)</li>
+<li>Add <span class="tt">rbr::result::merge_t</span> and <span class="tt">rbr::result::drop_t</span>, the types of the results of <span class="tt"><a class="el" href="group__raberu__merge.html#gaa2735d9d8ee12cc1c817ad91ba393be2">rbr::merge</a></span> and <span class="tt"><a class="el" href="group__raberu__drop.html#ga73b963d36d9f14875bf91991cd5001a2">rbr::drop</a></span> (<a href="https://github.com/jfalcou/raberu/pull/23">#23</a>)</li>
 <li>Install a CMake package, for <span class="tt">find_package(raberu)</span> (<a href="https://github.com/jfalcou/raberu/pull/26">#26</a>)</li>
 <li>Publish the library as a single header <span class="tt">raberu.hpp</span>, on the branch <span class="tt">standalone</span> (<a href="https://github.com/jfalcou/raberu/pull/33">#33</a>)</li>
 <li>Add the CMake option <span class="tt">RABERU_EXTERNAL_DEPENDENCIES</span>, for taking copacabana and TTS from the environment (<a href="https://github.com/jfalcou/raberu/pull/64">#64</a>)</li>
@@ -208,8 +236,8 @@ New Features</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">auto</span> x = coord_(coord_ = <span class="stringliteral">&quot;Jane&quot;</span>s, is_modal_);</div>
 </div><!-- fragment --></li>
-<li>Fix #5 - Mass extractors for keyword and values <span class="tt"><a class="el" href="group__raberu__keywords.html#ga896526026e355f76431a11b9b06a0d48">rbr::keywords</a></span> and <span class="tt"><a class="el" href="group__raberu__values.html#ga3f22cab5c8d14abf79568a123cdc4dfd">rbr::values</a></span> can be used to retrieve a tuple-like object containing all the keywords or values from a bundle of options.</li>
-<li><span class="tt">rbr::get_type</span> is removed and is replaced by <span class="tt"><a class="el" href="group__raberu__fetch.html#gab9ee73c2f143fc87e4f572624d671f29">rbr::fetch</a></span> and <span class="tt">rbr::result::fetch_t</span>. This functions provides an infix syntax for options access.</li>
+<li>Fix #5 - Mass extractors for keyword and values <span class="tt"><a class="el" href="group__raberu__keywords.html#ga97a0e5a760fdbe8cd06c0ff3445d534f">rbr::keywords</a></span> and <span class="tt"><a class="el" href="group__raberu__values.html#ga5b978ec4d04169061ddc954c65378e77">rbr::values</a></span> can be used to retrieve a tuple-like object containing all the keywords or values from a bundle of options.</li>
+<li><span class="tt">rbr::get_type</span> is removed and is replaced by <span class="tt"><a class="el" href="group__raberu__fetch.html#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a></span> and <span class="tt">rbr::result::fetch_t</span>. This functions provides an infix syntax for options access.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
 Version 1.0 - Emissary</h1>

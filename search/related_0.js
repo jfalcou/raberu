@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['operator_3c_3c_0',['operator&lt;&lt;',['../structrbr_1_1id__.html#a03cbd55c3ba6e14c5ab15862d1332f76',1,'rbr::id_::operator&lt;&lt;()'],['../structrbr_1_1settings.html#aa9f57c3d2450b6a37528b819ad0c84fd',1,'rbr::settings::operator&lt;&lt;()']]],
-  ['operator_7c_1',['operator|',['../structrbr_1_1flag__keyword.html#a05583ae91327246d51b7b8792f86a127',1,'rbr::flag_keyword::operator|(flag_keyword const &amp;, Type &amp;&amp;v) noexcept'],['../structrbr_1_1flag__keyword.html#a8010f57ee38efc134cc467ec12306f93',1,'rbr::flag_keyword::operator|(flag_keyword const &amp;, call&lt; Func &gt; &amp;&amp;v) noexcept']]]
+  ['operator_3c_3c_0',['operator&lt;&lt;',['../structrbr_1_1id__.html#a0329e14f8f65907a87091c104cf7feac',1,'rbr::id_::operator&lt;&lt;()'],['../structrbr_1_1option.html#a0a61b7b4fe7547dea86b9e37b79c2528',1,'rbr::option::operator&lt;&lt;()'],['../structrbr_1_1flag.html#a34e619e290d37c691fafe2e8cda59a55',1,'rbr::flag::operator&lt;&lt;()'],['../structrbr_1_1settings.html#a6523ef801ab2243744f4ddaebb1d9706',1,'rbr::settings::operator&lt;&lt;()']]],
+  ['operator_3d_3d_1',['operator==',['../structrbr_1_1as__keyword.html#a34d42092a0c99ab76b3bd0d1b7a2b670',1,'rbr::as_keyword::operator==()'],['../structrbr_1_1flag.html#a77c96675b6176620060c4a70df9c7c91',1,'rbr::flag::operator==(flag, flag) noexcept']]],
+  ['operator_7c_2',['operator|',['../structrbr_1_1flag.html#ad276fe47525f232e6697f791ff23564e',1,'rbr::flag']]]
 ];

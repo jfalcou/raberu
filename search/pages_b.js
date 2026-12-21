@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['include_20cost_0',['Include cost',['../compile-time.html#compile-time-include',1,'']]],
-  ['insertion_1',['Stream insertion',['../tutorial.html#tutorial-stream',1,'']]],
-  ['installation_2',['Installation',['../setup.html#setup-install',1,'']]]
+  ['header_20file_0',['With the header file',['../setup.html#setup-file',1,'']]],
+  ['helper_20types_1',['Helper Types',['../group__raberu__fetch.html#autotoc_md31',1,'Helper Types'],['../group__raberu__merge.html#autotoc_md33',1,'Helper Types'],['../group__raberu__drop.html#autotoc_md35',1,'Helper Types'],['../group__raberu__keywords.html#autotoc_md37',1,'Helper Types'],['../group__raberu__values.html#autotoc_md39',1,'Helper Types']]],
+  ['helper_20value_2',['Helper Value',['../structrbr_1_1is__equivalent.html#autotoc_md42',1,'']]]
 ];

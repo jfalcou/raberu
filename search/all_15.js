@@ -1,13 +1,9 @@
 var searchData=
 [
-  ['the_20fancy_20named_20parameter_20library_0',['RABERU: The Fancy Named Parameter Library',['../index.html',1,'']]],
-  ['the_20header_20file_1',['With the header file',['../setup.html#setup-file',1,'']]],
-  ['time_2',['Compile Time',['../changelog.html#autotoc_md47',1,'']]],
-  ['time_3',['Total compile time',['../compile-time.html#compile-time-options-unit',1,'']]],
-  ['time_20cost_4',['Compile-Time Cost',['../compile-time.html',1,'']]],
-  ['time_20per_20option_5',['Compile time per option',['../compile-time.html#compile-time-options-one',1,'']]],
-  ['total_20compile_20time_6',['Total compile time',['../compile-time.html#compile-time-options-unit',1,'']]],
-  ['types_7',['Types',['../group__raberu__fetch.html#autotoc_md31',1,'Helper Types'],['../group__raberu__merge.html#autotoc_md33',1,'Helper Types'],['../group__raberu__drop.html#autotoc_md35',1,'Helper Types'],['../group__raberu__keywords.html#autotoc_md37',1,'Helper Types'],['../group__raberu__values.html#autotoc_md39',1,'Helper Types']]],
-  ['types_8',['types',['../custom.html#custom-check',1,'Accepted types'],['../structrbr_1_1types.html',1,'rbr::types&lt; Ts &gt;']]],
-  ['types_20and_20functions_9',['Helper types and functions',['../group__raberu__utility.html',1,'']]]
+  ['settings_0',['Settings',['../group__raberu__stng.html',1,'Settings'],['../changelog.html#autotoc_md47',1,'Settings']]],
+  ['settings_1',['settings',['../tutorial.html#tutorial_03',1,'Operations on settings'],['../tutorial.html#tutorial_01',1,'Options and settings'],['../structrbr_1_1settings.html',1,'rbr::settings&lt; Options &gt;'],['../conceptrbr_1_1concepts_1_1settings.html',1,'rbr::concepts'],['../structrbr_1_1settings.html#af84874e6f722cdd76ae580ef59a15c60',1,'rbr::settings::settings()'],['../namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33',1,'rbr::settings()']]],
+  ['setup_2',['Setup',['../setup.html',1,'']]],
+  ['size_3',['size',['../structrbr_1_1literals_1_1str.html#a02e234149fd55b0587439999979c2895',1,'rbr::literals::str::size()'],['../structrbr_1_1settings.html#acec32c72f67a4a4dc4a3516fb6022993',1,'rbr::settings::size()']]],
+  ['str_4',['str',['../structrbr_1_1literals_1_1str.html',1,'rbr::literals::str&lt; N &gt;'],['../structrbr_1_1literals_1_1str.html#a4a07bb22b10548c601e38df53f1ebcc8',1,'rbr::literals::str::str()']]],
+  ['stream_20insertion_5',['Stream insertion',['../tutorial.html#tutorial-stream',1,'']]]
 ];

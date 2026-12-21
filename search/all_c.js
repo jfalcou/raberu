@@ -1,11 +1,7 @@
 var searchData=
 [
-  ['id_5f_0',['id_',['../structrbr_1_1id__.html',1,'rbr']]],
-  ['id_5ftype_1',['id_type',['../structrbr_1_1keyword.html#ad961ed1fc8cce17993065ac7d6942a8f',1,'rbr::keyword::id_type'],['../structrbr_1_1flag.html#af5e7b80c02d0b90be0ae058b935245b9',1,'rbr::flag::id_type']]],
-  ['if_5f_2',['if_',['../group__raberu__if__.html#ga85824b280b25c2643d22c7c99a83192a',1,'rbr']]],
-  ['if_5ft_3',['if_t',['../structrbr_1_1if__t.html',1,'rbr']]],
-  ['include_20cost_4',['Include cost',['../compile-time.html#compile-time-include',1,'']]],
-  ['insertion_5',['Stream insertion',['../tutorial.html#tutorial-stream',1,'']]],
-  ['installation_6',['Installation',['../setup.html#setup-install',1,'']]],
-  ['is_5fequivalent_7',['is_equivalent',['../structrbr_1_1is__equivalent.html',1,'rbr']]]
+  ['header_20file_0',['With the header file',['../setup.html#setup-file',1,'']]],
+  ['helper_20types_1',['Helper Types',['../group__raberu__fetch.html#autotoc_md31',1,'Helper Types'],['../group__raberu__merge.html#autotoc_md33',1,'Helper Types'],['../group__raberu__drop.html#autotoc_md35',1,'Helper Types'],['../group__raberu__keywords.html#autotoc_md37',1,'Helper Types'],['../group__raberu__values.html#autotoc_md39',1,'Helper Types']]],
+  ['helper_20types_20and_20functions_2',['Helper types and functions',['../group__raberu__utility.html',1,'']]],
+  ['helper_20value_3',['Helper Value',['../structrbr_1_1is__equivalent.html#autotoc_md42',1,'']]]
 ];

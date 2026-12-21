@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['settings_0',['settings',['../tutorial.html#tutorial_03',1,'Operations on settings'],['../tutorial.html#tutorial_01',1,'Options and settings']]],
-  ['setup_1',['Setup',['../setup.html',1,'']]],
-  ['stream_20insertion_2',['Stream insertion',['../tutorial.html#tutorial-stream',1,'']]]
+  ['raberu_3a_20the_20fancy_20named_20parameter_20library_0',['RABERU: The Fancy Named Parameter Library',['../index.html',1,'']]],
+  ['regular_20keywords_1',['Regular keywords',['../tutorial.html#tutorial-keywords',1,'']]],
+  ['release_2',['First autonomous public release.',['../changelog.html#autotoc_md64',1,'']]],
+  ['removal_3',['Merge and removal',['../tutorial.html#tutorial-merge',1,'']]],
+  ['requirements_4',['Requirements',['../setup.html#setup-requirements',1,'']]]
 ];

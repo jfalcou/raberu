@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['keyword_0',['Presence of a keyword',['../tutorial.html#tutorial-contains',1,'']]],
-  ['keyword_20classes_1',['Keyword classes',['../custom.html#custom_02',1,'']]],
-  ['keywords_2',['Custom Keywords',['../custom.html',1,'']]],
-  ['keywords_3',['keywords',['../tutorial.html#tutorial-checked',1,'Checked keywords'],['../tutorial.html#tutorial_02',1,'Kinds of keywords'],['../tutorial.html#tutorial-keywords',1,'Regular keywords']]],
-  ['kinds_20of_20keywords_4',['Kinds of keywords',['../tutorial.html#tutorial_02',1,'']]]
+  ['include_20cost_0',['Include cost',['../compile-time.html#compile-time-include',1,'']]],
+  ['insertion_1',['Stream insertion',['../tutorial.html#tutorial-stream',1,'']]],
+  ['installation_2',['Installation',['../setup.html#setup-install',1,'']]]
 ];

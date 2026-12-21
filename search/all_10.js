@@ -1,8 +1,7 @@
 var searchData=
 [
-  ['name_0',['name',['../structrbr_1_1keyword.html#a923d971911ed60e7e20651ccea03aaee',1,'rbr::keyword']]],
-  ['named_20parameter_20library_1',['RABERU: The Fancy Named Parameter Library',['../index.html',1,'']]],
-  ['named_20parameters_2',['Named Parameters',['../tutorial.html',1,'']]],
-  ['new_20features_3',['New Features',['../changelog.html#autotoc_md57',1,'']]],
-  ['number_20of_20options_4',['Number of options',['../compile-time.html#compile-time-options',1,'']]]
+  ['main_20raberu_20components_0',['Main RABERU components',['../group__raberu__main.html',1,'']]],
+  ['man_20alone_1',['Version 3.0 - A Man Alone',['../changelog.html#autotoc_md44',1,'']]],
+  ['merge_2',['merge',['../group__raberu__merge.html#gaa2735d9d8ee12cc1c817ad91ba393be2',1,'rbr']]],
+  ['merge_20and_20removal_3',['Merge and removal',['../tutorial.html#tutorial-merge',1,'']]]
 ];

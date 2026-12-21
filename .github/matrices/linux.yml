@@ -14,7 +14,7 @@ rows:
   - { name: "gcc"         , preset: "gcc"           }
   - { name: "clang"       , preset: "clang"         }
   - { name: "clang libc++", preset: "clang-libc++"  }
-  - { name: "gcc16"       , preset: "gcc"           , setup: "./.github/scripts/g++-16.sh" }
+  - { name: "gcc16"       , preset: "gcc"           , args: "-DCMAKE_CXX_COMPILER=g++-16" }
   - { name: "icpx"        , preset: "icpx"          , job: "intel"  , image: "sycl-v1" , setup: "/opt/intel/oneapi/setvars.sh", memcheck: false }
   - { name: "wasm"        , preset: "wasm"          , job: "wasm"   , image: "wasm-v1" , wrapper: "emcmake", memcheck: false }
   - { name: "Android"     , preset: "android-arm64" , job: "android", image: "cross-v1", test: false }

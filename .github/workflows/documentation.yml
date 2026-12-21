@@ -19,7 +19,7 @@ jobs:
   documentation:
     permissions:
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/documentation.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
     with:
       project: raberu
       coverage: true

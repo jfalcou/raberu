@@ -8,28 +8,32 @@
 <text x="441.5" y="44.0" fill="#d1495b" font-weight="bold">raberu.hpp</text>
 <line x1="56.0" x2="704.0" y1="340.0" y2="340.0" stroke="#808080" stroke-opacity="0.3"/>
 <text x="50.0" y="344.0" fill="#808080" text-anchor="end">0 ms</text>
-<line x1="56.0" x2="704.0" y1="248.0" y2="248.0" stroke="#808080" stroke-opacity="0.3"/>
-<text x="50.0" y="252.0" fill="#808080" text-anchor="end">20 ms</text>
-<line x1="56.0" x2="704.0" y1="156.0" y2="156.0" stroke="#808080" stroke-opacity="0.3"/>
-<text x="50.0" y="160.0" fill="#808080" text-anchor="end">40 ms</text>
+<line x1="56.0" x2="704.0" y1="284.8" y2="284.8" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="288.8" fill="#808080" text-anchor="end">10 ms</text>
+<line x1="56.0" x2="704.0" y1="229.6" y2="229.6" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="233.6" fill="#808080" text-anchor="end">20 ms</text>
+<line x1="56.0" x2="704.0" y1="174.4" y2="174.4" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="178.4" fill="#808080" text-anchor="end">30 ms</text>
+<line x1="56.0" x2="704.0" y1="119.2" y2="119.2" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="123.2" fill="#808080" text-anchor="end">40 ms</text>
 <line x1="56.0" x2="704.0" y1="64.0" y2="64.0" stroke="#808080" stroke-opacity="0.3"/>
-<text x="50.0" y="68.0" fill="#808080" text-anchor="end">60 ms</text>
-<rect x="153.2" y="294.0" width="129.6" height="46.0" fill="#8c8c8c"/>
-<text x="290.8" y="321.0" fill="#8c8c8c" font-weight="bold">10 ms</text>
-<rect x="153.2" y="219.3" width="129.6" height="74.7" fill="#2e86ab"/>
-<text x="290.8" y="260.7" fill="#2e86ab" font-weight="bold">+16 ms</text>
-<rect x="153.2" y="203.0" width="129.6" height="16.3" fill="#d1495b"/>
-<text x="290.8" y="215.2" fill="#d1495b" font-weight="bold">+4 ms</text>
-<text x="218.0" y="195.0" fill="#808080" text-anchor="middle">30 ms</text>
+<text x="50.0" y="68.0" fill="#808080" text-anchor="end">50 ms</text>
+<rect x="153.2" y="291.2" width="129.6" height="48.8" fill="#8c8c8c"/>
+<text x="290.8" y="319.6" fill="#8c8c8c" font-weight="bold">9 ms</text>
+<rect x="153.2" y="223.3" width="129.6" height="67.9" fill="#2e86ab"/>
+<text x="290.8" y="261.3" fill="#2e86ab" font-weight="bold">+12 ms</text>
+<rect x="153.2" y="208.3" width="129.6" height="15.0" fill="#d1495b"/>
+<text x="290.8" y="219.8" fill="#d1495b" font-weight="bold">+3 ms</text>
+<text x="218.0" y="200.3" fill="#808080" text-anchor="middle">24 ms</text>
 <text x="218.0" y="358.0" fill="#808080" font-weight="bold" text-anchor="middle">g++ 15.2.0</text>
 <text x="218.0" y="372.0" fill="#808080" text-anchor="middle">peak 24 MiB</text>
-<rect x="477.2" y="242.1" width="129.6" height="97.9" fill="#8c8c8c"/>
-<text x="614.8" y="295.1" fill="#8c8c8c" font-weight="bold">21 ms</text>
-<rect x="477.2" y="116.5" width="129.6" height="125.6" fill="#2e86ab"/>
-<text x="614.8" y="183.3" fill="#2e86ab" font-weight="bold">+27 ms</text>
-<rect x="477.2" y="90.1" width="129.6" height="26.4" fill="#d1495b"/>
-<text x="614.8" y="107.3" fill="#d1495b" font-weight="bold">+6 ms</text>
-<text x="542.0" y="82.1" fill="#808080" text-anchor="middle">54 ms</text>
+<rect x="477.2" y="229.9" width="129.6" height="110.1" fill="#8c8c8c"/>
+<text x="614.8" y="288.9" fill="#8c8c8c" font-weight="bold">20 ms</text>
+<rect x="477.2" y="136.3" width="129.6" height="93.6" fill="#2e86ab"/>
+<text x="614.8" y="187.1" fill="#2e86ab" font-weight="bold">+17 ms</text>
+<rect x="477.2" y="112.4" width="129.6" height="23.9" fill="#d1495b"/>
+<text x="614.8" y="128.4" fill="#d1495b" font-weight="bold">+4 ms</text>
+<text x="542.0" y="104.4" fill="#808080" text-anchor="middle">41 ms</text>
 <text x="542.0" y="358.0" fill="#808080" font-weight="bold" text-anchor="middle">clang++ 22.1.2</text>
 <text x="542.0" y="372.0" fill="#808080" text-anchor="middle">peak 97 MiB</text>
 </svg>

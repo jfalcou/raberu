@@ -30,48 +30,48 @@
 <text x="76.0" y="44.0" fill="#d1495b" font-weight="bold">_kw literals</text>
 <rect x="190.0" y="35" width="14" height="10" fill="#2e86ab"/>
 <text x="210.0" y="44.0" fill="#2e86ab" font-weight="bold">rbr::as_keyword classes</text>
-<polyline points="68.0,333.4 289.2,319.7 363.0,306.7 436.8,283.9 510.5,244.6 584.2,180.4 658.0,99.1" fill="none" stroke="#d1495b" stroke-width="2.5"/>
-<line x1="68.0" x2="68.0" y1="335.2" y2="321.6" stroke="#d1495b" stroke-width="1.5"/>
-<circle cx="68.0" cy="333.4" r="3" fill="#d1495b"/>
-<line x1="289.2" x2="289.2" y1="320.8" y2="319.2" stroke="#d1495b" stroke-width="1.5"/>
-<circle cx="289.2" cy="319.7" r="3" fill="#d1495b"/>
-<line x1="363.0" x2="363.0" y1="308.0" y2="303.5" stroke="#d1495b" stroke-width="1.5"/>
-<circle cx="363.0" cy="306.7" r="3" fill="#d1495b"/>
-<line x1="436.8" x2="436.8" y1="284.7" y2="271.7" stroke="#d1495b" stroke-width="1.5"/>
-<circle cx="436.8" cy="283.9" r="3" fill="#d1495b"/>
-<line x1="510.5" x2="510.5" y1="245.2" y2="242.1" stroke="#d1495b" stroke-width="1.5"/>
-<circle cx="510.5" cy="244.6" r="3" fill="#d1495b"/>
-<line x1="584.2" x2="584.2" y1="180.6" y2="179.0" stroke="#d1495b" stroke-width="1.5"/>
-<circle cx="584.2" cy="180.4" r="3" fill="#d1495b"/>
-<line x1="658.0" x2="658.0" y1="99.2" y2="98.9" stroke="#d1495b" stroke-width="1.5"/>
-<circle cx="658.0" cy="99.1" r="3" fill="#d1495b"/>
-<polyline points="68.0,331.9 289.2,323.3 363.0,312.9 436.8,296.2 510.5,267.0 584.2,218.4 658.0,149.1" fill="none" stroke="#2e86ab" stroke-width="2.5"/>
-<line x1="68.0" x2="68.0" y1="335.4" y2="323.8" stroke="#2e86ab" stroke-width="1.5"/>
-<circle cx="68.0" cy="331.9" r="3" fill="#2e86ab"/>
-<line x1="289.2" x2="289.2" y1="324.3" y2="315.4" stroke="#2e86ab" stroke-width="1.5"/>
-<circle cx="289.2" cy="323.3" r="3" fill="#2e86ab"/>
-<line x1="363.0" x2="363.0" y1="314.4" y2="305.3" stroke="#2e86ab" stroke-width="1.5"/>
-<circle cx="363.0" cy="312.9" r="3" fill="#2e86ab"/>
-<line x1="436.8" x2="436.8" y1="297.5" y2="295.3" stroke="#2e86ab" stroke-width="1.5"/>
-<circle cx="436.8" cy="296.2" r="3" fill="#2e86ab"/>
-<line x1="510.5" x2="510.5" y1="267.8" y2="257.0" stroke="#2e86ab" stroke-width="1.5"/>
-<circle cx="510.5" cy="267.0" r="3" fill="#2e86ab"/>
-<line x1="584.2" x2="584.2" y1="218.9" y2="210.2" stroke="#2e86ab" stroke-width="1.5"/>
-<circle cx="584.2" cy="218.4" r="3" fill="#2e86ab"/>
-<line x1="658.0" x2="658.0" y1="149.4" y2="147.3" stroke="#2e86ab" stroke-width="1.5"/>
-<circle cx="658.0" cy="149.1" r="3" fill="#2e86ab"/>
-<text x="74.0" y="323.9" fill="#2e86ab" font-size="11" text-anchor="start">33 ms</text>
-<text x="74.0" y="347.4" fill="#d1495b" font-size="11" text-anchor="start">32 ms</text>
-<text x="283.2" y="313.7" fill="#d1495b" font-size="11" text-anchor="end">43 ms</text>
-<text x="295.2" y="337.3" fill="#2e86ab" font-size="11" text-anchor="start">40 ms</text>
-<text x="357.0" y="300.7" fill="#d1495b" font-size="11" text-anchor="end">57 ms</text>
-<text x="369.0" y="326.9" fill="#2e86ab" font-size="11" text-anchor="start">50 ms</text>
-<text x="430.8" y="277.9" fill="#d1495b" font-size="11" text-anchor="end">93 ms</text>
-<text x="442.8" y="310.2" fill="#2e86ab" font-size="11" text-anchor="start">71 ms</text>
-<text x="504.5" y="238.6" fill="#d1495b" font-size="11" text-anchor="end">210 ms</text>
-<text x="516.5" y="281.0" fill="#2e86ab" font-size="11" text-anchor="start">130 ms</text>
-<text x="578.2" y="174.4" fill="#d1495b" font-size="11" text-anchor="end">840 ms</text>
-<text x="590.2" y="232.4" fill="#2e86ab" font-size="11" text-anchor="start">370 ms</text>
-<text x="652.0" y="93.1" fill="#d1495b" font-size="11" text-anchor="end">4.7 s</text>
-<text x="664.0" y="163.1" fill="#2e86ab" font-size="11" text-anchor="start">1.6 s</text>
+<polyline points="68.0,327.5 289.2,314.0 363.0,301.3 436.8,278.9 510.5,240.0 584.2,177.6 658.0,98.1" fill="none" stroke="#d1495b" stroke-width="2.5"/>
+<line x1="68.0" x2="68.0" y1="328.3" y2="314.0" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="68.0" cy="327.5" r="3" fill="#d1495b"/>
+<line x1="289.2" x2="289.2" y1="314.7" y2="313.2" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="289.2" cy="314.0" r="3" fill="#d1495b"/>
+<line x1="363.0" x2="363.0" y1="301.5" y2="300.6" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="363.0" cy="301.3" r="3" fill="#d1495b"/>
+<line x1="436.8" x2="436.8" y1="279.5" y2="278.4" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="436.8" cy="278.9" r="3" fill="#d1495b"/>
+<line x1="510.5" x2="510.5" y1="240.5" y2="239.9" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="510.5" cy="240.0" r="3" fill="#d1495b"/>
+<line x1="584.2" x2="584.2" y1="178.3" y2="170.0" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="584.2" cy="177.6" r="3" fill="#d1495b"/>
+<line x1="658.0" x2="658.0" y1="98.7" y2="98.0" stroke="#d1495b" stroke-width="1.5"/>
+<circle cx="658.0" cy="98.1" r="3" fill="#d1495b"/>
+<polyline points="68.0,328.2 289.2,317.0 363.0,307.1 436.8,290.3 510.5,261.6 584.2,214.8 658.0,147.7" fill="none" stroke="#2e86ab" stroke-width="2.5"/>
+<line x1="68.0" x2="68.0" y1="328.9" y2="327.3" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="68.0" cy="328.2" r="3" fill="#2e86ab"/>
+<line x1="289.2" x2="289.2" y1="317.5" y2="308.2" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="289.2" cy="317.0" r="3" fill="#2e86ab"/>
+<line x1="363.0" x2="363.0" y1="307.8" y2="306.7" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="363.0" cy="307.1" r="3" fill="#2e86ab"/>
+<line x1="436.8" x2="436.8" y1="290.5" y2="289.6" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="436.8" cy="290.3" r="3" fill="#2e86ab"/>
+<line x1="510.5" x2="510.5" y1="262.2" y2="260.8" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="510.5" cy="261.6" r="3" fill="#2e86ab"/>
+<line x1="584.2" x2="584.2" y1="215.2" y2="214.2" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="584.2" cy="214.8" r="3" fill="#2e86ab"/>
+<line x1="658.0" x2="658.0" y1="148.1" y2="146.3" stroke="#2e86ab" stroke-width="1.5"/>
+<circle cx="658.0" cy="147.7" r="3" fill="#2e86ab"/>
+<text x="74.0" y="319.5" fill="#d1495b" font-size="11" text-anchor="start">37 ms</text>
+<text x="74.0" y="342.2" fill="#2e86ab" font-size="11" text-anchor="start">36 ms</text>
+<text x="283.2" y="308.0" fill="#d1495b" font-size="11" text-anchor="end">49 ms</text>
+<text x="295.2" y="331.0" fill="#2e86ab" font-size="11" text-anchor="start">46 ms</text>
+<text x="357.0" y="295.3" fill="#d1495b" font-size="11" text-anchor="end">64 ms</text>
+<text x="369.0" y="321.1" fill="#2e86ab" font-size="11" text-anchor="start">57 ms</text>
+<text x="430.8" y="272.9" fill="#d1495b" font-size="11" text-anchor="end">100 ms</text>
+<text x="442.8" y="304.3" fill="#2e86ab" font-size="11" text-anchor="start">81 ms</text>
+<text x="504.5" y="234.0" fill="#d1495b" font-size="11" text-anchor="end">240 ms</text>
+<text x="516.5" y="275.6" fill="#2e86ab" font-size="11" text-anchor="start">150 ms</text>
+<text x="578.2" y="171.6" fill="#d1495b" font-size="11" text-anchor="end">890 ms</text>
+<text x="590.2" y="228.8" fill="#2e86ab" font-size="11" text-anchor="start">400 ms</text>
+<text x="652.0" y="92.1" fill="#d1495b" font-size="11" text-anchor="end">4.8 s</text>
+<text x="664.0" y="161.7" fill="#2e86ab" font-size="11" text-anchor="start">1.7 s</text>
 </svg>

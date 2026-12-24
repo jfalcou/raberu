@@ -24,17 +24,18 @@
 */
 var menudata={children:[
 {text:"Main Page",url:"index.html"},
-{text:"How-Tos",url:"setup.html",children:[
-{text:"Setup",url:"setup.html"},
-{text:"Named Parameters",url:"tutorial.html"},
-{text:"Custom Keywords",url:"custom.html"}]},
-{text:"Reference Documentation",url:"namespacerbr.html",children:[
-{text:"Main API",url:"group__raberu__kwds.html",children:[
-{text:"Keywords",url:"group__raberu__kwds.html"},
-{text:"Settings",url:"group__raberu__stng.html"},
-{text:"Utilities",url:"group__raberu__utility.html"}]},
-{text:"Concepts",url:"concepts.html"},
-{text:"RABERU Namespace",url:"namespacerbr.html"}]},
-{text:"About The Library",url:"changelog.html",children:[
+{text:"Getting Started",url:"setup.html",children:[
+{text:"Installation",url:"setup.html"},
+{text:"Tutorial",url:"tutorial.html"}]},
+{text:"Reference API",url:"group__raberu__main.html",children:[
+{text:"User Documentation",url:"topics.html"},
+{text:"Concepts",url:"concepts.html"}]},
+{text:"Developer Documentation",url:"testing.html",children:[
+{text:"Testing RABERU",url:"testing.html"},
+{text:"Custom Keywords",url:"custom.html"},
+{text:"Contributing",url:"contributing.html"}]},
+{text:"Rationale",url:"compile-time.html",children:[
+{text:"Compile-Time Cost",url:"compile-time.html"}]},
+{text:"Informations",url:"changelog.html",children:[
 {text:"Changelog",url:"changelog.html"},
-{text:"License",url:"licence.html"}]}]}
+{text:"License",url:"license.html"}]}]}

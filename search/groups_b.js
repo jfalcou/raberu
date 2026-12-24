@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['settings_0',['Settings',['../group__raberu__stng.html',1,'']]]
+  ['raberu_20components_0',['Main RABERU components',['../group__raberu__main.html',1,'']]]
 ];

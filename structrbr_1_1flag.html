@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,10 +10,13 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: RABERU Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
+<meta property="og:title" content="RABERU - Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,10 +24,11 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
+<meta name="twitter:title" content="RABERU - Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
-<title>raberu: rbr::flag&lt; ID &gt; Struct Template Reference</title>
+<title>raberu: flag&lt; ID &gt; Struct Template Reference</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,12 +37,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -47,13 +57,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -61,6 +73,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/raberu" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -74,7 +90,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">raberu<span id="projectnumber">&#160;v3.0.0</span>
    </div>
-   <div id="projectbrief">Fancy Named Parameter Library</div>
+   <div id="projectbrief">A Man Alone</div>
   </td>
  </tr>
  </tbody>
@@ -140,25 +156,21 @@ $(function(){initNavTree('structrbr_1_1flag.html','','structrbr_1_1flag-members'
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#friends">Friends</a> &#124;
 <a href="structrbr_1_1flag-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">rbr::flag&lt; ID &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__kwds.html">Keywords</a></div></div></div>
+  <div class="headertitle"><div class="title">flag&lt; ID &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__kwds.html">Keywords</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p><code>#include &lt;raberu/raberu.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename ID&gt;<br />
 struct rbr::flag&lt; ID &gt;</div><p>Keyword whose value is its presence. </p>
-<p>A flag is also its own <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="rbr::concepts::option">option</a>. Its value in an <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> is a <span class="tt">bool</span>, <span class="tt">true</span> if the flag is present and <span class="tt">false</span> otherwise. A flag has no <span class="tt">operator=</span>, so <span class="tt">f = v</span> does not compile.</p>
+<p>A flag is also its own <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="option">option</a>. Its value in an <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> is a <span class="tt">bool</span>, <span class="tt">true</span> if the flag is present and <span class="tt">false</span> otherwise. A flag has no <span class="tt">operator=</span>, so <span class="tt">f = v</span> does not compile.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">ID</td><td>Type of the flag identifier</td></tr>
   </table>
   </dd>
 </dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
-Example:</h2>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
@@ -167,45 +179,42 @@ Example:</h2>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(modal);</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(modal);</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
-<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
-<div class="ttc" id="astructrbr_1_1flag_html"><div class="ttname"><a href="structrbr_1_1flag.html">rbr::flag</a></div><div class="ttdoc">Keyword whose value is its presence.</div><div class="ttdef"><b>Definition</b> raberu.hpp:744</div></div>
-</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__raberu__literals__fl.html" title="rbr::literals::operator&quot;&quot;_fl">rbr::literals::operator""_fl</a> </dd></dl>
+</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__raberu__literals__fl.html" title="literals::operator&quot;&quot;_fl">literals::operator""_fl</a> </dd></dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:af5e7b80c02d0b90be0ae058b935245b9" id="r_af5e7b80c02d0b90be0ae058b935245b9"><td class="memItemLeft"><a id="af5e7b80c02d0b90be0ae058b935245b9" name="af5e7b80c02d0b90be0ae058b935245b9"></a>
+<tr class="memitem:aad44fdd7fc89fec8eb238c1d96cd90f0" id="r_aad44fdd7fc89fec8eb238c1d96cd90f0"><td class="memItemLeft"><a id="aad44fdd7fc89fec8eb238c1d96cd90f0" name="aad44fdd7fc89fec8eb238c1d96cd90f0"></a>
 using&#160;</td><td class="memItemRight"><b>id_type</b> = ID</td></tr>
-<tr class="memdesc:af5e7b80c02d0b90be0ae058b935245b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the flag identifier. <br /></td></tr>
-<tr class="memitem:a1abd9c705274ccf0e38c20a3dbcb1532" id="r_a1abd9c705274ccf0e38c20a3dbcb1532"><td class="memItemLeft"><a id="a1abd9c705274ccf0e38c20a3dbcb1532" name="a1abd9c705274ccf0e38c20a3dbcb1532"></a>
-using&#160;</td><td class="memItemRight"><b>keyword_type</b> = <a class="el" href="#a0c0431f1e900b1ad480fa3f7aae3c109">flag</a></td></tr>
-<tr class="memdesc:a1abd9c705274ccf0e38c20a3dbcb1532"><td class="mdescLeft">&#160;</td><td class="mdescRight">The flag itself, which is its own option. <br /></td></tr>
-<tr class="memitem:ae07488cb6b8294a02f1a03cb2d0dfbf3" id="r_ae07488cb6b8294a02f1a03cb2d0dfbf3"><td class="memItemLeft"><a id="ae07488cb6b8294a02f1a03cb2d0dfbf3" name="ae07488cb6b8294a02f1a03cb2d0dfbf3"></a>
+<tr class="memdesc:aad44fdd7fc89fec8eb238c1d96cd90f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the flag identifier. <br /></td></tr>
+<tr class="memitem:acb6447a5938f95611a70a2cfc5c9ff8e" id="r_acb6447a5938f95611a70a2cfc5c9ff8e"><td class="memItemLeft"><a id="acb6447a5938f95611a70a2cfc5c9ff8e" name="acb6447a5938f95611a70a2cfc5c9ff8e"></a>
+using&#160;</td><td class="memItemRight"><b>keyword_type</b> = <a class="el" href="#a2ff6074e27e85c3ddf8f50f29e07ca80">flag</a></td></tr>
+<tr class="memdesc:acb6447a5938f95611a70a2cfc5c9ff8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The flag itself, which is its own option. <br /></td></tr>
+<tr class="memitem:a918ce3be211527254ade0e87165bd877" id="r_a918ce3be211527254ade0e87165bd877"><td class="memItemLeft"><a id="a918ce3be211527254ade0e87165bd877" name="a918ce3be211527254ade0e87165bd877"></a>
 using&#160;</td><td class="memItemRight"><b>value_type</b> = bool</td></tr>
-<tr class="memdesc:ae07488cb6b8294a02f1a03cb2d0dfbf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the value of the flag in an <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>. <br /></td></tr>
+<tr class="memdesc:a918ce3be211527254ade0e87165bd877"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the value of the flag in an <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a0c0431f1e900b1ad480fa3f7aae3c109" id="r_a0c0431f1e900b1ad480fa3f7aae3c109"><td class="memItemLeft"><a id="a0c0431f1e900b1ad480fa3f7aae3c109" name="a0c0431f1e900b1ad480fa3f7aae3c109"></a>
+<tr class="memitem:a2ff6074e27e85c3ddf8f50f29e07ca80" id="r_a2ff6074e27e85c3ddf8f50f29e07ca80"><td class="memItemLeft"><a id="a2ff6074e27e85c3ddf8f50f29e07ca80" name="a2ff6074e27e85c3ddf8f50f29e07ca80"></a>
 constexpr&#160;</td><td class="memItemRight"><b>flag</b> () noexcept=default</td></tr>
-<tr class="memdesc:a0c0431f1e900b1ad480fa3f7aae3c109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the flag. <br /></td></tr>
-<tr class="memitem:adfa99e1fc0a2f6767cc9d55bbe3584d0" id="r_adfa99e1fc0a2f6767cc9d55bbe3584d0"><td class="memItemLeft"><a id="adfa99e1fc0a2f6767cc9d55bbe3584d0" name="adfa99e1fc0a2f6767cc9d55bbe3584d0"></a>
+<tr class="memdesc:a2ff6074e27e85c3ddf8f50f29e07ca80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the flag. <br /></td></tr>
+<tr class="memitem:a2453ee1ca05d31d6c31675216df34271" id="r_a2453ee1ca05d31d6c31675216df34271"><td class="memItemLeft"><a id="a2453ee1ca05d31d6c31675216df34271" name="a2453ee1ca05d31d6c31675216df34271"></a>
 constexpr&#160;</td><td class="memItemRight"><b>flag</b> (ID const &amp;) noexcept</td></tr>
-<tr class="memdesc:adfa99e1fc0a2f6767cc9d55bbe3584d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the flag from its identifier. <br /></td></tr>
+<tr class="memdesc:a2453ee1ca05d31d6c31675216df34271"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the flag from its identifier. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
 <tr class="memitem:a34e619e290d37c691fafe2e8cda59a55" id="r_a34e619e290d37c691fafe2e8cda59a55"><td class="memTemplParams" colspan="2"><a id="a34e619e290d37c691fafe2e8cda59a55" name="a34e619e290d37c691fafe2e8cda59a55"></a>
 template&lt;typename OS&gt; </td></tr>
-<tr class="memitem:a34e619e290d37c691fafe2e8cda59a55 template"><td class="memItemLeft">OS &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (OS &amp;os, <a class="el" href="#a0c0431f1e900b1ad480fa3f7aae3c109">flag</a> const &amp;)</td></tr>
+<tr class="memitem:a34e619e290d37c691fafe2e8cda59a55 template"><td class="memItemLeft">OS &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (OS &amp;os, <a class="el" href="#a2ff6074e27e85c3ddf8f50f29e07ca80">flag</a> const &amp;)</td></tr>
 <tr class="memdesc:a34e619e290d37c691fafe2e8cda59a55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the line <span class="tt">name : set</span> of the flag to an output stream. <br /></td></tr>
 <tr class="memitem:a77c96675b6176620060c4a70df9c7c91" id="r_a77c96675b6176620060c4a70df9c7c91"><td class="memItemLeft"><a id="a77c96675b6176620060c4a70df9c7c91" name="a77c96675b6176620060c4a70df9c7c91"></a>
-constexpr bool&#160;</td><td class="memItemRight"><b>operator==</b> (<a class="el" href="#a0c0431f1e900b1ad480fa3f7aae3c109">flag</a>, <a class="el" href="#a0c0431f1e900b1ad480fa3f7aae3c109">flag</a>) noexcept</td></tr>
+constexpr bool&#160;</td><td class="memItemRight"><b>operator==</b> (<a class="el" href="#a2ff6074e27e85c3ddf8f50f29e07ca80">flag</a>, <a class="el" href="#a2ff6074e27e85c3ddf8f50f29e07ca80">flag</a>) noexcept</td></tr>
 <tr class="memdesc:a77c96675b6176620060c4a70df9c7c91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares two instances of the flag, which are always equal. <br /></td></tr>
 <tr class="memitem:ad276fe47525f232e6697f791ff23564e" id="r_ad276fe47525f232e6697f791ff23564e"><td class="memTemplParams" colspan="2">template&lt;typename Default&gt; </td></tr>
-<tr class="memitem:ad276fe47525f232e6697f791ff23564e template"><td class="memItemLeft">constexpr raberu_implementation_defined&#160;</td><td class="memItemRight"><a class="el" href="#ad276fe47525f232e6697f791ff23564e">operator|</a> (<a class="el" href="#a0c0431f1e900b1ad480fa3f7aae3c109">flag</a> const &amp;, Default &amp;&amp;d)</td></tr>
+<tr class="memitem:ad276fe47525f232e6697f791ff23564e template"><td class="memItemLeft">constexpr raberu_implementation_defined&#160;</td><td class="memItemRight"><a class="el" href="#ad276fe47525f232e6697f791ff23564e">operator|</a> (<a class="el" href="#a2ff6074e27e85c3ddf8f50f29e07ca80">flag</a> const &amp;, Default &amp;&amp;d)</td></tr>
 <tr class="memdesc:ad276fe47525f232e6697f791ff23564e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the flag a default value.  <br /></td></tr>
 </table>
 <a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
@@ -225,7 +234,7 @@ template&lt;typename Default&gt; </div>
         <tr>
           <td class="memname">raberu_implementation_defined operator| </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a0c0431f1e900b1ad480fa3f7aae3c109">flag</a>&lt; ID &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+          <td class="paramtype"><a class="el" href="#a2ff6074e27e85c3ddf8f50f29e07ca80">flag</a>&lt; ID &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -248,6 +257,10 @@ template&lt;typename Default&gt; </div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,10 +10,13 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: RABERU Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
+<meta property="og:title" content="RABERU - Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,10 +24,11 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
+<meta name="twitter:title" content="RABERU - Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
-<title>raberu: Change Log</title>
+<title>raberu: Changelog</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,12 +37,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -47,13 +57,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -61,6 +73,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/raberu" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -74,7 +90,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">raberu<span id="projectnumber">&#160;v3.0.0</span>
    </div>
-   <div id="projectbrief">Fancy Named Parameter Library</div>
+   <div id="projectbrief">A Man Alone</div>
   </td>
  </tr>
  </tbody>
@@ -135,20 +151,32 @@ $(function(){initNavTree('changelog.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Change Log </div></div>
+  <div class="headertitle"><div class="title">Changelog </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2raberu_2raberu_2doc_2changelog"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+Upcoming version</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Breaking Changes</h2>
+<ul>
+<li>Require CMake 3.24</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Features</h2>
+<ul>
+<li>Add <span class="tt"><a class="el" href="group__raberu__version.html#ga388fa63f6639fe9a92973535f548a719">rbr::version</a></span> and <span class="tt"><a class="el" href="group__raberu__codename.html#gaa289ee8afda44499a68bcedc1310cf48">rbr::codename</a></span></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Version 3.0 - A Man Alone</h1>
 <p>Version 3.0 is a rewrite of <b>RABERU</b> that reduces the compile time and the compiler's memory use on code that includes it (<a class="el" href="compile-time.html" title="Compile-Time Cost">Compile-Time Cost</a>). The rewrite replaces the four keyword classes with <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a></span> and <span class="tt"><a class="el" href="structrbr_1_1flag.html" title="Keyword whose value is its presence.">rbr::flag</a></span>, and changes the interface of the settings, the options, and the literals. These changes break code written for 2.0, hence the major version.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Breaking Changes</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Keywords</h3>
 <ul>
 <li>Replace <span class="tt">rbr::any_keyword</span>, <span class="tt">rbr::checked_keyword</span>, <span class="tt">rbr::typed_keyword</span>, and <span class="tt">rbr::flag_keyword</span> by the classes <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a></span> and <span class="tt"><a class="el" href="structrbr_1_1flag.html" title="Keyword whose value is its presence.">rbr::flag</a></span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
-<li>Restrict a keyword by <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>(id, <a class="el" href="group__raberu__only.html#ga60a85cc46fba7980a2fb6fd7dabba755">rbr::only</a>&lt;T&gt;)</span> or <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>(id, <a class="el" href="group__raberu__if__.html#ga85824b280b25c2643d22c7c99a83192a">rbr::if_</a>&lt;Trait&gt;)</span>, in place of a template argument of <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a></span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
+<li>Restrict a keyword by <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>(id, <a class="el" href="group__raberu__only.html#ga81b107f7ac5c319eb91b26f37d11c769">rbr::only</a>&lt;T&gt;)</span> or <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>(id, <a class="el" href="group__raberu__if__.html#gac7b2c65daa3d5726d2adc374161ee3d4">rbr::if_</a>&lt;Trait&gt;)</span>, in place of a template argument of <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a></span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 <li>Make the one-argument constructors of <span class="tt"><a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call</a></span> and <span class="tt"><a class="el" href="structrbr_1_1flag.html" title="Keyword whose value is its presence.">rbr::flag</a></span> explicit (<a href="https://github.com/jfalcou/raberu/pull/76">#76</a>, <a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 <li>Refuse a value assigned to a flag (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 <li>Pass to <span class="tt">check</span> the type the option stores, without the reference and the qualifiers of a variable (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
@@ -156,29 +184,29 @@ Keywords</h3>
 <li>Remove the members <span class="tt">accept</span>, <span class="tt">accept_default</span>, and <span class="tt">show</span> of the keywords, which only <b>RABERU</b> called (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 <li>Remove the call of a keyword on options, <span class="tt">k(options...)</span>, which <span class="tt">rbr::fetch(k, options...)</span> replaces (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Settings</h3>
 <ul>
-<li>Return a reference to the stored value from <span class="tt">rbr::settings::operator[]</span>, and from <span class="tt"><a class="el" href="group__raberu__fetch.html#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a></span> on a <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a></span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
+<li>Return a reference to the stored value from <span class="tt">rbr::settings::operator[]</span>, and from <span class="tt"><a class="el" href="group__raberu__fetch.html#ga19b39867f0a9cea33da0a43bf08fb099">rbr::fetch</a></span> on a <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a></span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 <li>Check the result type of the function given to <span class="tt"><a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call</a></span> against the type a keyword accepts (<a href="https://github.com/jfalcou/raberu/pull/78">#78</a>)</li>
 <li>Convert the default of <span class="tt">k | v</span> by the custom <span class="tt">operator=</span> of the keyword when it accepts <span class="tt">v</span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Options and Literals</h3>
 <ul>
 <li>Rename the member <span class="tt">contents</span> of <span class="tt"><a class="el" href="structrbr_1_1option.html" title="Value bound to a keyword.">rbr::option</a></span> to <span class="tt">value</span>, and its type <span class="tt">stored_value_type</span> to <span class="tt">value_type</span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 <li>Make <span class="tt"><a class="el" href="structrbr_1_1literals_1_1str.html" title="String usable as a template argument.">rbr::literals::str</a></span> a template on the number of characters, with <span class="tt">data()</span> in place of <span class="tt">value()</span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Build</h3>
 <ul>
 <li>Include <span class="tt">&lt;cstddef&gt;</span> and <span class="tt">&lt;type_traits&gt;</span> alone, without <span class="tt">&lt;ostream&gt;</span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 <li>Ship <b>RABERU</b> as the single header <span class="tt">raberu/raberu.hpp</span>, and keep the 2.0 header on the branch <span class="tt">standalone</span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Upgrading from 2.0</h2>
 <ol type="1">
-<li>Replace <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>&lt;int&gt;("width"_id)</span> by <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>("width"_id, <a class="el" href="group__raberu__only.html#ga60a85cc46fba7980a2fb6fd7dabba755">rbr::only</a>&lt;int&gt;)</span>, and <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>&lt;is_big&gt;("large"_id)</span> by <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>("large"_id, <a class="el" href="group__raberu__if__.html#ga85824b280b25c2643d22c7c99a83192a">rbr::if_</a>&lt;is_big&gt;)</span>.</li>
+<li>Replace <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>&lt;int&gt;("width"_id)</span> by <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>("width"_id, <a class="el" href="group__raberu__only.html#ga81b107f7ac5c319eb91b26f37d11c769">rbr::only</a>&lt;int&gt;)</span>, and <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>&lt;is_big&gt;("large"_id)</span> by <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>("large"_id, <a class="el" href="group__raberu__if__.html#gac7b2c65daa3d5726d2adc374161ee3d4">rbr::if_</a>&lt;is_big&gt;)</span>.</li>
 <li>Pass a flag alone, <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>("modal"_fl)</span> in place of <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>("modal"_fl = true)</span>, and leave it out of the settings in place of <span class="tt">"modal"_fl = false</span>.</li>
 <li>Replace <span class="tt">decltype(s[k])</span> by <span class="tt">std::remove_cvref_t&lt;decltype(s[k])&gt;</span> where the value type is needed.</li>
 <li>Replace an option's member <span class="tt">contents</span> by <span class="tt">value</span>, and its type <span class="tt">stored_value_type</span> by <span class="tt">value_type</span>.</li>
@@ -189,48 +217,48 @@ Upgrading from 2.0</h2>
 <li>Include <span class="tt">&lt;ostream&gt;</span> or <span class="tt">&lt;iostream&gt;</span> in a file that writes an <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a></span> to a stream.</li>
 <li>Take the single header from <span class="tt">include/raberu/raberu.hpp</span> at the tag <span class="tt">v3.0.0</span>, in place of the branch <span class="tt">standalone</span>.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Features</h2>
 <ul>
 <li>Compute a default value by a function object called with the settings, <span class="tt">k | f</span>, which replaces the deprecated <span class="tt"><a class="el" href="structrbr_1_1call.html" title="Wrapper of a function that computes the default value of a keyword.">rbr::call</a></span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 <li>Store a reference for <span class="tt">std::ref(x)</span> and <span class="tt">std::cref(x)</span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 <li>Accept names of any length in <span class="tt">_kw</span>, <span class="tt">_fl</span>, and <span class="tt">_id</span>, and remove <span class="tt">RBR_MAX_LITERAL_SIZE</span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 <li>Add the concept <span class="tt"><a class="el" href="conceptrbr_1_1concepts_1_1flag.html" title="Keyword whose value is its presence.">rbr::concepts::flag</a></span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
-<li>Add the check <span class="tt"><a class="el" href="group__raberu__like.html#gaa5f7f78e51359561696c33d89c008c85">rbr::like</a>&lt;T&gt;</span>, which accepts a <span class="tt">T</span> and the references to it (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
-<li>Add <span class="tt"><a class="el" href="group__raberu__apply.html#ga687595afa184e9b1516635eb08f85206">rbr::apply</a></span>, which calls a function with the options of a <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a></span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
+<li>Add the check <span class="tt"><a class="el" href="group__raberu__like.html#ga745f05d78c81828c40615f10ce002a4a">rbr::like</a>&lt;T&gt;</span>, which accepts a <span class="tt">T</span> and the references to it (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
+<li>Add <span class="tt"><a class="el" href="group__raberu__apply.html#ga284eeabe8f58279b4ade357b04a7e136">rbr::apply</a></span>, which calls a function with the options of a <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a></span> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
-Compile Time</h2>
-<ul>
-<li>Reduce the compile time and the compiler's memory use on code that includes <b>RABERU</b> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
-</ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Fixes</h2>
 <ul>
 <li>Disable the unit tests by default when <b>RABERU</b> is built from another project (<a href="https://github.com/jfalcou/raberu/pull/78">#78</a>)</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+Compile Time</h2>
+<ul>
+<li>Reduce the compile time and the compiler's memory use on code that includes <b>RABERU</b> (<a href="https://github.com/jfalcou/raberu/pull/79">#79</a>)</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Version 2.0 - Past Prologue</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Breaking Changes</h2>
 <ul>
 <li>Move the header to <span class="tt">&lt;raberu/raberu.hpp&gt;</span>, require CMake 3.22, and fetch copacabana at the configuration (<a href="https://github.com/jfalcou/raberu/pull/23">#23</a>)</li>
 <li>Take the checker of <span class="tt">rbr::checked_keyword</span> and <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a></span> as a template with one type parameter and a member <span class="tt">value</span>, and remove <span class="tt">rbr::concepts::type_checker</span> (<a href="https://github.com/jfalcou/raberu/pull/12">#12</a>)</li>
 <li>Limit the names given to <span class="tt">_kw</span>, <span class="tt">_fl</span>, and <span class="tt">_id</span> to 31 characters, one less than the macro <span class="tt">RBR_MAX_LITERAL_SIZE</span>, and replace <span class="tt">rbr::literals::str_&lt;N&gt;</span> by <span class="tt"><a class="el" href="structrbr_1_1literals_1_1str.html" title="String usable as a template argument.">rbr::literals::str</a></span> (<a href="https://github.com/jfalcou/raberu/pull/21">#21</a>)</li>
-<li>Return a <span class="tt">bool</span> from <span class="tt"><a class="el" href="structrbr_1_1settings.html#af0846d457f7a1b4a61b2576e8abf6730" title="Checks whether the settings have an option of a keyword.">rbr::settings::contains</a></span>, and store the value of a flag as a <span class="tt">bool</span>, in place of a <span class="tt">std::bool_constant</span> (<a href="https://github.com/jfalcou/raberu/pull/29">#29</a>)</li>
+<li>Return a <span class="tt">bool</span> from <span class="tt"><a class="el" href="structrbr_1_1settings.html#ac88523ce7ebdfa495a295bc66f3e19a0" title="Checks whether the settings have an option of a keyword.">rbr::settings::contains</a></span>, and store the value of a flag as a <span class="tt">bool</span>, in place of a <span class="tt">std::bool_constant</span> (<a href="https://github.com/jfalcou/raberu/pull/29">#29</a>)</li>
 <li>Move from the MIT license to the Boost Software License 1.0 (<a href="https://github.com/jfalcou/raberu/commit/8243916a7e9e3f06c2734c8a1e794f9cf6221043">8243916</a>)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Features</h2>
 <ul>
 <li>Add <span class="tt"><a class="el" href="structrbr_1_1is__equivalent.html" title="Checks the equivalence of two rbr::settings.">rbr::is_equivalent</a></span> and <span class="tt">rbr::is_equivalent_v</span>, for comparing the keywords of two settings (<a href="https://github.com/jfalcou/raberu/pull/14">#14</a>)</li>
-<li>Display a custom keyword by its member <span class="tt">identifier</span>, and evaluate <span class="tt"><a class="el" href="group__raberu__keywords.html#ga97a0e5a760fdbe8cd06c0ff3445d534f">rbr::keywords</a></span> and <span class="tt"><a class="el" href="group__raberu__values.html#ga5b978ec4d04169061ddc954c65378e77">rbr::values</a></span> in constant expressions (<a href="https://github.com/jfalcou/raberu/pull/21">#21</a>)</li>
-<li>Add <span class="tt">rbr::result::merge_t</span> and <span class="tt">rbr::result::drop_t</span>, the types of the results of <span class="tt"><a class="el" href="group__raberu__merge.html#gaa2735d9d8ee12cc1c817ad91ba393be2">rbr::merge</a></span> and <span class="tt"><a class="el" href="group__raberu__drop.html#ga73b963d36d9f14875bf91991cd5001a2">rbr::drop</a></span> (<a href="https://github.com/jfalcou/raberu/pull/23">#23</a>)</li>
+<li>Display a custom keyword by its member <span class="tt">identifier</span>, and evaluate <span class="tt"><a class="el" href="group__raberu__keywords.html#ga37d527b7b24fddecee70a7989be94ed0">rbr::keywords</a></span> and <span class="tt"><a class="el" href="group__raberu__values.html#gaa6dc1e66cb7eddaa132857864b246adf">rbr::values</a></span> in constant expressions (<a href="https://github.com/jfalcou/raberu/pull/21">#21</a>)</li>
+<li>Add <span class="tt">rbr::result::merge_t</span> and <span class="tt">rbr::result::drop_t</span>, the types of the results of <span class="tt"><a class="el" href="group__raberu__merge.html#gacffe2ff7bf90db1c277beac7449f63e0">rbr::merge</a></span> and <span class="tt"><a class="el" href="group__raberu__drop.html#ga11683e03f6029c4fd154e61ff2cf6ae1">rbr::drop</a></span> (<a href="https://github.com/jfalcou/raberu/pull/23">#23</a>)</li>
 <li>Install a CMake package, for <span class="tt">find_package(raberu)</span> (<a href="https://github.com/jfalcou/raberu/pull/26">#26</a>)</li>
 <li>Publish the library as a single header <span class="tt">raberu.hpp</span>, on the branch <span class="tt">standalone</span> (<a href="https://github.com/jfalcou/raberu/pull/33">#33</a>)</li>
 <li>Add the CMake option <span class="tt">RABERU_EXTERNAL_DEPENDENCIES</span>, for taking copacabana and TTS from the environment (<a href="https://github.com/jfalcou/raberu/pull/64">#64</a>)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Fixes</h2>
 <ul>
 <li>Fix <span class="tt">rbr::result::fetch_t</span> on types derived from <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a></span> (<a href="https://github.com/jfalcou/raberu/commit/c5290e98c5e18288fed33ea14ce1590be49e2d92">c5290e9</a>)</li>
@@ -239,24 +267,24 @@ Fixes</h2>
 <li>Fix <span class="tt">rbr::result::fetch_t</span> on values without a default constructor (<a href="https://github.com/jfalcou/raberu/pull/19">#19</a>)</li>
 <li>Fix the type names displayed under MSVC (<a href="https://github.com/jfalcou/raberu/pull/68">#68</a>)</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Version 1.1.1 - Emissary</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
-Bug Fixes</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+Fixes</h2>
 <ul>
 <li>Fix the installation of <span class="tt">raberu.hpp</span> by <span class="tt">cmake --install</span>.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 Version 1.1 - Emissary</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
-Bug Fixes</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+Fixes</h2>
 <ul>
 <li>Moved from <span class="tt">pragma once</span> to <span class="tt">#ifndef</span> to allow for multiple raberu files to coexist in multiple projects.</li>
 <li>Fixed a regression in Visual Studio that affected ability to run tests.</li>
 <li>Fix #6 - Compile-time ID are now properly displayed and compared without any issues due to terminal <span class="tt">\0</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
-New Features</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+Features</h2>
 <ul>
 <li>Fix #4 - Simplify and generalize custom keyword generation A new CRTP class <span class="tt"><a class="el" href="structrbr_1_1as__keyword.html" title="Base class of the keywords.">rbr::as_keyword</a></span> streamlines the definition of compact keyword by users while supporting the whole range of built-in keywords. Associated documentation has been updated.</li>
 <li><p class="startli">Fix #2 - Implement direct keyword value access Keyword can now fetch themselves from a bundles of options. E.g</p>
@@ -265,18 +293,22 @@ New Features</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">auto</span> x = coord_(coord_ = <span class="stringliteral">&quot;Jane&quot;</span>s, is_modal_);</div>
 </div><!-- fragment --></li>
-<li>Fix #5 - Mass extractors for keyword and values <span class="tt"><a class="el" href="group__raberu__keywords.html#ga97a0e5a760fdbe8cd06c0ff3445d534f">rbr::keywords</a></span> and <span class="tt"><a class="el" href="group__raberu__values.html#ga5b978ec4d04169061ddc954c65378e77">rbr::values</a></span> can be used to retrieve a tuple-like object containing all the keywords or values from a bundle of options.</li>
-<li><span class="tt">rbr::get_type</span> is removed and is replaced by <span class="tt"><a class="el" href="group__raberu__fetch.html#gafeb7bcc45bac27f10967ce34747419fc">rbr::fetch</a></span> and <span class="tt">rbr::result::fetch_t</span>. This functions provides an infix syntax for options access.</li>
+<li>Fix #5 - Mass extractors for keyword and values <span class="tt"><a class="el" href="group__raberu__keywords.html#ga37d527b7b24fddecee70a7989be94ed0">rbr::keywords</a></span> and <span class="tt"><a class="el" href="group__raberu__values.html#gaa6dc1e66cb7eddaa132857864b246adf">rbr::values</a></span> can be used to retrieve a tuple-like object containing all the keywords or values from a bundle of options.</li>
+<li><span class="tt">rbr::get_type</span> is removed and is replaced by <span class="tt"><a class="el" href="group__raberu__fetch.html#ga19b39867f0a9cea33da0a43bf08fb099">rbr::fetch</a></span> and <span class="tt">rbr::result::fetch_t</span>. This functions provides an infix syntax for options access.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Version 1.0 - Emissary</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 First autonomous public release.</h2>
 <p><b>RABERU</b> (ラベル組) is now independent of the OFW repository. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

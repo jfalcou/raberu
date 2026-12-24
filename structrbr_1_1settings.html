@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,10 +10,13 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: RABERU Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
+<meta property="og:title" content="RABERU - Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,10 +24,11 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
+<meta name="twitter:title" content="RABERU - Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
-<title>raberu: rbr::settings&lt; Options &gt; Struct Template Reference</title>
+<title>raberu: settings&lt; Options &gt; Struct Template Reference</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,12 +37,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -47,13 +57,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -61,6 +73,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/raberu" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -74,7 +90,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">raberu<span id="projectnumber">&#160;v3.0.0</span>
    </div>
-   <div id="projectbrief">Fancy Named Parameter Library</div>
+   <div id="projectbrief">A Man Alone</div>
   </td>
  </tr>
  </tbody>
@@ -140,25 +156,21 @@ $(function(){initNavTree('structrbr_1_1settings.html','','structrbr_1_1settings-
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="#friends">Friends</a> &#124;
 <a href="structrbr_1_1settings-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">rbr::settings&lt; Options &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__stng.html">Settings</a></div></div></div>
+  <div class="headertitle"><div class="title">settings&lt; Options &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__raberu__main.html">Main RABERU components</a> &raquo; <a class="el" href="group__raberu__stng.html">Settings</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p><code>#include &lt;raberu/raberu.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename... Options&gt;<br />
 struct rbr::settings&lt; Options &gt;</div><p>Group of options. </p>
-<p>Each <a class="el" href="conceptrbr_1_1concepts_1_1keyword.html" title="rbr::concepts::keyword">keyword</a> has at most one <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="rbr::concepts::option">option</a> in the settings.</p>
+<p>Each <a class="el" href="conceptrbr_1_1concepts_1_1keyword.html" title="keyword">keyword</a> has at most one <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="option">option</a> in the settings.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Options</td><td>Types of the options</td></tr>
   </table>
   </dd>
 </dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
-Example:</h2>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
@@ -166,7 +178,7 @@ Example:</h2>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordtype">int</span> i = 77;</div>
-<div class="line">  <span class="keyword">auto</span> options = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl);</div>
+<div class="line">  <span class="keyword">auto</span> options = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; options[<span class="stringliteral">&quot;size&quot;</span>_kw] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; options[<span class="stringliteral">&quot;transparent&quot;</span>_fl] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
@@ -175,52 +187,50 @@ Example:</h2>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;i = &quot;</span> &lt;&lt; i &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
-<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
-</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__raberu__drop.html#ga73b963d36d9f14875bf91991cd5001a2">rbr::drop</a> </dd>
+</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__raberu__drop.html#ga11683e03f6029c4fd154e61ff2cf6ae1">rbr::drop</a> </dd>
 <dd>
-<a class="el" href="group__raberu__merge.html#gaa2735d9d8ee12cc1c817ad91ba393be2">rbr::merge</a> </dd></dl>
+<a class="el" href="group__raberu__merge.html#gacffe2ff7bf90db1c277beac7449f63e0">rbr::merge</a> </dd></dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:af0ad5dc533dd37f385f213c3d50886be" id="r_af0ad5dc533dd37f385f213c3d50886be"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword K&gt; </td></tr>
-<tr class="memitem:af0ad5dc533dd37f385f213c3d50886be template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#af0ad5dc533dd37f385f213c3d50886be">operator[]</a> (K const &amp;k) const noexcept</td></tr>
-<tr class="memdesc:af0ad5dc533dd37f385f213c3d50886be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves a value via a keyword.  <br /></td></tr>
-<tr class="memitem:ad3f8f812cb98d0a9dfc83d670f48288d" id="r_ad3f8f812cb98d0a9dfc83d670f48288d"><td class="memTemplParams" colspan="2">template&lt;typename K, typename D&gt; </td></tr>
-<tr class="memitem:ad3f8f812cb98d0a9dfc83d670f48288d template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#ad3f8f812cb98d0a9dfc83d670f48288d">operator[]</a> (raberu_implementation_defined const &amp;d) const</td></tr>
-<tr class="memdesc:ad3f8f812cb98d0a9dfc83d670f48288d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves a value via a keyword with a default.  <br /></td></tr>
-<tr class="memitem:af84874e6f722cdd76ae580ef59a15c60" id="r_af84874e6f722cdd76ae580ef59a15c60"><td class="memItemLeft"><a id="af84874e6f722cdd76ae580ef59a15c60" name="af84874e6f722cdd76ae580ef59a15c60"></a>
+<tr class="memitem:a76caab00ed5cabe4d696e324c0406653" id="r_a76caab00ed5cabe4d696e324c0406653"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword K&gt; </td></tr>
+<tr class="memitem:a76caab00ed5cabe4d696e324c0406653 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#a76caab00ed5cabe4d696e324c0406653">operator[]</a> (K const &amp;k) const noexcept</td></tr>
+<tr class="memdesc:a76caab00ed5cabe4d696e324c0406653"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves a value via a keyword.  <br /></td></tr>
+<tr class="memitem:a62d131cbedca12e86716f13393439c12" id="r_a62d131cbedca12e86716f13393439c12"><td class="memTemplParams" colspan="2">template&lt;typename K, typename D&gt; </td></tr>
+<tr class="memitem:a62d131cbedca12e86716f13393439c12 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#a62d131cbedca12e86716f13393439c12">operator[]</a> (raberu_implementation_defined const &amp;d) const</td></tr>
+<tr class="memdesc:a62d131cbedca12e86716f13393439c12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves a value via a keyword with a default.  <br /></td></tr>
+<tr class="memitem:a2068636f9c0ee2b424cf21659cce5a6e" id="r_a2068636f9c0ee2b424cf21659cce5a6e"><td class="memItemLeft"><a id="a2068636f9c0ee2b424cf21659cce5a6e" name="a2068636f9c0ee2b424cf21659cce5a6e"></a>
 constexpr&#160;</td><td class="memItemRight"><b>settings</b> (Options const &amp;... os)</td></tr>
-<tr class="memdesc:af84874e6f722cdd76ae580ef59a15c60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the settings from a copy of each option, and fails to compile if two options have the same keyword. <br /></td></tr>
+<tr class="memdesc:a2068636f9c0ee2b424cf21659cce5a6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the settings from a copy of each option, and fails to compile if two options have the same keyword. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:af0846d457f7a1b4a61b2576e8abf6730" id="r_af0846d457f7a1b4a61b2576e8abf6730"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword K&gt; </td></tr>
-<tr class="memitem:af0846d457f7a1b4a61b2576e8abf6730 template"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#af0846d457f7a1b4a61b2576e8abf6730">contains</a> (K const &amp;k) noexcept</td></tr>
-<tr class="memdesc:af0846d457f7a1b4a61b2576e8abf6730"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have an option of a keyword.  <br /></td></tr>
-<tr class="memitem:a9a3d17e404107caea455c2a1a2f1a914" id="r_a9a3d17e404107caea455c2a1a2f1a914"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword... Ks&gt; </td></tr>
-<tr class="memitem:a9a3d17e404107caea455c2a1a2f1a914 template"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a9a3d17e404107caea455c2a1a2f1a914">contains_any</a> (Ks const &amp;... ks) noexcept</td></tr>
-<tr class="memdesc:a9a3d17e404107caea455c2a1a2f1a914"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have an option of at least one of the given keywords.  <br /></td></tr>
-<tr class="memitem:a0a11b3b653f26471448f147afb48b7d1" id="r_a0a11b3b653f26471448f147afb48b7d1"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword... Ks&gt; </td></tr>
-<tr class="memitem:a0a11b3b653f26471448f147afb48b7d1 template"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a0a11b3b653f26471448f147afb48b7d1">contains_none</a> (Ks const &amp;... ks) noexcept</td></tr>
-<tr class="memdesc:a0a11b3b653f26471448f147afb48b7d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have no option of any of the given keywords.  <br /></td></tr>
-<tr class="memitem:a43b09b4729f392d3ce0ca543aad41faf" id="r_a43b09b4729f392d3ce0ca543aad41faf"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword... Ks&gt; </td></tr>
-<tr class="memitem:a43b09b4729f392d3ce0ca543aad41faf template"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a43b09b4729f392d3ce0ca543aad41faf">contains_only</a> (Ks const &amp;... ks) noexcept</td></tr>
-<tr class="memdesc:a43b09b4729f392d3ce0ca543aad41faf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have options of the given keywords only.  <br /></td></tr>
-<tr class="memitem:acec32c72f67a4a4dc4a3516fb6022993" id="r_acec32c72f67a4a4dc4a3516fb6022993"><td class="memItemLeft"><a id="acec32c72f67a4a4dc4a3516fb6022993" name="acec32c72f67a4a4dc4a3516fb6022993"></a>
+<tr class="memitem:ac88523ce7ebdfa495a295bc66f3e19a0" id="r_ac88523ce7ebdfa495a295bc66f3e19a0"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword K&gt; </td></tr>
+<tr class="memitem:ac88523ce7ebdfa495a295bc66f3e19a0 template"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ac88523ce7ebdfa495a295bc66f3e19a0">contains</a> (K const &amp;k) noexcept</td></tr>
+<tr class="memdesc:ac88523ce7ebdfa495a295bc66f3e19a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have an option of a keyword.  <br /></td></tr>
+<tr class="memitem:a165ed208947ce1930d762ca3304bbc23" id="r_a165ed208947ce1930d762ca3304bbc23"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword... Ks&gt; </td></tr>
+<tr class="memitem:a165ed208947ce1930d762ca3304bbc23 template"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a165ed208947ce1930d762ca3304bbc23">contains_any</a> (Ks const &amp;... ks) noexcept</td></tr>
+<tr class="memdesc:a165ed208947ce1930d762ca3304bbc23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have an option of at least one of the given keywords.  <br /></td></tr>
+<tr class="memitem:a3fc7d4aa5633f02af8a1b40c958ada17" id="r_a3fc7d4aa5633f02af8a1b40c958ada17"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword... Ks&gt; </td></tr>
+<tr class="memitem:a3fc7d4aa5633f02af8a1b40c958ada17 template"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a3fc7d4aa5633f02af8a1b40c958ada17">contains_none</a> (Ks const &amp;... ks) noexcept</td></tr>
+<tr class="memdesc:a3fc7d4aa5633f02af8a1b40c958ada17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have no option of any of the given keywords.  <br /></td></tr>
+<tr class="memitem:a1e9534d5356126fded94da68090af5f6" id="r_a1e9534d5356126fded94da68090af5f6"><td class="memTemplParams" colspan="2">template&lt;concepts::keyword... Ks&gt; </td></tr>
+<tr class="memitem:a1e9534d5356126fded94da68090af5f6 template"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a1e9534d5356126fded94da68090af5f6">contains_only</a> (Ks const &amp;... ks) noexcept</td></tr>
+<tr class="memdesc:a1e9534d5356126fded94da68090af5f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the settings have options of the given keywords only.  <br /></td></tr>
+<tr class="memitem:aceaa4487bc7422a32ca6d394aecf10de" id="r_aceaa4487bc7422a32ca6d394aecf10de"><td class="memItemLeft"><a id="aceaa4487bc7422a32ca6d394aecf10de" name="aceaa4487bc7422a32ca6d394aecf10de"></a>
 static constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>size</b> () noexcept</td></tr>
-<tr class="memdesc:acec32c72f67a4a4dc4a3516fb6022993"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of options in the settings. <br /></td></tr>
+<tr class="memdesc:aceaa4487bc7422a32ca6d394aecf10de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of options in the settings. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
 <tr class="memitem:a6523ef801ab2243744f4ddaebb1d9706" id="r_a6523ef801ab2243744f4ddaebb1d9706"><td class="memTemplParams" colspan="2"><a id="a6523ef801ab2243744f4ddaebb1d9706" name="a6523ef801ab2243744f4ddaebb1d9706"></a>
 template&lt;typename OS&gt; </td></tr>
-<tr class="memitem:a6523ef801ab2243744f4ddaebb1d9706 template"><td class="memItemLeft">OS &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (OS &amp;os, <a class="el" href="#af84874e6f722cdd76ae580ef59a15c60">settings</a> const &amp;s)</td></tr>
+<tr class="memitem:a6523ef801ab2243744f4ddaebb1d9706 template"><td class="memItemLeft">OS &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (OS &amp;os, <a class="el" href="#a2068636f9c0ee2b424cf21659cce5a6e">settings</a> const &amp;s)</td></tr>
 <tr class="memdesc:a6523ef801ab2243744f4ddaebb1d9706"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes each option of the settings to an output stream, one per line. <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="af0846d457f7a1b4a61b2576e8abf6730" name="af0846d457f7a1b4a61b2576e8abf6730"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af0846d457f7a1b4a61b2576e8abf6730">&#9670;&#160;</a></span>contains()</h2>
+<a id="ac88523ce7ebdfa495a295bc66f3e19a0" name="ac88523ce7ebdfa495a295bc66f3e19a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac88523ce7ebdfa495a295bc66f3e19a0">&#9670;&#160;</a></span>contains()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -233,7 +243,7 @@ template&lt;concepts::keyword K&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr bool <a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Options &gt;::contains </td>
+          <td class="memname">constexpr bool contains </td>
           <td>(</td>
           <td class="paramtype">K const &amp;</td>          <td class="paramname"><span class="paramname"><em>k</em></span></td><td>)</td>
           <td></td>
@@ -253,11 +263,9 @@ template&lt;concepts::keyword K&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have an option of <span class="tt">k</span>, <span class="tt">false</span> otherwise. </dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
-Example:</h2>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have an option of <span class="tt">k</span>, <span class="tt">false</span> otherwise. <h2 class="groupheader">Example </h2>
+</dd></dl>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
@@ -275,12 +283,11 @@ Example:</h2>
 <div class="line">  check_contains(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;malus&quot;</span>_kw = 3.5));</div>
 <div class="line">  check_contains(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(<span class="stringliteral">&quot;malus&quot;</span>_kw = 6.5, <span class="stringliteral">&quot;value&quot;</span>_kw = 17));</div>
 <div class="line">}</div>
-<div class="ttc" id="astructrbr_1_1settings_html"><div class="ttname"><a href="structrbr_1_1settings.html">rbr::settings</a></div><div class="ttdoc">Group of options.</div><div class="ttdef"><b>Definition</b> raberu.hpp:890</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="a9a3d17e404107caea455c2a1a2f1a914" name="a9a3d17e404107caea455c2a1a2f1a914"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9a3d17e404107caea455c2a1a2f1a914">&#9670;&#160;</a></span>contains_any()</h2>
+<a id="a165ed208947ce1930d762ca3304bbc23" name="a165ed208947ce1930d762ca3304bbc23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a165ed208947ce1930d762ca3304bbc23">&#9670;&#160;</a></span>contains_any()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -293,7 +300,7 @@ template&lt;concepts::keyword... Ks&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr bool <a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Options &gt;::contains_any </td>
+          <td class="memname">constexpr bool contains_any </td>
           <td>(</td>
           <td class="paramtype">Ks const &amp;...</td>          <td class="paramname"><span class="paramname"><em>ks</em></span></td><td>)</td>
           <td></td>
@@ -313,11 +320,9 @@ template&lt;concepts::keyword... Ks&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have an option of at least one of the <span class="tt">ks</span>, <span class="tt">false</span> otherwise. </dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
-Example:</h2>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have an option of at least one of the <span class="tt">ks</span>, <span class="tt">false</span> otherwise. <h2 class="groupheader">Example </h2>
+</dd></dl>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
@@ -339,8 +344,8 @@ Example:</h2>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="a0a11b3b653f26471448f147afb48b7d1" name="a0a11b3b653f26471448f147afb48b7d1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0a11b3b653f26471448f147afb48b7d1">&#9670;&#160;</a></span>contains_none()</h2>
+<a id="a3fc7d4aa5633f02af8a1b40c958ada17" name="a3fc7d4aa5633f02af8a1b40c958ada17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fc7d4aa5633f02af8a1b40c958ada17">&#9670;&#160;</a></span>contains_none()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -353,7 +358,7 @@ template&lt;concepts::keyword... Ks&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr bool <a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Options &gt;::contains_none </td>
+          <td class="memname">constexpr bool contains_none </td>
           <td>(</td>
           <td class="paramtype">Ks const &amp;...</td>          <td class="paramname"><span class="paramname"><em>ks</em></span></td><td>)</td>
           <td></td>
@@ -373,11 +378,9 @@ template&lt;concepts::keyword... Ks&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have no option of any of the <span class="tt">ks</span>, <span class="tt">false</span> otherwise. </dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
-Example:</h2>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have no option of any of the <span class="tt">ks</span>, <span class="tt">false</span> otherwise. <h2 class="groupheader">Example </h2>
+</dd></dl>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
@@ -401,8 +404,8 @@ Example:</h2>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="a43b09b4729f392d3ce0ca543aad41faf" name="a43b09b4729f392d3ce0ca543aad41faf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a43b09b4729f392d3ce0ca543aad41faf">&#9670;&#160;</a></span>contains_only()</h2>
+<a id="a1e9534d5356126fded94da68090af5f6" name="a1e9534d5356126fded94da68090af5f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e9534d5356126fded94da68090af5f6">&#9670;&#160;</a></span>contains_only()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -415,7 +418,7 @@ template&lt;concepts::keyword... Ks&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr bool <a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Options &gt;::contains_only </td>
+          <td class="memname">constexpr bool contains_only </td>
           <td>(</td>
           <td class="paramtype">Ks const &amp;...</td>          <td class="paramname"><span class="paramname"><em>ks</em></span></td><td>)</td>
           <td></td>
@@ -435,11 +438,9 @@ template&lt;concepts::keyword... Ks&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have no option of a keyword other than the <span class="tt">ks</span>, <span class="tt">false</span> otherwise. The settings can lack an option for some of the <span class="tt">ks</span>. </dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
-Example:</h2>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the settings have no option of a keyword other than the <span class="tt">ks</span>, <span class="tt">false</span> otherwise. The settings can lack an option for some of the <span class="tt">ks</span>. <h2 class="groupheader">Example </h2>
+</dd></dl>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
@@ -463,8 +464,8 @@ Example:</h2>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="af0ad5dc533dd37f385f213c3d50886be" name="af0ad5dc533dd37f385f213c3d50886be"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af0ad5dc533dd37f385f213c3d50886be">&#9670;&#160;</a></span>operator[]() <span class="overload">[1/2]</span></h2>
+<a id="a76caab00ed5cabe4d696e324c0406653" name="a76caab00ed5cabe4d696e324c0406653"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76caab00ed5cabe4d696e324c0406653">&#9670;&#160;</a></span>operator[]() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -477,7 +478,7 @@ template&lt;concepts::keyword K&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">decltype(auto) <a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Options &gt;::operator[] </td>
+          <td class="memname">decltype(auto) operator[] </td>
           <td>(</td>
           <td class="paramtype">K const &amp;</td>          <td class="paramname"><span class="paramname"><em>k</em></span></td><td>)</td>
           <td> const</td>
@@ -503,18 +504,16 @@ template&lt;concepts::keyword K&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The value bound to <span class="tt">k</span>, or the result given above. </dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
-Example:</h2>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<dl class="section return"><dt>Returns</dt><dd>The value bound to <span class="tt">k</span>, or the result given above. <h2 class="groupheader">Example </h2>
+</dd></dl>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> options = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl);</div>
+<div class="line">  <span class="keyword">auto</span> options = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; options[<span class="stringliteral">&quot;size&quot;</span>_kw] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; options[<span class="stringliteral">&quot;transparent&quot;</span>_fl] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
@@ -523,8 +522,8 @@ Example:</h2>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="ad3f8f812cb98d0a9dfc83d670f48288d" name="ad3f8f812cb98d0a9dfc83d670f48288d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad3f8f812cb98d0a9dfc83d670f48288d">&#9670;&#160;</a></span>operator[]() <span class="overload">[2/2]</span></h2>
+<a id="a62d131cbedca12e86716f13393439c12" name="a62d131cbedca12e86716f13393439c12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62d131cbedca12e86716f13393439c12">&#9670;&#160;</a></span>operator[]() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -537,7 +536,7 @@ template&lt;typename K, typename D&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">decltype(auto) <a class="el" href="structrbr_1_1settings.html">rbr::settings</a>&lt; Options &gt;::operator[] </td>
+          <td class="memname">decltype(auto) operator[] </td>
           <td>(</td>
           <td class="paramtype">raberu_implementation_defined const &amp;</td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
           <td> const</td>
@@ -566,11 +565,9 @@ template&lt;typename K, typename D&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The value bound to <span class="tt">k</span>, or the default value given above. </dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
-Example:</h2>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<dl class="section return"><dt>Returns</dt><dd>The value bound to <span class="tt">k</span>, or the default value given above. <h2 class="groupheader">Example </h2>
+</dd></dl>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
@@ -578,7 +575,7 @@ Example:</h2>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordtype">int</span> i = 77;</div>
-<div class="line">  <span class="keyword">auto</span> options = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl);</div>
+<div class="line">  <span class="keyword">auto</span> options = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; options[<span class="stringliteral">&quot;size&quot;</span>_kw | 10ULL] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; options[<span class="stringliteral">&quot;value&quot;</span>_kw | 13.37] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
@@ -591,6 +588,10 @@ Example:</h2>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

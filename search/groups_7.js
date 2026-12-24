@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['literal_20operators_0',['User-defined literal operators',['../group__raberu__udls.html',1,'']]]
+  ['keywords_0',['Keywords',['../group__raberu__kwds.html',1,'']]],
+  ['keywords_1',['keywords',['../group__raberu__keywords.html',1,'']]]
 ];

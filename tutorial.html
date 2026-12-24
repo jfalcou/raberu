@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,10 +10,13 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: RABERU Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="Named parameters for C++20, constexpr from end to end" />
 <link rel="canonical" href="https://jfalcou.github.io/raberu/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="RABERU - The Fancy Named Parameter Library" />
+<meta property="og:title" content="RABERU - Fancy Named Parameter Library" />
 <meta property="og:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/raberu/" />
@@ -17,10 +24,11 @@
 <meta property="og:site_name" content="RABERU Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RABERU - The Fancy Named Parameter Library" />
+<meta name="twitter:title" content="RABERU - Fancy Named Parameter Library" />
 <meta name="twitter:description" content="RABERU defines and processes named parameters: a protocol for keywords, a type gathering them, and a constexpr-compatible implementation of both." />
 <meta name="twitter:image" content="https://jfalcou.github.io/raberu/card.png" />
-<title>raberu: Named Parameters</title>
+<title>raberu: Tutorial</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,12 +37,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -47,13 +57,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -61,6 +73,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/raberu" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -74,7 +90,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">raberu<span id="projectnumber">&#160;v3.0.0</span>
    </div>
-   <div id="projectbrief">Fancy Named Parameter Library</div>
+   <div id="projectbrief">A Man Alone</div>
   </td>
  </tr>
  </tbody>
@@ -135,64 +151,24 @@ $(function(){initNavTree('tutorial.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Named Parameters </div></div>
+  <div class="headertitle"><div class="title">Tutorial </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="toc"><h3>Table of Contents</h3>
+<div class="textblock"><p><a class="anchor" id="md__2____w_2raberu_2raberu_2doc_2tutorial"></a></p>
+<p>A named parameter is a function argument identified by its name, so the argument order in a call has no effect. In <b>RABERU</b>:</p>
 <ul>
-  <li class="level1">
-    <a href="#tutorial_01">Options and settings </a>
-  </li>
-  <li class="level1">
-    <a href="#tutorial_02">Kinds of keywords </a>
-    <ul>
-      <li class="level2">
-        <a href="#tutorial-keywords">Regular keywords </a>
-      </li>
-      <li class="level2">
-        <a href="#tutorial-flags">Flags </a>
-      </li>
-      <li class="level2">
-        <a href="#tutorial-checked">Checked keywords </a>
-      </li>
-    </ul>
-  </li>
-  <li class="level1">
-    <a href="#tutorial_03">Operations on settings </a>
-    <ul>
-      <li class="level2">
-        <a href="#tutorial-settings">Default values </a>
-      </li>
-      <li class="level2">
-        <a href="#tutorial-contains">Presence of a keyword </a>
-      </li>
-      <li class="level2">
-        <a href="#tutorial-merge">Merge and removal </a>
-      </li>
-      <li class="level2">
-        <a href="#tutorial-stream">Stream insertion </a>
-      </li>
-    </ul>
-  </li>
-</ul>
-</div>
-<div class="textblock"><p>A named parameter is a function argument identified by its name, so the argument order in a call has no effect.</p>
-<p>In <b>RABERU</b>:</p>
-<ul>
-<li>the name of a parameter is a <a class="el" href="conceptrbr_1_1concepts_1_1keyword.html" title="rbr::concepts::keyword">keyword</a>.</li>
-<li>a keyword bound to a value is an <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="rbr::concepts::option">option</a>.</li>
+<li>a parameter name is a <a class="el" href="conceptrbr_1_1concepts_1_1keyword.html" title="keyword">keyword</a>.</li>
+<li>a keyword bound to a value is an <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="option">option</a>.</li>
 <li><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> gathers the options of a call.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="tutorial_01"></a>
+<h1 class="doxsection"><a class="anchor" id="tutorial-options"></a>
 Options and settings</h1>
 <p>A string followed by the suffix <span class="tt">_kw</span>, such as <span class="tt">"letter"_kw</span>, is a keyword. This suffix is a literal operator of the namespace <span class="tt"><a class="el" href="namespacerbr_1_1literals.html" title="RABERU literals namespace">rbr::literals</a></span>.</p>
 <p>Assigning a value to the keyword, as in <span class="tt">"letter"_kw = 'z'</span>, creates an option that stores a copy of the value. <span class="tt">std::ref(x)</span> and <span class="tt">std::cref(x)</span> make the option store a reference to <span class="tt">x</span> instead.</p>
 <dl class="section note"><dt>Note</dt><dd>Arrays decay, so a string literal is stored as a <span class="tt">char const*</span>.</dd></dl>
-<p>A function with named parameters takes its options as parameters, or as a pack, constrained by <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="Type that binds a keyword to a value.">rbr::concepts::option</a>, and gathers them in an <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>.</p>
-<p>An <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> has at most one option per keyword, and a second option of the same keyword is a compilation error.</p>
-<p>The <span class="tt">operator[]</span> of the settings reads the value of each keyword, whatever the order of the options in the call. The function <span class="tt">replicate</span> reads a count by <span class="tt">"replication"_kw</span> and a character by <span class="tt">"letter"_kw</span>, and builds a string of that many copies of the character:</p>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<p>A function with named parameters takes its options one by one or as a parameter pack. The concept <a class="el" href="conceptrbr_1_1concepts_1_1option.html" title="Type that binds a keyword to a value.">rbr::concepts::option</a> constrains them in both forms. The function gathers its options in an <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>, which has at most one option per keyword. Passing a second option with the same keyword is a compilation error.</p>
+<p>The <span class="tt">operator[]</span> of the settings reads the value of each keyword, whatever the option order in the call. The function <span class="tt">replicate</span> reads a count by <span class="tt">"replication"_kw</span> and a character by <span class="tt">"letter"_kw</span>, and builds a string of that many copies of the character:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;string&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
@@ -200,7 +176,7 @@ Options and settings</h1>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> params = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(p0, p1);</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> params = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(p0, p1);</div>
 <div class="line">  <span class="keywordflow">return</span> std::string(params[<span class="stringliteral">&quot;replication&quot;</span>_kw], params[<span class="stringliteral">&quot;letter&quot;</span>_kw]);</div>
 <div class="line">}</div>
 <div class="line"> </div>
@@ -211,19 +187,14 @@ Options and settings</h1>
 <div class="line">  std::cout &lt;&lt; replicate(<span class="stringliteral">&quot;replication&quot;</span>_kw = 9, <span class="stringliteral">&quot;letter&quot;</span>_kw = <span class="charliteral">&#39;z&#39;</span>) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; replicate(<span class="stringliteral">&quot;letter&quot;</span>_kw = <span class="charliteral">&#39;!&#39;</span>, <span class="stringliteral">&quot;replication&quot;</span>_kw = 3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptrbr_1_1concepts_1_1option_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a></div><div class="ttdoc">Type that binds a keyword to a value.</div><div class="ttdef"><b>Definition</b> raberu.hpp:212</div></div>
-<div class="ttc" id="anamespacerbr_1_1literals_html"><div class="ttname"><a href="namespacerbr_1_1literals.html">rbr::literals</a></div><div class="ttdoc">RABERU literals namespace</div></div>
-<div class="ttc" id="anamespacerbr_html_a632b2acd1fc7451c8c443296e4d0da33"><div class="ttname"><a href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a></div><div class="ttdeci">settings(Options const &amp;...) -&gt; settings&lt; Options... &gt;</div><div class="ttdoc">Deduces the type of the settings from its options.</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="tutorial_02"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="tutorial-kinds"></a>
 Kinds of keywords</h1>
 <h2 class="doxsection"><a class="anchor" id="tutorial-keywords"></a>
 Regular keywords</h2>
-<p>A regular keyword accepts a value of any type.</p>
-<p>When the value is a <span class="tt">std::integral_constant</span>, the function reads it at compile time, from the type of the result of <span class="tt">operator[]</span>. That result is a reference to the stored value, so the function <span class="tt">describe</span> removes the reference by <span class="tt">std::remove_cvref_t</span> before it reads the static member <span class="tt">value</span>: <span class="tt">std::remove_cvref_t&lt;decltype(settings[unrolling])&gt;::value</span>.</p>
+<p>A regular keyword accepts a value of any type. When the value is a <span class="tt">std::integral_constant</span>, the function reads it at compile time, from the result type of <span class="tt">operator[]</span>. That result is a reference to the stored value, so the function <span class="tt">describe</span> removes the reference by <span class="tt">std::remove_cvref_t</span> before it reads the static member <span class="tt">value</span>: <span class="tt">std::remove_cvref_t&lt;decltype(settings[unrolling])&gt;::value</span>.</p>
 <p>A keyword that several functions share is stored in an <span class="tt">inline constexpr</span> variable. A misspelled variable name is a compilation error, while a misspelled literal creates another keyword, which the function never reads.</p>
-<p>The literal operator <a class="el" href="group__raberu__literals__id.html" title="rbr::literals::operator&quot;&quot;_id"><span class="tt">&amp;quot;&amp;quot;_id</span></a> of <span class="tt"><a class="el" href="namespacerbr_1_1literals.html" title="RABERU literals namespace">rbr::literals</a></span> forms a keyword identifier, and <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>("threads"_id)</span> creates the same keyword as <span class="tt">"threads"_kw</span>:</p>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<p>The literal operator <a class="el" href="group__raberu__literals__id.html" title="literals::operator&quot;&quot;_id">_id</a> of <span class="tt"><a class="el" href="namespacerbr_1_1literals.html" title="RABERU literals namespace">rbr::literals</a></span> forms a keyword identifier, and <span class="tt"><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a>("threads"_id)</span> creates the same keyword as <span class="tt">"threads"_kw</span>:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
 <div class="line"> </div>
@@ -234,7 +205,7 @@ Regular keywords</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a>... Options&gt; <span class="keywordtype">void</span> describe(Options <span class="keyword">const</span>&amp;... options)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(options...);</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(options...);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// The factor is read at compile time, and the number of threads at run time</span></div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keywordtype">int</span> factor = std::remove_cvref_t&lt;<span class="keyword">decltype</span>(<a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>[unrolling])&gt;::value;</div>
@@ -246,15 +217,11 @@ Regular keywords</h2>
 <div class="line">{</div>
 <div class="line">  describe(unrolling = std::integral_constant&lt;int, 4&gt;{}, threads = 8);</div>
 <div class="line">}</div>
-<div class="ttc" id="astructrbr_1_1keyword_html"><div class="ttname"><a href="structrbr_1_1keyword.html">rbr::keyword</a></div><div class="ttdoc">Keyword made of an identifier.</div><div class="ttdef"><b>Definition</b> raberu.hpp:682</div></div>
-<div class="ttc" id="astructrbr_1_1settings_html"><div class="ttname"><a href="structrbr_1_1settings.html">rbr::settings</a></div><div class="ttdoc">Group of options.</div><div class="ttdef"><b>Definition</b> raberu.hpp:890</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="tutorial-flags"></a>
 Flags</h2>
-<p>A flag is a keyword without a value, which a call passes alone. The literal <span class="tt">_fl</span> and the class <a class="el" href="structrbr_1_1flag.html" title="Keyword whose value is its presence.">rbr::flag</a> create one.</p>
-<p>A flag has no <span class="tt">operator=</span>, so <span class="tt">"is_modal"_fl = false</span> does not compile.</p>
-<p>The <span class="tt">operator[]</span> of <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> returns a <span class="tt">bool</span> for a flag, <span class="tt">true</span> when the flag is among the options and <span class="tt">false</span> otherwise:</p>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<p>A flag is a keyword without a value: a call contains the flag itself, without an assignment. The literal <span class="tt">_fl</span> and the class <a class="el" href="structrbr_1_1flag.html" title="Keyword whose value is its presence.">rbr::flag</a> create one. A flag has no <span class="tt">operator=</span>, so <span class="tt">"is_modal"_fl = false</span> does not compile.</p>
+<p>For a flag without a default value, the <span class="tt">operator[]</span> of <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> returns <span class="tt">true</span> when the flag is among the options and <span class="tt">false</span> otherwise:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
@@ -264,7 +231,7 @@ Flags</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a>... Params&gt; <span class="keywordtype">void</span> check_options(Params <span class="keyword">const</span>&amp;... ps)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> s = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(ps...);</div>
+<div class="line">  <span class="keyword">auto</span> s = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(ps...);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Modal window: &quot;</span> &lt;&lt; std::boolalpha &lt;&lt; s[is_modal] &lt;&lt; <span class="stringliteral">&quot; - &quot;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;autosave: &quot;</span> &lt;&lt; s[autosave] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
@@ -277,18 +244,16 @@ Flags</h2>
 <div class="line">  check_options(autosave, is_modal);</div>
 <div class="line">  check_options(is_modal, autosave);</div>
 <div class="line">}</div>
-<div class="ttc" id="astructrbr_1_1flag_html"><div class="ttname"><a href="structrbr_1_1flag.html">rbr::flag</a></div><div class="ttdoc">Keyword whose value is its presence.</div><div class="ttdef"><b>Definition</b> raberu.hpp:744</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="tutorial-checked"></a>
 Checked keywords</h2>
-<p><a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a> takes an optional second argument after the identifier, which restricts the values of the keyword:</p>
+<p>After the identifier, <a class="el" href="structrbr_1_1keyword.html" title="Keyword made of an identifier.">rbr::keyword</a> takes an optional second argument that restricts the keyword's values:</p>
 <ul>
-<li>with <a class="el" href="group__raberu__only.html" title="rbr::only">rbr::only&lt;T&gt;</a>, the keyword accepts the values of type <span class="tt">T</span>, const or not, and no conversion applies.</li>
-<li>with <a class="el" href="group__raberu__like.html" title="rbr::like">rbr::like&lt;T&gt;</a>, the keyword also accepts <span class="tt">std::ref(x)</span> and <span class="tt">std::cref(x)</span> for an <span class="tt">x</span> of type <span class="tt">T</span>.</li>
-<li>with <a class="el" href="group__raberu__if__.html" title="rbr::if_">rbr::if_&lt;F&gt;</a>, where <span class="tt">F</span> is a template of one type parameter, the keyword accepts the values of the types <span class="tt">T</span> for which <span class="tt">F&lt;T&gt;::value</span> is <span class="tt">true</span>.</li>
+<li>with <a class="el" href="group__raberu__only.html" title="only">rbr::only&lt;T&gt;</a>, the keyword accepts the values of type <span class="tt">T</span>, const or not, and no conversion applies.</li>
+<li>with <a class="el" href="group__raberu__like.html" title="like">rbr::like&lt;T&gt;</a>, the keyword also accepts <span class="tt">std::ref(x)</span> and <span class="tt">std::cref(x)</span> for an <span class="tt">x</span> of type <span class="tt">T</span>.</li>
+<li>with <a class="el" href="group__raberu__if__.html" title="if_">rbr::if_&lt;F&gt;</a>, the keyword accepts the values of the types <span class="tt">T</span> for which <span class="tt">F&lt;T&gt;::value</span> is <span class="tt">true</span>. <span class="tt">F</span> is a template with one type parameter.</li>
 </ul>
 <p>An assignment of any other value is a compilation error. The keyword <span class="tt">color</span> accepts only values of type <span class="tt">std::uint32_t</span>, while <span class="tt">entropy</span> accepts the values whose type has at least 4 bytes:</p>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
@@ -299,29 +264,24 @@ Checked keywords</h2>
 <div class="line">{</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> color = <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;color&quot;</span>_id, <a class="code hl_variable" href="group__raberu__only.html#ga60a85cc46fba7980a2fb6fd7dabba755">rbr::only&lt;std::uint32_t&gt;</a>);</div>
-<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> entropy = <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;entropy&quot;</span>_id, <a class="code hl_variable" href="group__raberu__if__.html#ga85824b280b25c2643d22c7c99a83192a">rbr::if_&lt;large_type&gt;</a>);</div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> color = <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;color&quot;</span>_id, <a class="code hl_variable" href="group__raberu__only.html#ga81b107f7ac5c319eb91b26f37d11c769">rbr::only&lt;std::uint32_t&gt;</a>);</div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> entropy = <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;entropy&quot;</span>_id, <a class="code hl_variable" href="group__raberu__if__.html#gac7b2c65daa3d5726d2adc374161ee3d4">rbr::if_&lt;large_type&gt;</a>);</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// color = 255 does not compile, since 255 is an int</span></div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> options = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(color = std::uint32_t{255}, entropy = 0.5);</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> options = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(color = std::uint32_t{255}, entropy = 0.5);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; options[color] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; options[entropy] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__raberu__if___html_ga85824b280b25c2643d22c7c99a83192a"><div class="ttname"><a href="group__raberu__if__.html#ga85824b280b25c2643d22c7c99a83192a">rbr::if_</a></div><div class="ttdeci">constexpr if_t&lt; Trait &gt; if_</div><div class="ttdef"><b>Definition</b> raberu.hpp:418</div></div>
-<div class="ttc" id="agroup__raberu__only_html_ga60a85cc46fba7980a2fb6fd7dabba755"><div class="ttname"><a href="group__raberu__only.html#ga60a85cc46fba7980a2fb6fd7dabba755">rbr::only</a></div><div class="ttdeci">constexpr only_t&lt; T &gt; only</div><div class="ttdef"><b>Definition</b> raberu.hpp:343</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="tutorial_03"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="tutorial-operations"></a>
 Operations on settings</h1>
 <h2 class="doxsection"><a class="anchor" id="tutorial-settings"></a>
 Default values</h2>
-<p>The <span class="tt">operator[]</span> of <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> returns an <a class="el" href="structrbr_1_1unknown__key.html" title="Result of the lookup of a keyword without a value.">rbr::unknown_key</a> for a keyword that has no value in the settings.</p>
-<p>The <span class="tt">operator[]</span> also takes <span class="tt">k | v</span> in place of <span class="tt">k</span>, and returns <span class="tt">v</span> when the settings have no value for <span class="tt">k</span>. A checked keyword refuses a default whose type it does not accept, as it refuses such an assignment.</p>
-<p>When the default is costly or has a side effect, <span class="tt">k | f</span> takes a function object <span class="tt">f</span> in place of a value. The <span class="tt">operator[]</span> calls <span class="tt">f</span> with the settings only if the keyword has no value, so <span class="tt">f</span> can compute the default from the other options.</p>
-<p>A function object that ignores the settings takes them as <span class="tt">auto const&amp;</span>, as the generic lambda <span class="tt">[](auto const&amp;) { ... }</span> does:</p>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<p>The <span class="tt">operator[]</span> of <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> returns an <a class="el" href="structrbr_1_1unknown__key.html" title="Result of the lookup of a keyword without a value.">rbr::unknown_key</a> for a keyword that has no value in the settings. The <span class="tt">operator[]</span> also takes <span class="tt">k | v</span> in place of <span class="tt">k</span>, and returns <span class="tt">v</span> when the settings have no value for <span class="tt">k</span>. For a checked keyword, a default of a type the keyword does not accept is a compilation error, like an assignment of that type.</p>
+<p>When the default is costly or has a side effect, <span class="tt">k | f</span> takes a function object <span class="tt">f</span> in place of a value. The <span class="tt">operator[]</span> calls <span class="tt">f</span> with the settings only if the keyword has no value, so <span class="tt">f</span> can compute the default from the other options, as <span class="tt">[](auto const&amp; s) { return s[width]; }</span> does. A function object that ignores the settings leaves this parameter unnamed:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
@@ -338,7 +298,7 @@ Default values</h2>
 <div class="line"><span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a>... Options&gt;</div>
 <div class="line"><span class="keywordtype">void</span> open_window(Options <span class="keyword">const</span>&amp;... options)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(options...);</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(options...);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// The function computes the height only when the call gives none</span></div>
 <div class="line">  <span class="keywordtype">int</span> <span class="keyword">const</span> h = <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>[height | [](<span class="keyword">auto</span> <span class="keyword">const</span>&amp;) { <span class="keywordflow">return</span> screen_height(); }];</div>
@@ -352,8 +312,7 @@ Default values</h2>
 <div class="line">}</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="tutorial-contains"></a>
 Presence of a keyword</h2>
-<p>The static member function <span class="tt">contains</span> of <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> returns <span class="tt">true</span> when the settings have an option or a flag of a keyword.</p>
-<p>Called on the type of the settings, <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>&lt;Options...&gt;</span>, <span class="tt">contains</span> is usable in a constant expression. A <span class="tt">requires</span> clause can then make an option mandatory, and <span class="tt">if constexpr</span> can select the code of a function from its options.</p>
+<p>The static member function <span class="tt">contains</span> of <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> returns <span class="tt">true</span> when the settings have an option or a flag of a keyword. The call <span class="tt"><a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>&lt;Options...&gt;::contains(k)</span> is a constant expression. A <span class="tt">requires</span> clause can then make an option mandatory, and <span class="tt">if constexpr</span> can select a function's code according to its options.</p>
 <p>Three other members check several keywords at once:</p>
 <ul>
 <li><span class="tt">contains_any</span> returns <span class="tt">true</span> when at least one of the keywords has a value.</li>
@@ -361,9 +320,8 @@ Presence of a keyword</h2>
 <li><span class="tt">contains_only</span> returns <span class="tt">true</span> when the settings have no keyword outside the given ones.</li>
 </ul>
 <p>An option whose keyword is never read has no effect, and the call compiles. A <span class="tt">requires</span> clause on <span class="tt">contains_none</span> or <span class="tt">contains_only</span> rejects such an option.</p>
-<p>The functions <span class="tt">write</span>, <span class="tt">restyle</span>, <span class="tt">scaled_size</span>, and <span class="tt">label</span> each constrain their options by <span class="tt">contains</span> or one of the three other members:</p>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<p>The functions <span class="tt">write</span>, <span class="tt">restyle</span>, <span class="tt">scaled_size</span>, and <span class="tt">label</span> constrain their options by these members:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
@@ -374,37 +332,38 @@ Presence of a keyword</h2>
 <div class="line"> </div>
 <div class="line"><span class="comment">// A text is mandatory</span></div>
 <div class="line"><span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a>... Options&gt;</div>
-<div class="line"><span class="keyword">requires</span>(<a class="code hl_function" href="structrbr_1_1settings.html#af0846d457f7a1b4a61b2576e8abf6730">rbr::settings&lt;Options...&gt;::contains</a>(text))</div>
+<div class="line"><span class="keyword">requires</span>(<a class="code hl_function" href="structrbr_1_1settings.html#ac88523ce7ebdfa495a295bc66f3e19a0">rbr::settings&lt;Options...&gt;::contains</a>(text))</div>
 <div class="line"><span class="keywordtype">void</span> write(Options <span class="keyword">const</span>&amp;... options)</div>
 <div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(options...)[text] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(options...)[text] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// A size, a color, or both</span></div>
 <div class="line"><span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a>... Options&gt;</div>
-<div class="line"><span class="keyword">requires</span>(<a class="code hl_function" href="structrbr_1_1settings.html#a9a3d17e404107caea455c2a1a2f1a914">rbr::settings&lt;Options...&gt;::contains_any</a>(size, color))</div>
+<div class="line"><span class="keyword">requires</span>(<a class="code hl_function" href="structrbr_1_1settings.html#a165ed208947ce1930d762ca3304bbc23">rbr::settings&lt;Options...&gt;::contains_any</a>(size, color))</div>
 <div class="line"><span class="keywordtype">void</span> restyle(Options <span class="keyword">const</span>&amp;... options)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(options...);</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(options...);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;size &quot;</span> &lt;&lt; <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>[size | 12] &lt;&lt; <span class="stringliteral">&quot;, color &quot;</span> &lt;&lt; <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>[color | 0]</div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// A color has no effect on the scaled size, so it is refused</span></div>
 <div class="line"><span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a>... Options&gt;</div>
-<div class="line"><span class="keyword">requires</span>(<a class="code hl_function" href="structrbr_1_1settings.html#a0a11b3b653f26471448f147afb48b7d1">rbr::settings&lt;Options...&gt;::contains_none</a>(color))</div>
+<div class="line"><span class="keyword">requires</span>(<a class="code hl_function" href="structrbr_1_1settings.html#a3fc7d4aa5633f02af8a1b40c958ada17">rbr::settings&lt;Options...&gt;::contains_none</a>(color))</div>
 <div class="line"><span class="keywordtype">int</span> scaled_size(Options <span class="keyword">const</span>&amp;... options)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keywordflow">return</span> 2 * <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(options...)[size | 12];</div>
+<div class="line">  <span class="keywordflow">return</span> 2 * <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(options...)[size | 12];</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// A text and an optional size, nothing else</span></div>
 <div class="line"><span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a>... Options&gt;</div>
-<div class="line"><span class="keyword">requires</span>(<a class="code hl_function" href="structrbr_1_1settings.html#a43b09b4729f392d3ce0ca543aad41faf">rbr::settings&lt;Options...&gt;::contains_only</a>(text, size))</div>
+<div class="line"><span class="keyword">requires</span>(<a class="code hl_function" href="structrbr_1_1settings.html#ac88523ce7ebdfa495a295bc66f3e19a0">rbr::settings&lt;Options...&gt;::contains</a>(text) &amp;&amp;</div>
+<div class="line">         <a class="code hl_function" href="structrbr_1_1settings.html#a1e9534d5356126fded94da68090af5f6">rbr::settings&lt;Options...&gt;::contains_only</a>(text, size))</div>
 <div class="line"><span class="keywordtype">void</span> label(Options <span class="keyword">const</span>&amp;... options)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(options...);</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_function" href="structrbr_1_1settings.html#af0846d457f7a1b4a61b2576e8abf6730">rbr::settings&lt;Options...&gt;::contains</a>(size))</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(options...);</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_function" href="structrbr_1_1settings.html#ac88523ce7ebdfa495a295bc66f3e19a0">rbr::settings&lt;Options...&gt;::contains</a>(size))</div>
 <div class="line">    std::cout &lt;&lt; <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>[text] &lt;&lt; <span class="stringliteral">&quot; at size &quot;</span> &lt;&lt; <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>[size] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  <span class="keywordflow">else</span> std::cout &lt;&lt; <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>[text] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
@@ -417,10 +376,6 @@ Presence of a keyword</h2>
 <div class="line">  label(text = <span class="stringliteral">&quot;World&quot;</span>);</div>
 <div class="line">  label(size = 14, text = <span class="stringliteral">&quot;World&quot;</span>);</div>
 <div class="line">}</div>
-<div class="ttc" id="astructrbr_1_1settings_html_a0a11b3b653f26471448f147afb48b7d1"><div class="ttname"><a href="structrbr_1_1settings.html#a0a11b3b653f26471448f147afb48b7d1">rbr::settings::contains_none</a></div><div class="ttdeci">static constexpr bool contains_none(Ks const &amp;... ks) noexcept</div><div class="ttdoc">Checks whether the settings have no option of any of the given keywords.</div><div class="ttdef"><b>Definition</b> raberu.hpp:934</div></div>
-<div class="ttc" id="astructrbr_1_1settings_html_a43b09b4729f392d3ce0ca543aad41faf"><div class="ttname"><a href="structrbr_1_1settings.html#a43b09b4729f392d3ce0ca543aad41faf">rbr::settings::contains_only</a></div><div class="ttdeci">static constexpr bool contains_only(Ks const &amp;... ks) noexcept</div><div class="ttdoc">Checks whether the settings have options of the given keywords only.</div><div class="ttdef"><b>Definition</b> raberu.hpp:947</div></div>
-<div class="ttc" id="astructrbr_1_1settings_html_a9a3d17e404107caea455c2a1a2f1a914"><div class="ttname"><a href="structrbr_1_1settings.html#a9a3d17e404107caea455c2a1a2f1a914">rbr::settings::contains_any</a></div><div class="ttdeci">static constexpr bool contains_any(Ks const &amp;... ks) noexcept</div><div class="ttdoc">Checks whether the settings have an option of at least one of the given keywords.</div><div class="ttdef"><b>Definition</b> raberu.hpp:922</div></div>
-<div class="ttc" id="astructrbr_1_1settings_html_af0846d457f7a1b4a61b2576e8abf6730"><div class="ttname"><a href="structrbr_1_1settings.html#af0846d457f7a1b4a61b2576e8abf6730">rbr::settings::contains</a></div><div class="ttdeci">static constexpr bool contains(K const &amp;k) noexcept</div><div class="ttdoc">Checks whether the settings have an option of a keyword.</div><div class="ttdef"><b>Definition</b> raberu.hpp:910</div></div>
 </div><!-- fragment --><p>A call to <span class="tt">label</span> with a color does not compile, and the compiler names the constraint that fails:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -432,10 +387,11 @@ Presence of a keyword</h2>
 <div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> color = <span class="stringliteral">&quot;color&quot;</span>_kw;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a>... Options&gt;</div>
-<div class="line"><span class="keyword">requires</span>(<a class="code hl_function" href="structrbr_1_1settings.html#a43b09b4729f392d3ce0ca543aad41faf">rbr::settings&lt;Options...&gt;::contains_only</a>(text, size))</div>
+<div class="line"><span class="keyword">requires</span>(<a class="code hl_function" href="structrbr_1_1settings.html#ac88523ce7ebdfa495a295bc66f3e19a0">rbr::settings&lt;Options...&gt;::contains</a>(text) &amp;&amp;</div>
+<div class="line">         <a class="code hl_function" href="structrbr_1_1settings.html#a1e9534d5356126fded94da68090af5f6">rbr::settings&lt;Options...&gt;::contains_only</a>(text, size))</div>
 <div class="line"><span class="keywordtype">void</span> label(Options <span class="keyword">const</span>&amp;... options)</div>
 <div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(options...)[text] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(options...)[text] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
@@ -444,9 +400,8 @@ Presence of a keyword</h2>
 <div class="line">}</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="tutorial-merge"></a>
 Merge and removal</h2>
-<p><a class="el" href="group__raberu__merge.html#gaa2735d9d8ee12cc1c817ad91ba393be2">rbr::merge</a> combines two <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>. An option of the first one replaces the option of the same keyword in the second one, so the second one can contain the default values of a function. The function <span class="tt">open_dialog</span> merges its options with its defaults:</p>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<p><a class="el" href="group__raberu__merge.html#gacffe2ff7bf90db1c277beac7449f63e0">rbr::merge</a> combines two <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a>. When both have an option with the same keyword, the result has the option of the first settings, so the second settings can contain a function's default values. The function <span class="tt">open_dialog</span> merges its options with its defaults:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;string&gt;</span></div>
 <div class="line"> </div>
@@ -458,8 +413,8 @@ Merge and removal</h2>
 <div class="line"><span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a>... Options&gt;</div>
 <div class="line"><span class="keywordtype">void</span> open_dialog(Options <span class="keyword">const</span>&amp;... options)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> defaults = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(title = std::string{<span class="stringliteral">&quot;Untitled&quot;</span>}, width = 640);</div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="group__raberu__merge.html#gaa2735d9d8ee12cc1c817ad91ba393be2">rbr::merge</a>(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(options...), defaults);</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> defaults = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(title = std::string{<span class="stringliteral">&quot;Untitled&quot;</span>}, width = 640);</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="group__raberu__merge.html#gacffe2ff7bf90db1c277beac7449f63e0">rbr::merge</a>(<a class="code hl_struct" href="structrbr_1_1settings.html">rbr::settings</a>(options...), defaults);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>[title] &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>[width] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
@@ -470,10 +425,8 @@ Merge and removal</h2>
 <div class="line">  open_dialog(width = 800);</div>
 <div class="line">  open_dialog(title = std::string{<span class="stringliteral">&quot;Save&quot;</span>}, width = 800);</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__raberu__merge_html_gaa2735d9d8ee12cc1c817ad91ba393be2"><div class="ttname"><a href="group__raberu__merge.html#gaa2735d9d8ee12cc1c817ad91ba393be2">rbr::merge</a></div><div class="ttdeci">constexpr auto merge(settings&lt; O1s... &gt; const &amp;opts, settings&lt; O2s... &gt; const &amp;defs)</div><div class="ttdef"><b>Definition</b> raberu.hpp:1128</div></div>
-</div><!-- fragment --><p><a class="el" href="group__raberu__drop.html#ga73b963d36d9f14875bf91991cd5001a2">rbr::drop</a> returns the settings without the option of a keyword. The function <span class="tt">open_dialog</span> reads the title and passes the other options to <span class="tt">create_window</span>:</p>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+</div><!-- fragment --><p><a class="el" href="group__raberu__drop.html#ga11683e03f6029c4fd154e61ff2cf6ae1">rbr::drop</a> returns the settings without a keyword's option. The function <span class="tt">open_dialog</span> reads the title and passes the other options to <span class="tt">create_window</span>:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
@@ -490,12 +443,12 @@ Merge and removal</h2>
 <div class="line"><span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptrbr_1_1concepts_1_1option.html">rbr::concepts::option</a>... Options&gt;</div>
 <div class="line"><span class="keywordtype">void</span> open_dialog(Options <span class="keyword">const</span>&amp;... options)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(options...);</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a> = <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(options...);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Dialog: &quot;</span> &lt;&lt; <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>[title] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// The window takes every option but the title</span></div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;------------------------------\n&quot;</span>;</div>
-<div class="line">  create_window(<a class="code hl_function" href="group__raberu__drop.html#ga73b963d36d9f14875bf91991cd5001a2">rbr::drop</a>(title, <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>));</div>
+<div class="line">  create_window(<a class="code hl_function" href="group__raberu__drop.html#ga11683e03f6029c4fd154e61ff2cf6ae1">rbr::drop</a>(title, <a class="code hl_struct" href="structrbr_1_1settings.html">settings</a>));</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;------------------------------\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="line"> </div>
@@ -503,37 +456,32 @@ Merge and removal</h2>
 <div class="line">{</div>
 <div class="line">  open_dialog(title = <span class="stringliteral">&quot;Save&quot;</span>, width = 800, modal);</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptrbr_1_1concepts_1_1settings_html"><div class="ttname"><a href="conceptrbr_1_1concepts_1_1settings.html">rbr::concepts::settings</a></div><div class="ttdoc">Type that groups options.</div><div class="ttdef"><b>Definition</b> raberu.hpp:235</div></div>
-<div class="ttc" id="agroup__raberu__drop_html_ga73b963d36d9f14875bf91991cd5001a2"><div class="ttname"><a href="group__raberu__drop.html#ga73b963d36d9f14875bf91991cd5001a2">rbr::drop</a></div><div class="ttdeci">constexpr auto drop(K const &amp;k, settings&lt; Os... &gt; const &amp;s)</div><div class="ttdef"><b>Definition</b> raberu.hpp:1165</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="tutorial-stream"></a>
 Stream insertion</h2>
-<p>The operator <span class="tt">&lt;&lt;</span> writes an <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> to an output stream, one option per line. A line has the keyword name, the value, and the type name of the value, which differs between compilers. The line of a flag ends with <span class="tt">set</span>:</p>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
+<p>The operator <span class="tt">&lt;&lt;</span> writes an <a class="el" href="structrbr_1_1settings.html" title="Group of options.">rbr::settings</a> to an output stream, one option per line. It writes each value with the <span class="tt">&lt;&lt;</span> operator of the value type. For an enumeration class, the program has to define this operator. A line has the keyword name, the value, and the value's type name, which differs between compilers. A flag's line ends with <span class="tt">set</span>:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;raberu/raberu.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacerbr_1_1literals.html">rbr::literals</a>;</div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> width = <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;width&quot;</span>_id, <a class="code hl_variable" href="group__raberu__only.html#ga60a85cc46fba7980a2fb6fd7dabba755">rbr::only&lt;int&gt;</a>);</div>
+<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> width = <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;width&quot;</span>_id, <a class="code hl_variable" href="group__raberu__only.html#ga81b107f7ac5c319eb91b26f37d11c769">rbr::only&lt;int&gt;</a>);</div>
 <div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> opacity =</div>
-<div class="line">  <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;opacity&quot;</span>_id, <a class="code hl_variable" href="group__raberu__if__.html#ga85824b280b25c2643d22c7c99a83192a">rbr::if_&lt;std::is_floating_point&gt;</a>);</div>
+<div class="line">  <a class="code hl_struct" href="structrbr_1_1keyword.html">rbr::keyword</a>(<span class="stringliteral">&quot;opacity&quot;</span>_id, <a class="code hl_variable" href="group__raberu__if__.html#gac7b2c65daa3d5726d2adc374161ee3d4">rbr::if_&lt;std::is_floating_point&gt;</a>);</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#a632b2acd1fc7451c8c443296e4d0da33">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl, width = 800,</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="namespacerbr.html#ad4c2297e218fedfe02b108c747fdddd4">rbr::settings</a>(<span class="stringliteral">&quot;size&quot;</span>_kw = 75ULL, <span class="stringliteral">&quot;transparent&quot;</span>_fl, width = 800,</div>
 <div class="line">                             opacity = 0.5);</div>
 <div class="line">}</div>
-</div><!-- fragment --><div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="setup.html" title="Setup">Setup</a>  </td><td class="markdownTableBodyRight"><a class="el" href="custom.html" title="Custom Keywords">Custom Keywords</a>  </td></tr>
-</table>
-</div><div class="section_buttons"></div> </div></div><!-- contents -->
+</div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

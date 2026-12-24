@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['operators_0',['User-defined literal operators',['../group__raberu__udls.html',1,'']]]
+  ['main_20raberu_20components_0',['Main RABERU components',['../group__raberu__main.html',1,'']]],
+  ['merge_1',['merge',['../group__raberu__merge.html',1,'']]]
 ];

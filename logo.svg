@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: RABERU Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 105 105" width="105" height="105">
   <g fill="none" stroke="#D43F2E" stroke-width="9">
     <rect x="5.5" y="5.5" width="94" height="94" rx="3"/>

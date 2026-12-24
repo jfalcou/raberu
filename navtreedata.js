@@ -25,24 +25,26 @@
 var NAVTREE =
 [
   [ "raberu", "index.html", [
-    [ "RABERU: The Fancy Named Parameter Library", "index.html", "index" ],
-    [ "How-Tos", "setup.html", [
-      [ "Setup", "setup.html", null ],
-      [ "Named Parameters", "tutorial.html", null ],
-      [ "Custom Keywords", "custom.html", null ]
+    [ "Introduction", "index.html", "index" ],
+    [ "Getting Started", "setup.html", [
+      [ "Installation", "setup.html", null ],
+      [ "Tutorial", "tutorial.html", null ]
     ] ],
-    [ "Reference Documentation", "namespacerbr.html", [
-      [ "Main API", "group__raberu__kwds.html", [
-        [ "Keywords", "group__raberu__kwds.html", null ],
-        [ "Settings", "group__raberu__stng.html", null ],
-        [ "Utilities", "group__raberu__utility.html", null ]
-      ] ],
-      [ "Concepts", "concepts.html", "concepts" ],
-      [ "RABERU Namespace", "namespacerbr.html", null ]
+    [ "Reference API", "group__raberu__main.html", [
+      [ "User Documentation", "topics.html", "topics" ],
+      [ "Concepts", "concepts.html", "concepts" ]
     ] ],
-    [ "About The Library", "changelog.html", [
+    [ "Developer Documentation", "testing.html", [
+      [ "Testing RABERU", "testing.html", null ],
+      [ "Custom Keywords", "custom.html", null ],
+      [ "Contributing", "contributing.html", null ]
+    ] ],
+    [ "Rationale", "compile-time.html", [
+      [ "Compile-Time Cost", "compile-time.html", null ]
+    ] ],
+    [ "Informations", "changelog.html", [
       [ "Changelog", "changelog.html", null ],
-      [ "License", "licence.html", null ]
+      [ "License", "license.html", null ]
     ] ]
   ] ]
 ];

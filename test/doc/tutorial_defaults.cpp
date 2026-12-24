@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -33,3 +34,4 @@ int main()
   open_window();
   open_window(height = 768, width = 1024);
 }
+//! [snippet]

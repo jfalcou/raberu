@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -27,3 +28,4 @@ int main()
   check_options(autosave, is_modal);
   check_options(is_modal, autosave);
 }
+//! [snippet]

@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -25,3 +26,4 @@ int main()
   check_contains_only(
     rbr::settings("active"_fl, "value"_kw = 17, "other"_kw = false));
 }
+//! [snippet]

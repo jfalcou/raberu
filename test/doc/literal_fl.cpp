@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -16,3 +17,4 @@ int main()
   std::cout << std::boolalpha << window["modal"_fl] << " " << window["resizable"_fl]
             << "\n";
 }
+//! [snippet]

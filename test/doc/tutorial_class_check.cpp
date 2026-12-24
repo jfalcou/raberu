@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <cstdint>
 #include <iostream>
@@ -28,3 +29,4 @@ int main()
   // color = 0xFF0000 does not compile, since 0xFF0000 is an int
   std::cout << rbr::settings(color = red);
 }
+//! [snippet]

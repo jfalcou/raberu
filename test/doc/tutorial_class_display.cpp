@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <charconv>
 #include <cstdint>
@@ -37,3 +38,4 @@ int main()
 {
   std::cout << rbr::settings(color = "#FF0000");
 }
+//! [snippet]

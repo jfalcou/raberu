@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 #include <type_traits>
@@ -19,3 +20,4 @@ int main()
   auto window = rbr::settings(opacity = 0.5);
   std::cout << window[opacity] << "\n";
 }
+//! [snippet]

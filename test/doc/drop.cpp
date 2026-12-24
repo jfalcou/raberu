@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 #include <string>
@@ -25,3 +26,4 @@ int main()
   std::cout << unaligned << "\n";
   std::cout << unnamed << "\n";
 }
+//! [snippet]

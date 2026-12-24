@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -17,3 +18,4 @@ int main()
   std::cout << title.value << "\n";
   std::cout << rbr::settings(title)["title"_kw] << "\n";
 }
+//! [snippet]

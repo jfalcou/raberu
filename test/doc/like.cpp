@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <functional>
 #include <iostream>
@@ -26,3 +27,4 @@ int main()
   tick(counter = calls);
   tick(counter = std::cref(calls));
 }
+//! [snippet]

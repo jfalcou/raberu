@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -23,3 +24,4 @@ int main()
   // resize(height = 600, width = 800) does not compile
   resize(width = 800, height = 600);
 }
+//! [snippet]

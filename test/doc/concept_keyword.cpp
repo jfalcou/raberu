@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -19,3 +20,4 @@ int main()
   // The function takes the keyword itself
   set("width"_kw, 800);
 }
+//! [snippet]

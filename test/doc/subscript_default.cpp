@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -19,3 +20,4 @@ int main()
   std::cout << options["modal"_fl | [&i](auto const&) { return i++; }] << "\n";
   std::cout << "i = " << i << "\n";
 }
+//! [snippet]

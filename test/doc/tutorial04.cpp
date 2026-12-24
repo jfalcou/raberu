@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <type_traits>
 #include <iostream>
@@ -27,3 +28,4 @@ int main()
   f(no_unrolling);
   f(unroll<8>);
 }
+//! [snippet]

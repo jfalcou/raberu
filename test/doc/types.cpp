@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 #include <type_traits>
@@ -19,3 +20,4 @@ int main()
   std::cout << std::boolalpha
             << std::is_same_v<stored, rbr::types<int, double>> << "\n";
 }
+//! [snippet]

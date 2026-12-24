@@ -1,30 +1,104 @@
-#error DO NOT INCLUDE - DOCUMENTATION PURPOSE ONLY
-
-//==================================================================================================
-//! @mainpage RABERU: The Fancy Named Parameter Library
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: RABERU Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! @mainpage Introduction
 //!
-//! **RABERU** is a C++20 library for functions with named parameters, which a call passes in any order. It
-//! provides:
+//! **RABERU** is a C++20 library for functions with [named parameters](@ref tutorial), which a call passes in any
+//! order. A named parameter is an argument passed with its name rather than by its position in the call, as in
+//! `width = 800`.
 //!
-//! - keywords, created by the literals `_kw` and `_fl`, the classes rbr::keyword and rbr::flag, or a
-//!   class derived from rbr::as_keyword.
-//! - rbr::settings, which gathers the options of a call and reads them by keyword.
-//! - keywords, options, and settings usable in constant expressions.
+//! # Features
+//!
+//! - **Keywords**: created by the literals `_kw` and `_fl`, the classes rbr::keyword and rbr::flag, or a
+//!   [custom class](@ref custom-classes) derived from rbr::as_keyword.
+//! - **Settings**: rbr::settings gathers the options of a call and reads them by keyword, with a default value for an
+//!   absent option.
+//! - **Checks**: rbr::only, rbr::like, and rbr::if_ restrict the values a keyword accepts.
+//! - **Constant expressions**: keywords, options, and settings are usable in constant expressions.
+//! - **Single header**: the header `<raberu/raberu.hpp>` contains the whole library and includes only `<cstddef>` and
+//!   `<type_traits>`. The CMake target `raberu::raberu` sets the include path and the C++20 standard.
 //!
 //! # Example
 //!
-//! @include doc/tutorial01.cpp
+//! The function `replicate` reads its two parameters by name, so a call passes them in either order:
+//!
+//! @godbolt{doc/tutorial01.cpp,snippet}
+//!
+//! # Installation
+//!
+//! With [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake):
+//!
+//! @code{.cmake}
+//! CPMAddPackage(NAME raberu GITHUB_REPOSITORY jfalcou/raberu GIT_TAG v3.0.0)
+//! add_executable(my_app main.cpp)
+//! target_link_libraries(my_app PRIVATE raberu::raberu)
+//! @endcode
+//!
+//! **RABERU** can also be fetched by @ref setup-fetchcontent "FetchContent", @ref setup-git-clone "cloned with Git", or
+//! downloaded as a @ref setup-standalone "single header".
+//!
+//! # Supported Compilers
+//!
+//! **RABERU** compiles as C++20 with one of these compilers:
+//!
+//! | Compiler | Minimum version |
+//! |---|---|
+//! | GCC | 13 |
+//! | Clang | 18 |
+//! | Apple Clang | 17 |
+//! | MSVC | 19.44, with Visual Studio 2022 |
+//! | clang-cl | 19.1.5 |
+//! | Intel ICPX | 2025.0 |
+//! | Emscripten | 5.0.5 |
 //!
 //! # Documentation
 //!
-//! - [Setup](@ref setup)
-//! - [Named Parameters](@ref tutorial)
-//! - [Custom Keywords](@ref custom)
-//! - [Compile-Time Cost](@ref compile-time)
-//! - [Main API](@ref raberu_main)
-//! - [Changelog](@ref changelog)
+//! Every **RABERU** entity is in the namespace @ref rbr.
+//!
+//! # Building and Testing
+//!
+//! @code{.sh}
+//! cmake -S . -B build -G Ninja
+//! cmake --build build --target raberu-test
+//! ctest --test-dir build
+//! @endcode
+//!
+//! The build takes @ref testing-options "CMake options", such as `RABERU_ENABLE_SANITIZERS`.
+//!
+//! # Contributing
+//!
+//! Bug reports and feature requests are filed as [issues](https://github.com/jfalcou/raberu/issues).
+//! Changes are submitted as pull requests, under the rules of the [contribution guide](@ref contributing).
 //!
 //! # License
 //!
-//! **RABERU** is distributed under the [Boost Software License 1.0](@ref licence).
-//==================================================================================================
+//! **RABERU** is distributed under the [Boost Software License,
+//! Version 1.0](https://opensource.org/licenses/BSL-1.0):
+//!
+//! ```text
+//! Boost Software License - Version 1.0 - August 17th, 2003
+//!
+//! Copyright : RABERU Project Contributors
+//!
+//! Permission is hereby granted, free of charge, to any person or organization obtaining a copy of
+//! the software and accompanying documentation covered by this license (the "Software") to use,
+//! reproduce, display, distribute, execute, and transmit the Software, and to prepare derivative
+//! works of the Software, and to permit third-parties to whom the Software is furnished to do so,
+//! all subject to the following:
+//!
+//! The copyright notices in the Software and this entire statement, including the above license
+//! grant, this restriction and the following disclaimer, must be included in all copies of the
+//! Software, in whole or in part, and all derivative works of the Software, unless such copies or
+//! derivative works are solely in the form of machine-executable object code generated by a source
+//! language processor.
+//!
+//! THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+//! BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE
+//! AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE
+//! SOFTWARE BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+//! ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+//! SOFTWARE.
+//! ```

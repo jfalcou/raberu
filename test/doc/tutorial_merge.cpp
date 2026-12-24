@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 #include <string>
@@ -28,3 +29,4 @@ int main()
   open_dialog(width = 800);
   open_dialog(title = std::string{"Save"}, width = 800);
 }
+//! [snippet]

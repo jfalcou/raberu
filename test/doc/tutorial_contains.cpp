@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -41,7 +42,8 @@ int scaled_size(Options const&... options)
 
 // A text and an optional size, nothing else
 template<rbr::concepts::option... Options>
-requires(rbr::settings<Options...>::contains_only(text, size))
+requires(rbr::settings<Options...>::contains(text) &&
+         rbr::settings<Options...>::contains_only(text, size))
 void label(Options const&... options)
 {
   auto const settings = rbr::settings(options...);
@@ -58,3 +60,4 @@ int main()
   label(text = "World");
   label(size = 14, text = "World");
 }
+//! [snippet]

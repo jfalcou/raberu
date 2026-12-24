@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -26,3 +27,4 @@ int main()
   // The options of the merged settings become the arguments of open_window
   rbr::apply([](auto const&... options) { open_window(options...); }, window);
 }
+//! [snippet]

@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 #include <type_traits>
@@ -27,3 +28,4 @@ int main()
 {
   describe(unrolling = std::integral_constant<int, 4>{}, threads = 8);
 }
+//! [snippet]

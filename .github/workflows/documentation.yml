@@ -15,6 +15,10 @@ on:
   ## Rebuilds and redeploys the published site without a commit, for when a push skipped this workflow.
   workflow_dispatch:
 
+concurrency:
+  group: raberu-documentation-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   documentation:
     permissions:

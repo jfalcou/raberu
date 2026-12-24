@@ -1,6 +1,7 @@
-# Prerequisites
-*.d
-
+##======================================================================================================================
+##  SPDX-FileCopyrightText: RABERU Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 # Compiled Object files
 *.slo
 *.lo
@@ -18,7 +19,6 @@
 
 # Fortran module files
 *.mod
-*.smod
 
 # Compiled Static libraries
 *.lai
@@ -31,6 +31,18 @@
 *.out
 *.app
 
-build/*
+# Backup
+*~
+*_
+*#
+
+# Setup
+.idea/
+*.sublime-*
+
+# Potential local build repository
+*build*/
+Testing/
+.vscode/
 .cache
 compile_commands.json

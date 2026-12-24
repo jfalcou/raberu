@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 ##======================================================================================================================
-##  RABERU - Fancy Named Parameter Library
-##  Copyright : RABERU Project Contributors
+##  SPDX-FileCopyrightText: RABERU Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 """Draw the SVG charts and write the HTML blocks the documentation includes.

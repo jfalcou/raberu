@@ -1,8 +1,7 @@
+#!/bin/sh
 ##======================================================================================================================
-##  RABERU - Fancy Named Parameter Library
-##  Copyright : RABERU Project Contributors
+##  SPDX-FileCopyrightText: RABERU Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-#!/bin/sh
-
-node  $@
+## Runs a test built with the wasm preset.
+exec node "$@"

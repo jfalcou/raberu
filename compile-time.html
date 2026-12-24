@@ -231,11 +231,11 @@ Compile time per option</h2>
 Protocol</h1>
 <p>Every documentation build compiles each file with <span class="tt">g++</span> and <span class="tt">clang++</span>, with <span class="tt">-std=c++20 -O0 -c</span>, one compilation at a time. The compile time is the user and system CPU time of the compiler, including its child processes. Each point is the median compile time over the rounds. The peak resident memory of the compiler on the file that includes <b>RABERU</b> is printed under each bar. Each build runs on a new CI machine, so its times are comparable only with each other.</p>
 <ul>
-<li><b>Machine</b>: AMD EPYC 7763 64-Core Processor</li>
+<li><b>Machine</b>: AMD EPYC 9V74 80-Core Processor</li>
 <li><b>Date</b>: 2026-12-24</li>
 <li><b>Compilers</b>: clang++ 22.1.2 and g++ 15.2.0, with <code>-std=c++20 -O0 -c</code></li>
 <li><b>Rounds</b>: 8. Each round compiles every file once, sequentially, starting one file further down the list than the previous round</li>
-<li><b>RABERU</b>: commit 02818cb</li>
+<li><b>RABERU</b>: commit 19b8c59</li>
 </ul>
  </div></div><!-- contents -->
 </div><!-- PageDoc -->

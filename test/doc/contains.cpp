@@ -1,8 +1,10 @@
-/**
-  RABERU - Fancy Parameters Library
-  Copyright : RABERU Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: RABERU Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -21,3 +23,4 @@ int main()
   check_contains(rbr::settings("malus"_kw = 3.5));
   check_contains(rbr::settings("malus"_kw = 6.5, "value"_kw = 17));
 }
+//! [snippet]

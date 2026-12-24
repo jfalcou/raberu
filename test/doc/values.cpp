@@ -1,8 +1,10 @@
-/**
-  RABERU - Fancy Parameters Library
-  Copyright : RABERU Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: RABERU Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 #include <tuple>
@@ -16,3 +18,4 @@ int main()
 
   std::apply([](auto const&... e) { ((std::cout << e << "\n"), ...); }, vs);
 }
+//! [snippet]

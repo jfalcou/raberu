@@ -1,5 +1,13 @@
-Change Log {#changelog}
-==========
+Changelog {#changelog}
+=========
+
+# Upcoming version
+
+## Breaking Changes
+* Require CMake 3.24
+
+## Features
+* Add `rbr::version` and `rbr::codename`
 
 # Version 3.0 - A Man Alone
 
@@ -62,11 +70,11 @@ changes break code written for 2.0, hence the major version.
 * Add the check `rbr::like<T>`, which accepts a `T` and the references to it ([#79](https://github.com/jfalcou/raberu/pull/79))
 * Add `rbr::apply`, which calls a function with the options of a `rbr::settings` ([#79](https://github.com/jfalcou/raberu/pull/79))
 
-## Compile Time
-* Reduce the compile time and the compiler's memory use on code that includes **RABERU** ([#79](https://github.com/jfalcou/raberu/pull/79))
-
 ## Fixes
 * Disable the unit tests by default when **RABERU** is built from another project ([#78](https://github.com/jfalcou/raberu/pull/78))
+
+## Compile Time
+* Reduce the compile time and the compiler's memory use on code that includes **RABERU** ([#79](https://github.com/jfalcou/raberu/pull/79))
 
 # Version 2.0 - Past Prologue
 
@@ -98,17 +106,17 @@ changes break code written for 2.0, hence the major version.
 
 # Version 1.1.1 - Emissary
 
-## Bug Fixes
+## Fixes
 * Fix the installation of `raberu.hpp` by `cmake --install`.
 
 # Version 1.1 - Emissary
 
-## Bug Fixes
+## Fixes
 * Moved from `pragma once` to `#ifndef` to allow for multiple raberu files to coexist in multiple projects.
 * Fixed a regression in Visual Studio that affected ability to run tests.
 * Fix #6 - Compile-time ID are now properly displayed and compared without any issues due to terminal `\0`.
 
-## New Features
+## Features
 * Fix #4 - Simplify and generalize custom keyword generation
   A new CRTP class `rbr::as_keyword` streamlines the definition of compact keyword by users while
   supporting the whole range of built-in keywords. Associated documentation has been updated.

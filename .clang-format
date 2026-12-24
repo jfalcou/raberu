@@ -1,3 +1,7 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: RABERU Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 BasedOnStyle: Microsoft
 AllowAllArgumentsOnNextLine: false
 AllowBreakBeforeNoexceptSpecifier: Always

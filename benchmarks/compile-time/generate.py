@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 ##======================================================================================================================
-##  RABERU - Fancy Named Parameter Library
-##  Copyright : RABERU Project Contributors
+##  SPDX-FileCopyrightText: RABERU Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 """Write the benchmark units: the include of RABERU, and a settings of n options read back, per keyword form.
@@ -19,7 +18,7 @@ import shutil
 
 INCLUDES = {
   "empty": "",
-  "standard": "#include <cstddef>\n#include <type_traits>\n",
+  "standard": "#include <compare>\n#include <cstddef>\n#include <type_traits>\n",
   "raberu": "#include <raberu/raberu.hpp>\n",
 }
 

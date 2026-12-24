@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  RABERU - Fancy Named Parameter Library
-##  Copyright : RABERU Project Contributors
+##  SPDX-FileCopyrightText: RABERU Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 
@@ -22,23 +21,21 @@ endmacro()
 
 if(RABERU_EXTERNAL_DEPENDENCIES)
   if(NOT COPACABANA_SOURCE_DIR)
-    message(FATAL_ERROR "[RABERU] - RABERU_EXTERNAL_DEPENDENCIES needs COPACABANA_SOURCE_DIR")
+    message(FATAL_ERROR "[${PROJECT_NAME}] - dependencies from the environment need COPACABANA_SOURCE_DIR")
   endif()
   return()
 endif()
 
-##======================================================================================================================
-## CPM is vendored: the download bootstrap reports nothing on a failure and leaves an empty file.
-##======================================================================================================================
 include(${CMAKE_CURRENT_LIST_DIR}/CPM.cmake)
 
 ##======================================================================================================================
 ## Retrieve dependencies
-##
-## This file runs before the project can declare an option, copa_add_option arriving with copacabana, so a package
-## wanted only under an option is declared here and fetched after the options, in CMakeLists.txt.
 ##======================================================================================================================
-CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG b008ece7487f0fad697b08ed5d586df9cc22b587)
+CPMAddPackage(
+  NAME COPACABANA
+  GITHUB_REPOSITORY jfalcou/copacabana
+  VERSION 10.1.0
+  GIT_TAG ce092b8260bbba549f379d07afcfc7f76fbe3646)
 
 CPMDeclarePackage(
   TTS

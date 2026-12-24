@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  RABERU - Fancy Named Parameter Library
-##  Copyright : RABERU Project Contributors
+##  SPDX-FileCopyrightText: RABERU Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: RABERU Documentation Generation
@@ -8,11 +7,9 @@ on:
   push:
     branches:
       - main
-  ## Builds nothing to deploy here: it reports what Doxygen said while generating the pages.
   pull_request:
     branches:
       - main
-  ## Rebuilds and redeploys the published site without a commit, for when a push skipped this workflow.
   workflow_dispatch:
 
 concurrency:
@@ -23,7 +20,7 @@ jobs:
   documentation:
     permissions:
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/documentation.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@ce092b8260bbba549f379d07afcfc7f76fbe3646
     with:
       project: raberu
       coverage: true

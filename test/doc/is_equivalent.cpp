@@ -1,8 +1,10 @@
-/**
-  RABERU - Fancy Parameters Library
-  Copyright : RABERU Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: RABERU Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -22,3 +24,4 @@ int main()
   std::cout << rbr::is_equivalent_v<decltype(s1), decltype(s1)> << "\n";
   std::cout << rbr::is_equivalent_v<decltype(s2), decltype(s2)> << "\n";
 }
+//! [snippet]

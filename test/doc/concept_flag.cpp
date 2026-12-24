@@ -1,8 +1,10 @@
-/**
-  RABERU - Fancy Parameters Library
-  Copyright : RABERU Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: RABERU Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 
@@ -20,3 +22,4 @@ int main()
   describe("modal"_fl);
   describe("width"_kw);
 }
+//! [snippet]

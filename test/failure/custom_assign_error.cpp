@@ -1,13 +1,14 @@
-/**
-  RABERU - Fancy Parameters Library
-  Copyright : RABERU Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: RABERU Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
 // build error-gcc: no match for
 // build error-gcc: const color_keyword
 // build error-clang: no viable overloaded '='
 // build error-clang: no known conversion from 'int' to 'std::string_view'
-//! [custom_assign_error]
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <charconv>
 #include <cstdint>
@@ -16,7 +17,6 @@
 
 struct color_keyword : rbr::as_keyword<color_keyword>
 {
-  // Takes a CSS color, #RRGGBB, and stores its integer value
   auto operator=(std::string_view css) const
   {
     std::uint32_t value = 0;
@@ -31,4 +31,4 @@ int main()
 {
   std::cout << rbr::settings(color = 0xFF0000);
 }
-//! [custom_assign_error]
+//! [snippet]

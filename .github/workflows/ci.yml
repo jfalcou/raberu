@@ -1,17 +1,11 @@
 ##======================================================================================================================
-##  RABERU - Fancy Named Parameter Library
-##  Copyright : RABERU Project Contributors
+##  SPDX-FileCopyrightText: RABERU Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: Unit Tests
 on:
-  ## Main gets the matrix once a night rather than on every merge: a run of its own queued behind each merge held
-  ## the pull requests back. 04:20 UTC, one rung of the fleet's 45 minute ladder, which starts at 00:35 and
-  ## never lands on the hour every other scheduled workflow on the platform asks for. kyosu opens it and polyfloat
-  ## sits in its middle, the two heaviest matrices taking the emptiest slots.
   schedule:
     - cron: '20 4 * * *'
-  ## Runs main on demand, since a re-run keeps the shared workflows its first attempt resolved.
   workflow_dispatch:
   pull_request:
     branches:
@@ -23,19 +17,19 @@ concurrency:
 
 jobs:
   ##################################################################################################
-  ## Fast gate: pre-commit checks and sanitizers start together with no interdependency - only once
-  ## both pass does the (much heavier) compiler matrix start below.
+  ## Fast gate: the checks below start together with no interdependency, and only once they all pass does the
+  ## much heavier compiler matrix start.
   ##################################################################################################
   precommit:
     name: Meta Checks
-    uses: jfalcou/copacabana/.github/workflows/precommit.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@ce092b8260bbba549f379d07afcfc7f76fbe3646
 
   ##################################################################################################
   ## Sanitizers (ASan+UBSan)
   ##################################################################################################
   sanitizer-tests:
     name: Sanitizers
-    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@ce092b8260bbba549f379d07afcfc7f76fbe3646
     with:
       image: ghcr.io/jfalcou/compilers:minimal-v1
 
@@ -44,7 +38,7 @@ jobs:
   ##################################################################################################
   coverage-report:
     name: Coverage
-    uses: jfalcou/copacabana/.github/workflows/coverage.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/coverage.yml@ce092b8260bbba549f379d07afcfc7f76fbe3646
     with:
       project: raberu
       image: ghcr.io/jfalcou/compilers:doc-v1
@@ -58,7 +52,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/architectures.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@ce092b8260bbba549f379d07afcfc7f76fbe3646
     with:
       runs-on: avx512
       files: |
@@ -68,6 +62,6 @@ jobs:
   windows-tests:
     name: Windows
     needs: [precommit, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@ce092b8260bbba549f379d07afcfc7f76fbe3646
     with:
       file: .github/matrices/windows.yml

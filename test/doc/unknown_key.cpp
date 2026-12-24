@@ -1,8 +1,10 @@
-/**
-  RABERU - Fancy Parameters Library
-  Copyright : RABERU Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: RABERU Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <raberu/raberu.hpp>
 #include <iostream>
 #include <type_traits>
@@ -17,3 +19,4 @@ int main()
   using height = decltype(window["height"_kw]);
   std::cout << std::boolalpha << std::is_same_v<height, rbr::unknown_key> << "\n";
 }
+//! [snippet]

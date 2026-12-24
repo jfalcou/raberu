@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 ##======================================================================================================================
-##  RABERU - Fancy Named Parameter Library
-##  Copyright : RABERU Project Contributors
+##  SPDX-FileCopyrightText: RABERU Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 """Draw the SVG charts and write the HTML blocks the documentation includes.
@@ -16,7 +15,7 @@ import pathlib
 import statistics
 import sys
 
-NAMES = {"empty": "empty file", "standard": "<cstddef> and <type_traits>", "raberu": "raberu.hpp",
+NAMES = {"empty": "empty file", "standard": "standard headers", "raberu": "raberu.hpp",
          "literal": "_kw literals", "class": "rbr::as_keyword classes"}
 COLORS = {"empty": "#8c8c8c", "standard": "#2e86ab", "raberu": "#d1495b", "literal": "#d1495b", "class": "#2e86ab"}
 COMPILERS = ("gcc", "clang")

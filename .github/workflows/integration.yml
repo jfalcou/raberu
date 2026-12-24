@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  RABERU - Fancy Named Parameter Library
-##  Copyright : RABERU Project Contributors
+##  SPDX-FileCopyrightText: RABERU Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: RABERU Integration Tests
@@ -15,12 +14,14 @@ concurrency:
 
 jobs:
   integration:
-    uses: jfalcou/copacabana/.github/workflows/integration.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/integration.yml@ce092b8260bbba549f379d07afcfc7f76fbe3646
     with:
       project: raberu
+      cxx-compiler: clang++
+      cxx-flags: -std=c++20
       image: ghcr.io/jfalcou/compilers:minimal-v1
 
-  ## The configure of a package manager: copacabana and TTS taken from the environment, CPM never called.
+  ## The configure of a package manager: the dependencies taken from the environment, CPM never called.
   external-dependencies:
     name: Dependencies from the environment
     runs-on: ubuntu-latest
@@ -32,21 +33,18 @@ jobs:
       - name: Fetch current branch
         uses: actions/checkout@v7
 
-      ## The pins of cmake/dependencies.cmake, so that this job and CPM read the same versions.
-      - name: Fetch copacabana and TTS at their pins, and install TTS
+      - name: Fetch copacabana at its pin, and install the declared packages
         shell: bash
         run: |
-          copa=$(sed -n 's/.*NAME COPACABANA.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
-          tts=$(sed -n '/NAME TTS/,/)/s/.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
-          test -n "$copa" && test -n "$tts"
+          copa=$(awk '/NAME COPACABANA/ { found = 1 }
+                      found && /GIT_TAG/ { sub(/.*GIT_TAG[ \t]+/, ""); sub(/[ \t)].*/, ""); print; exit }' \
+                 cmake/dependencies.cmake)
+          test -n "$copa"
           git clone --quiet https://github.com/jfalcou/copacabana deps/copacabana
           git -C deps/copacabana checkout --quiet "$copa"
-          git clone --quiet https://github.com/jfalcou/tts deps/tts
-          git -C deps/tts checkout --quiet "$tts"
-          cmake -S deps/tts -B deps/tts/build -G Ninja -DTTS_BUILD_TEST=OFF -DTTS_BUILD_DOCUMENTATION=OFF -DTTS_QUIET=ON
-          cmake --install deps/tts/build --prefix "$PWD/deps/prefix"
+          cmake -DDEPENDENCIES=cmake/dependencies.cmake -DSOURCE="$PWD/deps" -DPREFIX="$PWD/deps/prefix" \
+                -DGENERATOR=Ninja -P deps/copacabana/copacabana/cmake/asset/install_dependencies.cmake
 
-      ## No _deps directory afterwards: CPM ran nothing.
       - name: Configure with the dependencies from the environment
         shell: bash
         run: |

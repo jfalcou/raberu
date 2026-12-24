@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  RABERU - Fancy Named Parameter Library
-##  Copyright : RABERU Project Contributors
+##  SPDX-FileCopyrightText: RABERU Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## What every test unit costs to compile: a push to main leaves the reference, a pull request reports the delta.
@@ -19,14 +18,12 @@ concurrency:
 
 jobs:
   compile-cost:
-    ## Reading the reference off another run asks more than the contents scope the token defaults to, and keeping the
-    ## series asks for a write: the job that publishes it is the only one that uses it.
     permissions:
       actions: read
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@ce092b8260bbba549f379d07afcfc7f76fbe3646
     with:
       project: raberu
+      image: ghcr.io/jfalcou/compilers:minimal-v1
       series: true
       exclude: '^doc\.'
-      image: ghcr.io/jfalcou/compilers:minimal-v1

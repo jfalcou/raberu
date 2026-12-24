@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  RABERU - Fancy Parameters Library
-  Copyright : RABERU Project Contributors
+  SPDX-FileCopyrightText: RABERU Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -26,35 +25,7 @@
 //! @see rbr::values
 //======================================================================================================================
 
-//======================================================================================================================
-//! @defgroup raberu_main Main RABERU components
-//! @brief    Keywords, options, settings, and the functions that read them
-//======================================================================================================================
-
-//======================================================================================================================
-//! @defgroup raberu_kwds Keywords
-//! @ingroup  raberu_main
-//! @brief    Types and functions that create keywords
-//======================================================================================================================
-
-//======================================================================================================================
-//! @defgroup raberu_stng Settings
-//! @ingroup  raberu_main
-//! @brief    Types and functions that build and read settings
-//======================================================================================================================
-
-//======================================================================================================================
-//! @defgroup raberu_utility Helper types and functions
-//! @ingroup  raberu_main
-//! @brief    Types and literal operators that form keyword identifiers, and lists of types
-//======================================================================================================================
-
-//======================================================================================================================
-//! @defgroup raberu_udls User-defined literal operators
-//! @ingroup  raberu_utility
-//! @brief    Literal operators for creating keywords and their identifiers
-//======================================================================================================================
-
+#include <compare>
 #include <cstddef>
 #include <type_traits>
 
@@ -69,13 +40,43 @@
 namespace rbr
 {
   //====================================================================================================================
+  //! @ingroup raberu_configuration
+  //! @brief Library version number
+  //!
+  //! Two versions compare by their major numbers, then by their minor numbers. A version is an aggregate, built as
+  //! `{major, minor}`.
+  //!
+  //! @groupheader{Example}
+  //! @godbolt{doc/version.cpp,snippet}
+  //====================================================================================================================
+  struct version_type
+  {
+    /// The major number
+    int major;
+
+    /// The minor number
+    int minor;
+
+    /// Compares two versions, the major numbers first
+    friend constexpr auto operator<=>(version_type, version_type) = default;
+  };
+
+  //! @ingroup raberu_version
+  //! The library version that this header belongs to.
+  inline constexpr version_type version = {3, 0};
+
+  //! @ingroup raberu_codename
+  //! The name of the release this header was built from, empty before the first release.
+  inline constexpr char const* codename = "A Man Alone";
+
+  //====================================================================================================================
   //! @ingroup raberu_utility
   //! @brief List of types
   //!
   //! @tparam Ts Types of the list
   //!
-  //! ## Example:
-  //! @include doc/types.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/types.cpp,snippet}
   //====================================================================================================================
   template<typename... Ts> struct types
   {
@@ -85,8 +86,8 @@ namespace rbr
   //! @ingroup raberu_stng
   //! @brief Result of the lookup of a keyword without a value
   //!
-  //! ## Example:
-  //! @include doc/unknown_key.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/unknown_key.cpp,snippet}
   //====================================================================================================================
   struct unknown_key
   {
@@ -192,8 +193,8 @@ namespace rbr::concepts
   //! A class that derives from rbr::as_keyword satisfies this concept, and so do rbr::keyword and rbr::flag. An
   //! rbr::settings does not, even when it derives from a flag.
   //!
-  //! ## Example:
-  //! @include doc/concept_keyword.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/concept_keyword.cpp,snippet}
   //====================================================================================================================
   template<typename K>
   concept keyword = requires { typename std::remove_cvref_t<K>::rbr_keyword; } &&
@@ -205,8 +206,8 @@ namespace rbr::concepts
   //! rbr::option satisfies this concept, and so does rbr::flag. An rbr::settings does not, even though it derives
   //! from its options.
   //!
-  //! ## Example:
-  //! @include doc/tutorial01.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/tutorial01.cpp,snippet}
   //====================================================================================================================
   template<typename O>
   concept option = requires { typename std::remove_cvref_t<O>::rbr_option; } &&
@@ -217,8 +218,8 @@ namespace rbr::concepts
   //!
   //! rbr::flag satisfies this concept.
   //!
-  //! ## Example:
-  //! @include doc/concept_flag.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/concept_flag.cpp,snippet}
   //====================================================================================================================
   template<typename F>
   concept flag = keyword<F> && std::remove_cvref_t<F>::is_flag;
@@ -228,8 +229,8 @@ namespace rbr::concepts
   //!
   //! rbr::settings satisfies this concept.
   //!
-  //! ## Example:
-  //! @include doc/contains.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/contains.cpp,snippet}
   //====================================================================================================================
   template<typename S>
   concept settings = requires { typename std::remove_cvref_t<S>::rbr_settings; };
@@ -240,8 +241,8 @@ namespace rbr::concepts
   //! The type `O` satisfies `exactly<O, Keyword>` if it is the type of an option of the keyword `Keyword`, references
   //! and qualifiers aside.
   //!
-  //! ## Example:
-  //! @include doc/exactly.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/exactly.cpp,snippet}
   //====================================================================================================================
   template<typename O, auto Keyword>
   concept exactly =
@@ -262,8 +263,8 @@ namespace rbr
     //!
     //! @tparam N Number of characters, the final null character excluded
     //!
-    //! ## Example:
-    //! @include doc/str.cpp
+    //! @groupheader{Example}
+    //! @godbolt{doc/str.cpp,snippet}
     //==================================================================================================================
     template<std::size_t N> struct str
     {
@@ -291,8 +292,8 @@ namespace rbr
   //!
   //! @tparam ID String of the identifier
   //!
-  //! ## Example:
-  //! @include doc/literal_id.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/literal_id.cpp,snippet}
   //!
   //! @see @ref raberu_literals_id
   //====================================================================================================================
@@ -312,8 +313,8 @@ namespace rbr
   //!
   //! @tparam T Type of the accepted values
   //!
-  //! ## Example:
-  //! @include doc/typed.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/typed.cpp,snippet}
   //!
   //! @see @ref raberu_only
   //====================================================================================================================
@@ -324,10 +325,6 @@ namespace rbr
   };
 
   //====================================================================================================================
-  //! @defgroup raberu_only rbr::only
-  //! @ingroup raberu_kwds
-  //! @brief Keyword check that accepts the values of one type
-  //====================================================================================================================
   //! @ingroup raberu_only
   //!
   //! `rbr::keyword(id, rbr::only<T>)` creates a keyword that accepts the values whose stored type in an
@@ -337,8 +334,8 @@ namespace rbr
   //!
   //! @tparam T Type of the accepted values
   //!
-  //! ## Example:
-  //! @include doc/typed.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/typed.cpp,snippet}
   //====================================================================================================================
   template<typename T> inline constexpr only_t<T> only = {};
 
@@ -348,8 +345,8 @@ namespace rbr
   //!
   //! @tparam T Type of the accepted values
   //!
-  //! ## Example:
-  //! @include doc/like.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/like.cpp,snippet}
   //!
   //! @see @ref raberu_like
   //====================================================================================================================
@@ -359,10 +356,6 @@ namespace rbr
     template<typename U> static constexpr bool value = std::is_same_v<std::remove_cvref_t<U>, T>;
   };
 
-  //====================================================================================================================
-  //! @defgroup raberu_like rbr::like
-  //! @ingroup raberu_kwds
-  //! @brief Keyword check that accepts the values of one type and the references to them
   //====================================================================================================================
   //! @ingroup raberu_like
   //!
@@ -376,8 +369,8 @@ namespace rbr
   //!
   //! @tparam T Type of the accepted values
   //!
-  //! ## Example:
-  //! @include doc/like.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/like.cpp,snippet}
   //====================================================================================================================
   template<typename T> inline constexpr like_t<T> like = {};
 
@@ -387,8 +380,8 @@ namespace rbr
   //!
   //! @tparam Trait Template whose member `value` is `true` for the accepted types
   //!
-  //! ## Example:
-  //! @include doc/checked.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/checked.cpp,snippet}
   //!
   //! @see @ref raberu_if_
   //====================================================================================================================
@@ -399,10 +392,6 @@ namespace rbr
   };
 
   //====================================================================================================================
-  //! @defgroup raberu_if_ rbr::if_
-  //! @ingroup raberu_kwds
-  //! @brief Keyword check that accepts the values whose type satisfies a trait
-  //====================================================================================================================
   //! @ingroup raberu_if_
   //!
   //! `rbr::keyword(id, rbr::if_<Trait>)` creates a keyword that accepts the values whose stored type `T`
@@ -412,8 +401,8 @@ namespace rbr
   //!
   //! @tparam Trait Template whose member `value` is `true` for the accepted types
   //!
-  //! ## Example:
-  //! @include doc/checked.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/checked.cpp,snippet}
   //====================================================================================================================
   template<template<class> class Trait> inline constexpr if_t<Trait> if_ = {};
 
@@ -492,8 +481,8 @@ namespace rbr
   //! @tparam Keyword Keyword for the option
   //! @tparam Value   Type of the stored value
   //!
-  //! ## Example:
-  //! @include doc/option.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/option.cpp,snippet}
   //====================================================================================================================
   template<typename Keyword, typename Value> struct option : _::key<Keyword>
   {
@@ -538,8 +527,8 @@ namespace rbr
   //!
   //! @tparam Func Type of the function
   //!
-  //! ## Example:
-  //! @include doc/call.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/call.cpp,snippet}
   //====================================================================================================================
   template<typename Func> struct [[deprecated("Use a function taking the settings as default value")]] call
   {
@@ -564,7 +553,7 @@ namespace rbr
   //!
   //! @tparam Keyword Class of the keyword
   //!
-  //! ## Customization
+  //! @groupheader{Customization}
   //!
   //! The class customizes the keyword by three optional public members:
   //!
@@ -587,8 +576,8 @@ namespace rbr
   //!
   //! @note A private hook is ignored, without a diagnostic.
   //!
-  //! ## Example:
-  //! @include doc/tutorial_opacity.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/tutorial_opacity.cpp,snippet}
   //====================================================================================================================
   template<typename Keyword> struct as_keyword
   {
@@ -673,8 +662,8 @@ namespace rbr
   //! @tparam ID    Type of the keyword identifier
   //! @tparam Check `void`, or a type whose static member `value<T>` is `true` for the accepted types `T`
   //!
-  //! ## Example:
-  //! @include doc/regular.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/regular.cpp,snippet}
   //!
   //! @see @ref raberu_literals_kw
   //====================================================================================================================
@@ -735,8 +724,8 @@ namespace rbr
   //!
   //! @tparam ID Type of the flag identifier
   //!
-  //! ## Example:
-  //! @include doc/flag.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/flag.cpp,snippet}
   //!
   //! @see @ref raberu_literals_fl
   //====================================================================================================================
@@ -789,18 +778,14 @@ namespace rbr
   namespace literals
   {
     //==================================================================================================================
-    //! @defgroup raberu_literals_id rbr::literals::operator""_id
-    //! @ingroup raberu_udls
-    //! @brief Forms an instance of rbr::id_ from a string literal
-    //==================================================================================================================
     //! @ingroup raberu_literals_id
     //!
     //! The result is passed to rbr::keyword or rbr::flag.
     //!
     //! @return An rbr::id_ made of the string
     //!
-    //! ## Example:
-    //! @include doc/literal_id.cpp
+    //! @groupheader{Example}
+    //! @godbolt{doc/literal_id.cpp,snippet}
     //==================================================================================================================
     template<str ID> consteval auto operator""_id() noexcept
     {
@@ -808,16 +793,12 @@ namespace rbr
     }
 
     //==================================================================================================================
-    //! @defgroup raberu_literals_kw rbr::literals::operator""_kw
-    //! @ingroup raberu_udls
-    //! @brief Forms an instance of rbr::keyword from a string literal
-    //==================================================================================================================
     //! @ingroup raberu_literals_kw
     //!
     //! @return An rbr::keyword whose identifier is the string, and which accepts the values of any type
     //!
-    //! ## Example:
-    //! @include doc/literal_kw.cpp
+    //! @groupheader{Example}
+    //! @godbolt{doc/literal_kw.cpp,snippet}
     //==================================================================================================================
     template<str ID> consteval auto operator""_kw() noexcept
     {
@@ -825,16 +806,12 @@ namespace rbr
     }
 
     //==================================================================================================================
-    //! @defgroup raberu_literals_fl rbr::literals::operator""_fl
-    //! @ingroup raberu_udls
-    //! @brief Forms an instance of rbr::flag from a string literal
-    //==================================================================================================================
     //! @ingroup raberu_literals_fl
     //!
     //! @return An rbr::flag whose identifier is the string
     //!
-    //! ## Example:
-    //! @include doc/literal_fl.cpp
+    //! @groupheader{Example}
+    //! @godbolt{doc/literal_fl.cpp,snippet}
     //==================================================================================================================
     template<str ID> consteval auto operator""_fl() noexcept
     {
@@ -880,8 +857,8 @@ namespace rbr
   //!
   //! @tparam Options Types of the options
   //!
-  //! ## Example:
-  //! @include doc/tutorial03.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/tutorial03.cpp,snippet}
   //!
   //! @see rbr::drop
   //! @see rbr::merge
@@ -904,8 +881,8 @@ namespace rbr
     //! @brief Checks whether the settings have an option of a keyword
     //! @param k Keyword to check
     //! @return `true` if the settings have an option of `k`, `false` otherwise.
-    //! ## Example:
-    //! @include doc/contains.cpp
+    //! @groupheader{Example}
+    //! @godbolt{doc/contains.cpp,snippet}
     //==================================================================================================================
     template<concepts::keyword K> static constexpr bool contains([[maybe_unused]] K const& k) noexcept
     {
@@ -916,8 +893,8 @@ namespace rbr
     //! @brief Checks whether the settings have an option of at least one of the given keywords
     //! @param ks Keywords to check
     //! @return `true` if the settings have an option of at least one of the `ks`, `false` otherwise.
-    //! ## Example:
-    //! @include doc/contains_any.cpp
+    //! @groupheader{Example}
+    //! @godbolt{doc/contains_any.cpp,snippet}
     //==================================================================================================================
     template<concepts::keyword... Ks> static constexpr bool contains_any([[maybe_unused]] Ks const&... ks) noexcept
     {
@@ -928,8 +905,8 @@ namespace rbr
     //! @brief Checks whether the settings have no option of any of the given keywords
     //! @param ks Keywords to check
     //! @return `true` if the settings have no option of any of the `ks`, `false` otherwise.
-    //! ## Example:
-    //! @include doc/contains_none.cpp
+    //! @groupheader{Example}
+    //! @godbolt{doc/contains_none.cpp,snippet}
     //==================================================================================================================
     template<concepts::keyword... Ks> static constexpr bool contains_none([[maybe_unused]] Ks const&... ks) noexcept
     {
@@ -941,8 +918,8 @@ namespace rbr
     //! @param ks Keywords to check
     //! @return `true` if the settings have no option of a keyword other than the `ks`, `false` otherwise.
     //!         The settings can lack an option for some of the `ks`.
-    //! ## Example:
-    //! @include doc/contains_only.cpp
+    //! @groupheader{Example}
+    //! @godbolt{doc/contains_only.cpp,snippet}
     //==================================================================================================================
     template<concepts::keyword... Ks> static constexpr bool contains_only([[maybe_unused]] Ks const&... ks) noexcept
     {
@@ -960,8 +937,8 @@ namespace rbr
     //!
     //! @param k Keyword to look for
     //! @return The value bound to `k`, or the result given above.
-    //! ## Example:
-    //! @include doc/subscript.cpp
+    //! @groupheader{Example}
+    //! @godbolt{doc/subscript.cpp,snippet}
     //==================================================================================================================
     template<concepts::keyword K> constexpr decltype(auto) operator[]([[maybe_unused]] K const& k) const noexcept
     {
@@ -989,8 +966,8 @@ namespace rbr
     //!
     //! @param d Keyword with its default, `k | v`
     //! @return The value bound to `k`, or the default value given above.
-    //! ## Example:
-    //! @include doc/subscript_default.cpp
+    //! @groupheader{Example}
+    //! @godbolt{doc/subscript_default.cpp,snippet}
     //==================================================================================================================
     template<typename K, typename D> constexpr decltype(auto) operator[](_::with_default<K, D> const& d) const
     {
@@ -1053,10 +1030,6 @@ namespace rbr
   }
 
   //====================================================================================================================
-  //! @defgroup raberu_fetch rbr::fetch
-  //! @ingroup raberu_stng
-  //! @brief Retrieves a value via a keyword
-  //====================================================================================================================
   //! @ingroup raberu_fetch
   //!
   //! Reads the value of `k` by the `operator[]` of an rbr::settings made of the options `os`.
@@ -1066,7 +1039,7 @@ namespace rbr
   //! @return The result of that `operator[]`, as a copy of the value, or as a reference when the stored type or the
   //!         default is one.
   //!
-  //! ## Helper Types
+  //! @groupheader{Helper Types}
   //! @code
   //! namespace rbr::result
   //! {
@@ -1080,8 +1053,8 @@ namespace rbr
   //! `fetch_t<Keyword, Sources...>` is the result type of rbr::fetch on a list of options. `Keyword` is the keyword,
   //! with a default or without, and `Sources` is an rbr::settings or a list of options.
   //!
-  //! ## Example:
-  //! @include doc/fetch.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/fetch.cpp,snippet}
   //====================================================================================================================
   template<typename K, concepts::option... Os> constexpr auto fetch(K const& k, Os const&... os) -> _::fetch_t<K, Os...>
   {
@@ -1097,10 +1070,6 @@ namespace rbr
   }
 
   //====================================================================================================================
-  //! @defgroup raberu_merge rbr::merge
-  //! @ingroup raberu_stng
-  //! @brief Merges two instances of rbr::settings
-  //====================================================================================================================
   //! @ingroup raberu_merge
   //!
   //! @param opts rbr::settings to merge
@@ -1108,7 +1077,7 @@ namespace rbr
   //! @return An instance of rbr::settings containing the options of `opts`, then the options of `defs` whose keyword
   //!         has no value in `opts`, each in their order.
   //!
-  //! ## Helper Types
+  //! @groupheader{Helper Types}
   //! @code
   //! namespace rbr::result
   //! {
@@ -1121,8 +1090,8 @@ namespace rbr
   //!
   //! `merge_t<S1, S2>` is the result type of rbr::merge.
   //!
-  //! ## Example:
-  //! @include doc/merge.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/merge.cpp,snippet}
   //====================================================================================================================
   template<typename... O1s, typename... O2s>
   constexpr auto merge(settings<O1s...> const& opts, settings<O2s...> const& defs)
@@ -1134,10 +1103,6 @@ namespace rbr
   }
 
   //====================================================================================================================
-  //! @defgroup raberu_drop rbr::drop
-  //! @ingroup raberu_stng
-  //! @brief Removes an option from an rbr::settings
-  //====================================================================================================================
   //! @ingroup raberu_drop
   //!
   //! @param k Keyword to remove
@@ -1145,7 +1110,7 @@ namespace rbr
   //! @return An instance of rbr::settings containing the options of `s` in their order, except the one bound to `k`,
   //!         if any.
   //!
-  //! ## Helper Types
+  //! @groupheader{Helper Types}
   //! @code
   //! namespace rbr::result
   //! {
@@ -1158,8 +1123,8 @@ namespace rbr
   //!
   //! `drop_t<K, S>` is the result type of rbr::drop. `K` is the keyword type.
   //!
-  //! ## Example:
-  //! @include doc/drop.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/drop.cpp,snippet}
   //====================================================================================================================
   template<concepts::keyword K, typename... Os>
   constexpr auto drop([[maybe_unused]] K const& k, settings<Os...> const& s)
@@ -1171,17 +1136,13 @@ namespace rbr
   }
 
   //====================================================================================================================
-  //! @defgroup raberu_keywords rbr::keywords
-  //! @ingroup raberu_stng
-  //! @brief Retrieves the list of the keywords of an rbr::settings
-  //====================================================================================================================
   //! @ingroup raberu_keywords
   //!
   //! @tparam List  Variadic template for the result type, rbr::types by default
   //! @param s      Settings to inspect
   //! @return An instance of `List` containing the keywords of `s`, in their order.
   //!
-  //! ## Helper Types
+  //! @groupheader{Helper Types}
   //! @code
   //! namespace rbr::result
   //! {
@@ -1194,8 +1155,8 @@ namespace rbr
   //!
   //! `keywords_t<Settings, List>` is the result type of rbr::keywords.
   //!
-  //! ## Example:
-  //! @include doc/keywords.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/keywords.cpp,snippet}
   //====================================================================================================================
   template<template<class...> class List = types, typename... Os>
   constexpr auto keywords([[maybe_unused]] settings<Os...> const& s)
@@ -1204,10 +1165,6 @@ namespace rbr
   }
 
   //====================================================================================================================
-  //! @defgroup raberu_values rbr::values
-  //! @ingroup raberu_stng
-  //! @brief Retrieves the list of the values of an rbr::settings
-  //====================================================================================================================
   //! @ingroup raberu_values
   //!
   //! @tparam List  Variadic template for the result type
@@ -1215,7 +1172,7 @@ namespace rbr
   //! @return An instance of `List` containing the values of `s`, in their order. The value of a flag is the `bool`
   //!         `true`.
   //!
-  //! ## Helper Types
+  //! @groupheader{Helper Types}
   //! @code
   //! namespace rbr::result
   //! {
@@ -1228,8 +1185,8 @@ namespace rbr
   //!
   //! `values_t<Settings, List>` is the result type of rbr::values.
   //!
-  //! ## Example:
-  //! @include doc/values.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/values.cpp,snippet}
   //====================================================================================================================
   template<template<class...> class List, typename... Os> constexpr auto values(settings<Os...> const& s)
   {
@@ -1237,18 +1194,14 @@ namespace rbr
   }
 
   //====================================================================================================================
-  //! @defgroup raberu_apply rbr::apply
-  //! @ingroup raberu_stng
-  //! @brief Calls a function with the options of an rbr::settings
-  //====================================================================================================================
   //! @ingroup raberu_apply
   //!
   //! @param f Function to call
   //! @param s Settings whose options are the arguments of `f`
   //! @return The result of `f(os...)`, where `os` are the options of `s`, in their order.
   //!
-  //! ## Example:
-  //! @include doc/apply.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/apply.cpp,snippet}
   //====================================================================================================================
   template<typename F, typename... Os> constexpr decltype(auto) apply(F&& f, settings<Os...> const& s)
   {
@@ -1272,7 +1225,7 @@ namespace rbr
   //! @tparam S1 rbr::settings to compare
   //! @tparam S2 rbr::settings to compare
   //!
-  //! ## Helper Value
+  //! @groupheader{Helper Value}
   //! @code
   //! namespace rbr
   //! {
@@ -1283,8 +1236,8 @@ namespace rbr
   //!
   //! `is_equivalent_v<S1, S2>` is the value of `rbr::is_equivalent<S1, S2>`.
   //!
-  //! ## Example:
-  //! @include doc/is_equivalent.cpp
+  //! @groupheader{Example}
+  //! @godbolt{doc/is_equivalent.cpp,snippet}
   //====================================================================================================================
   template<typename S1, typename S2> struct is_equivalent;
 

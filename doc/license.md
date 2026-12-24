@@ -1,9 +1,11 @@
-License {#licence}
+License {#license}
 =======
 
-This library is licensed under the [Boost Software License](https://opensource.org/licenses/BSL-1.0):
+**RABERU** is distributed under the [Boost Software License, Version 1.0](https://opensource.org/licenses/BSL-1.0):
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ none
+```text
+Boost Software License - Version 1.0 - August 17th, 2003
+
 Copyright : RABERU Project Contributors
 
 Permission is hereby granted, free of charge, to any person or organization obtaining a copy of the
@@ -22,4 +24,4 @@ NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPO
 NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE
 BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```

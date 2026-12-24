@@ -1,0 +1,25 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: RABERU Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+name: RABERU macOS Tests
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: raberu-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-tests:
+    name: MacOS
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@ce092b8260bbba549f379d07afcfc7f76fbe3646
+    with:
+      runs-on: avx512
+      files: .github/matrices/macos.yml

@@ -71,3 +71,14 @@
 //! @defgroup raberu_literals_fl literals::operator""_fl
 //! @ingroup raberu_udls
 //! @brief Forms an instance of rbr::flag from a string literal
+
+//! @defgroup raberu_configuration Configuration
+//! @brief Values that describe the library build
+
+//! @defgroup raberu_version version
+//! @ingroup raberu_configuration
+//! @brief The library's major and minor version numbers
+
+//! @defgroup raberu_codename codename
+//! @ingroup raberu_configuration
+//! @brief The library release name

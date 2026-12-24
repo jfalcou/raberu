@@ -18,7 +18,7 @@ import shutil
 
 INCLUDES = {
   "empty": "",
-  "standard": "#include <cstddef>\n#include <type_traits>\n",
+  "standard": "#include <compare>\n#include <cstddef>\n#include <type_traits>\n",
   "raberu": "#include <raberu/raberu.hpp>\n",
 }
 

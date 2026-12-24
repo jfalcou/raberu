@@ -24,8 +24,9 @@ parameter is an argument passed with its name rather than by its position in the
   absent option.
 - **Checks**: `rbr::only`, `rbr::like`, and `rbr::if_` restrict the values a keyword accepts.
 - **Constant expressions**: keywords, options, and settings are usable in constant expressions.
-- **Single header**: the header `<raberu/raberu.hpp>` contains the whole library and includes only `<cstddef>` and
-  `<type_traits>`. The CMake target `raberu::raberu` sets the include path and the C++20 standard.
+- **Single header**: the header `<raberu/raberu.hpp>` contains the whole library and includes only `<compare>`,
+  `<cstddef>`, and `<type_traits>`. The CMake target `raberu::raberu` sets the include path and the C++20 standard.
+- **Version**: `rbr::version` gives the major and minor version numbers, and `rbr::codename` the release name.
 
 ## Example
 

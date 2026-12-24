@@ -7,14 +7,14 @@ compile time.
 
 # Include cost {#compile-time-include}
 
-`<raberu/raberu.hpp>` includes only two standard headers, `<cstddef>` and `<type_traits>`.
+`<raberu/raberu.hpp>` includes only three standard headers, `<compare>`, `<cstddef>`, and `<type_traits>`.
 
 The benchmark compiles three files that contain no code: an empty file, a file that includes the
-two standard headers, and a file that includes `<raberu/raberu.hpp>`. Each bar has three
+three standard headers, and a file that includes `<raberu/raberu.hpp>`. Each bar has three
 stacked parts, from the bottom:
 
 - the compile time of the empty file.
-- the time the two standard headers add to it.
+- the time the three standard headers add to it.
 - the time that parsing the **RABERU** declarations adds to it.
 
 @htmlinclude bench-include.html

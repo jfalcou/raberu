@@ -6,6 +6,9 @@ Changelog {#changelog}
 ## Breaking Changes
 * Require CMake 3.24
 
+## Features
+* Add `rbr::version` and `rbr::codename`
+
 # Version 3.0 - A Man Alone
 
 Version 3.0 is a rewrite of **RABERU** that reduces the compile time and the compiler's memory use on code that

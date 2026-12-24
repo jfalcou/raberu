@@ -59,6 +59,9 @@ The `test` directory has four kinds of tests:
   by CPM, by FetchContent, or as an installed package.
 
 A source file added to `test/unit`, `test/doc`, or `test/failure` becomes a test at the next build, which collects
-the `.cpp` files of these directories again.
+the `.cpp` files of these directories again. A unit test source file begins with the license banner, as
+`test/unit/version.cpp` does:
+
+@include unit/version.cpp
 
 `test/toolchain/run_wasm.sh` runs the tests of the `wasm` preset with Node.js.

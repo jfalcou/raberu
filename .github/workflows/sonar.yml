@@ -22,6 +22,6 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: jfalcou/copacabana/.github/workflows/sonar.yml@ce092b8260bbba549f379d07afcfc7f76fbe3646
+    uses: jfalcou/copacabana/.github/workflows/sonar.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
     with:
       runs-on: avx512

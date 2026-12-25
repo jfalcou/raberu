@@ -34,6 +34,6 @@ repos:
   hooks:
   - id: reuse
 - repo: https://github.com/jfalcou/copacabana
-  rev: ce092b8260bbba549f379d07afcfc7f76fbe3646
+  rev: 75dcc3689fa103359d9df13b024ca84d3b3b0b4d
   hooks:
   - id: banner

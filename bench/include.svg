@@ -16,22 +16,22 @@
 <text x="50.0" y="137.0" fill="#808080" text-anchor="end">60 ms</text>
 <line x1="56.0" x2="704.0" y1="64.0" y2="64.0" stroke="#808080" stroke-opacity="0.3"/>
 <text x="50.0" y="68.0" fill="#808080" text-anchor="end">80 ms</text>
-<rect x="153.2" y="306.1" width="129.6" height="33.9" fill="#8c8c8c"/>
-<text x="290.8" y="327.1" fill="#8c8c8c" font-weight="bold">10 ms</text>
-<rect x="153.2" y="218.6" width="129.6" height="87.5" fill="#2e86ab"/>
-<text x="290.8" y="266.4" fill="#2e86ab" font-weight="bold">+25 ms</text>
-<rect x="153.2" y="205.9" width="129.6" height="12.7" fill="#d1495b"/>
-<text x="290.8" y="216.3" fill="#d1495b" font-weight="bold">+4 ms</text>
-<text x="218.0" y="197.9" fill="#808080" text-anchor="middle">39 ms</text>
+<rect x="153.2" y="305.8" width="129.6" height="34.2" fill="#8c8c8c"/>
+<text x="290.8" y="326.9" fill="#8c8c8c" font-weight="bold">10 ms</text>
+<rect x="153.2" y="218.0" width="129.6" height="87.7" fill="#2e86ab"/>
+<text x="290.8" y="265.9" fill="#2e86ab" font-weight="bold">+25 ms</text>
+<rect x="153.2" y="204.1" width="129.6" height="13.9" fill="#d1495b"/>
+<text x="290.8" y="215.0" fill="#d1495b" font-weight="bold">+4 ms</text>
+<text x="218.0" y="196.1" fill="#808080" text-anchor="middle">39 ms</text>
 <text x="218.0" y="358.0" fill="#808080" font-weight="bold" text-anchor="middle">g++ 15.2.0</text>
 <text x="218.0" y="372.0" fill="#808080" text-anchor="middle">peak 26 MiB</text>
-<rect x="477.2" y="270.5" width="129.6" height="69.5" fill="#8c8c8c"/>
-<text x="614.8" y="309.2" fill="#8c8c8c" font-weight="bold">20 ms</text>
-<rect x="477.2" y="126.6" width="129.6" height="143.8" fill="#2e86ab"/>
-<text x="614.8" y="202.5" fill="#2e86ab" font-weight="bold">+42 ms</text>
-<rect x="477.2" y="107.6" width="129.6" height="19.0" fill="#d1495b"/>
-<text x="614.8" y="121.1" fill="#d1495b" font-weight="bold">+6 ms</text>
-<text x="542.0" y="99.6" fill="#808080" text-anchor="middle">67 ms</text>
+<rect x="477.2" y="267.4" width="129.6" height="72.6" fill="#8c8c8c"/>
+<text x="614.8" y="307.7" fill="#8c8c8c" font-weight="bold">21 ms</text>
+<rect x="477.2" y="123.8" width="129.6" height="143.6" fill="#2e86ab"/>
+<text x="614.8" y="199.6" fill="#2e86ab" font-weight="bold">+42 ms</text>
+<rect x="477.2" y="100.0" width="129.6" height="23.7" fill="#d1495b"/>
+<text x="614.8" y="115.9" fill="#d1495b" font-weight="bold">+7 ms</text>
+<text x="542.0" y="92.0" fill="#808080" text-anchor="middle">70 ms</text>
 <text x="542.0" y="358.0" fill="#808080" font-weight="bold" text-anchor="middle">clang++ 22.1.2</text>
 <text x="542.0" y="372.0" fill="#808080" text-anchor="middle">peak 98 MiB</text>
 </svg>
